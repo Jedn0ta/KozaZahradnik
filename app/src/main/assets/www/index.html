@@ -14,14 +14,14 @@
    zluta jako akcenty. Sytejsi nez drive - aplikace ma byt veselejsi,
    ale pismo zustava velke a kontrastni, protoze to ctou i senioti.   */
 :root {
-  --bg: #fcfbf7;
-  --bg2: #f1f1e7;
-  --card: #ffffff;
+  --bg: #ffffff;
+  --bg2: #f4f4ef;
+  --card: #f4f4ef;
   --ink: #141b11;
   --ink2: #55634f;
   --ink3: #8a9684;
-  --line: #e2e5d9;
-  --line2: #eeefe6;
+  --line: #e8e8e0;
+  --line2: #f0f0ea;
 
   --acc: #0d8a44;          /* bezpecne pod bilym pismem */
   --acc-vivid: #22c35e;    /* jen na prechody a zdobeni */
@@ -47,17 +47,16 @@
   --house: #8d96a0;
   --house-soft: #e7eaee;
 
-  --r: 20px;
-  --r-s: 14px;
-  --sh: 0 1px 2px rgba(20,27,17,.05), 0 6px 18px rgba(20,27,17,.06);
-  --sh-lift: 0 3px 8px rgba(20,27,17,.1), 0 16px 38px rgba(20,27,17,.14);
-  --bar: linear-gradient(118deg, #076b33 0%, #0d8a44 52%, #1ba850 100%);
+  --r: 26px;
+  --r-s: 18px;
+  --sh: none;
+  --sh-lift: 0 10px 40px rgba(20,27,17,.16);
   --ui: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #11160e; --bg2: #0a0f09; --card: #1a2117;
+    --bg: #0e120c; --bg2: #191f16; --card: #191f16;
     --ink: #ecf1e8; --ink2: #a2b09c; --ink3: #74806f;
     --line: #2b3427; --line2: #222a1f;
     --acc: #3fc06d; --acc-vivid: #5ddc87; --acc-dark: #2d9b55; --acc-soft: #192a1c; --acc-ink: #04170a;
@@ -69,14 +68,13 @@
     --danger: #ef6252;
     --paper: #131a11; --dot: #35422e; --grid: #1c2418;
     --house: #7e8992; --house-soft: #252d33;
-    --sh: 0 1px 2px rgba(0,0,0,.45), 0 6px 18px rgba(0,0,0,.35);
-    --sh-lift: 0 3px 10px rgba(0,0,0,.55), 0 18px 40px rgba(0,0,0,.5);
-    --bar: linear-gradient(118deg, #0b2d18 0%, #12512c 55%, #1a6b3a 100%);
+    --sh: none;
+    --sh-lift: 0 10px 40px rgba(0,0,0,.6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #11160e; --bg2: #0a0f09; --card: #1a2117;
+  --bg: #0e120c; --bg2: #191f16; --card: #191f16;
   --ink: #ecf1e8; --ink2: #a2b09c; --ink3: #74806f;
   --line: #2b3427; --line2: #222a1f;
   --acc: #3fc06d; --acc-vivid: #5ddc87; --acc-dark: #2d9b55; --acc-soft: #192a1c; --acc-ink: #04170a;
@@ -88,9 +86,8 @@
   --danger: #ef6252;
   --paper: #131a11; --dot: #35422e; --grid: #1c2418;
   --house: #7e8992; --house-soft: #252d33;
-  --sh: 0 1px 2px rgba(0,0,0,.45), 0 6px 18px rgba(0,0,0,.35);
-  --sh-lift: 0 3px 10px rgba(0,0,0,.55), 0 18px 40px rgba(0,0,0,.5);
-  --bar: linear-gradient(118deg, #0b2d18 0%, #12512c 55%, #1a6b3a 100%);
+  --sh: none;
+  --sh-lift: 0 10px 40px rgba(0,0,0,.6);
   color-scheme: dark;
 }
 
@@ -234,126 +231,17 @@ h1,h2,h3,h4 { margin: 0; font-weight: 800; letter-spacing: -.02em; }
 .empty p { color: var(--ink2); font-size: 14.5px; margin: 0 0 20px; }
 
 /* ---------- mapa ---------- */
-.map { position: absolute; inset: 0; background: var(--paper); }
-#cv { position: absolute; inset: 0; touch-action: none; overflow: hidden; }
-#svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.m-search {
-  position: absolute; top: 60px; left: 78px; right: 12px; z-index: 4;
-  display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 8px 0 16px;
-  background: var(--card); border-radius: 26px; box-shadow: var(--sh-lift);
-  font-size: 15px; font-weight: 700; color: var(--ink); text-align: left;
-}
-.m-search .si { width: 20px; height: 20px; flex: none; color: var(--acc); }
-.m-search .st { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.m-search .sx { width: 36px; height: 36px; border-radius: 50%; background: var(--bg2); display: grid; place-items: center; flex: none; color: var(--ink2); }
-.m-search .sx svg { width: 17px; height: 17px; }
-.m-search.plain { color: var(--ink3); font-weight: 600; }
 
-.m-panel {
-  position: absolute; top: 12px; left: 12px; right: 12px; z-index: 6;
-  background: var(--card); border-radius: 20px; box-shadow: var(--sh-lift); padding: 16px;
-}
-.m-panel .ph { display: flex; align-items: center; margin-bottom: 14px; }
-.m-panel .ph h3 { font-size: 17px; flex: 1; }
 
-.m-zoom { position: absolute; right: 12px; z-index: 3; display: flex; flex-direction: column; gap: 8px; }
-.m-zoom button {
-  width: 44px; height: 44px; border-radius: 14px; background: var(--card);
-  box-shadow: var(--sh); color: var(--ink); display: grid; place-items: center;
-  font-size: 22px; font-weight: 700;
-}
-.m-zoom button svg { width: 19px; height: 19px; }
 
-.m-scale {
-  position: absolute; left: 78px; z-index: 3; pointer-events: none;
-  display: flex; align-items: flex-end; gap: 10px;
-  font-size: 11px; font-weight: 800; color: var(--ink2);
-}
-.m-scale .b { height: 6px; border: 1.5px solid var(--ink2); border-top: none; }
 
-.m-load {
-  position: absolute; inset: 0; z-index: 7; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 14px;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  font-weight: 700; color: var(--ink2); font-size: 14.5px;
-}
-.spin { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--acc); animation: sp .75s linear infinite; }
 @keyframes sp { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.5s; } }
 
-/* dolní lišta mapy: jen čtyři kulatá tlačítka, ať zbyde místo na plán */
-.mbar {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
-  display: flex; gap: 8px; justify-content: center;
-  padding: 9px max(12px, env(safe-area-inset-left,0px)) max(10px, env(safe-area-inset-bottom,0px));
-  background: color-mix(in srgb, var(--card) 88%, transparent);
-  backdrop-filter: blur(14px); border-top: 1px solid var(--line2);
-}
-.mbtn {
-  flex: 1; max-width: 104px; height: 56px; border-radius: 17px; background: var(--bg2);
-  border: 1.5px solid transparent; display: flex; flex-direction: column; align-items: center;
-  justify-content: center; gap: 3px; font-size: 10.5px; font-weight: 800; color: var(--ink2);
-  letter-spacing: -.01em;
-}
-.mbtn .pix { width: 24px; height: 24px; }
-.mbtn.on { background: var(--acc-soft); border-color: var(--acc); color: var(--acc-dark); }
-.mbtn.go { background: var(--acc); color: var(--acc-ink); }
-.mbtn.go .pl { font-size: 23px; line-height: 1; font-weight: 400; }
-
-/* režim kreslení: jasně napsané, co se právě děje */
-.m-mode {
-  position: absolute; top: 12px; left: 78px; right: 12px; z-index: 5;
-  display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 12px;
-  background: var(--acc-dark); color: #fff; border-radius: 18px; box-shadow: var(--sh-lift);
-}
-.m-mode .pix { width: 28px; height: 28px; flex: none; }
-.m-mode .mt { flex: 1; min-width: 0; }
-.m-mode .mt b { display: block; font-size: 14px; font-weight: 800; }
-.m-mode .mt span { display: block; font-size: 11.5px; font-weight: 600; opacity: .85; line-height: 1.3; }
-.m-mode button {
-  flex: none; height: 38px; padding: 0 15px; border-radius: 12px;
-  background: rgba(255,255,255,.18); color: #fff; font-size: 13.5px; font-weight: 800;
-}
-
-/* vysouvací kartička nad lištou (výběr parcel, vybraný prvek) */
-.msheet {
-  position: absolute; left: 0; right: 0; z-index: 5;
-  background: var(--card); border-radius: 20px 20px 0 0;
-  box-shadow: 0 -2px 10px rgba(15,26,18,.07), 0 -12px 34px rgba(15,26,18,.1);
-  padding: 13px max(16px, env(safe-area-inset-left,0px)) 14px;
-  max-height: 46%; overflow-y: auto; overscroll-behavior: contain;
-}
-.msheet h3 { font-size: 13px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
-
 /* dlaždice v dialogu Přidat */
-.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.pick button {
-  display: flex; align-items: center; gap: 11px; padding: 12px;
-  border: 1.5px solid var(--line); border-radius: 15px; background: var(--bg);
-  text-align: left; font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.25;
-}
-.pick button .pix { width: 34px; height: 34px; flex: none; }
-.pick button:active, .pick button.on { border-color: var(--acc); background: var(--acc-soft); }
 
-.parcels { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
-.parcel {
-  border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 13px;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; background: var(--bg);
-}
-.parcel.on { border-color: var(--acc); background: var(--acc-soft); }
-.parcel .pn { font-size: 15px; font-weight: 800; }
-.parcel .pm { font-size: 11.5px; font-weight: 700; color: var(--ink3); }
-.parcel.on .pm { color: var(--acc-dark); }
 
-.selbar {
-  display: flex; align-items: center; gap: 11px;
-  background: var(--acc-soft); border-radius: 14px; padding: 11px 12px;
-}
-.selbar .si { width: 38px; height: 38px; flex: none; border-radius: 11px; overflow: hidden; background: var(--card); display: grid; place-items: center; }
-.selbar .sn { display: block; flex: 1; min-width: 0; }
-.selbar .sn b { display: block; font-size: 14.5px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.selbar .sn span { font-size: 12px; font-weight: 700; color: var(--ink2); }
 </style>
 <style>
 /* ---------- seznamy (záhonky, plodiny, kalendář, nákup) ---------- */
@@ -745,15 +633,6 @@ body { font-size: 17px; }
 .row .thumb .emo { font-size: 28px; }
 .tile .top .emo { font-size: 64px; }
 .rrow .rn .ra .emo { font-size: 19px; }
-.pick { grid-template-columns: 1fr; }
-.pick button { gap: 13px; padding: 13px; align-items: center; }
-.pick button .pe { font-size: 32px; line-height: 1; flex: none; width: 42px; text-align: center; }
-.pick button .pn2 { display: block; flex: 1; min-width: 0; }
-.pick button .pn2 b { display: block; font-size: 16px; font-weight: 800; }
-.pick button .pn2 span { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink2); margin-top: 1px; }
-.m-mode .mi { width: 30px; height: 30px; flex: none; display: grid; place-items: center; }
-.m-mode .mi .emo { font-size: 24px; }
-.mbtn .emo, .mrail button .emo { font-size: 22px; }
 
 /* volba ikony plodiny */
 .emovolba { display: flex; gap: 10px; margin-bottom: 18px; }
@@ -772,12 +651,9 @@ body { font-size: 17px; }
 }
 .emogrid button.on { border-color: var(--acc); background: var(--acc-soft); }
 
-/* hlavička vybraného záhonu v přehledu na plánu */
+/* hlavička vybraného záhonu */
 .selhlava { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .selhlava b { flex: 1; min-width: 0; font-size: 17px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.msheet { max-height: 62%; }
-.msheet .card { border: 0; box-shadow: none; }
-.msheet .photo-strip { margin: 0 -16px 10px; }
 
 /* ---------- roční přehled: období, ne dny ---------- */
 .rok { display: flex; flex-direction: column; gap: 4px; }
@@ -825,8 +701,8 @@ body { font-size: 17px; }
   font-size: 14px; font-weight: 700; color: var(--ink);
 }
 .plodinka .pf i {
-  display: block; font-style: normal; font-size: 11px; font-weight: 700; color: var(--ink3);
-  text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px;
+  display: block; font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--ink3);
+  margin-bottom: 1px;
 }
 .plodinka .pp {
   display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px;
@@ -910,7 +786,7 @@ body { font-size: 17px; }
 .porost button[data-uhyn]:active { background: #f7e3e0; border-color: var(--danger); color: var(--danger); }
 .porost .pc { flex: 1.1; border-style: dashed; border-color: var(--line2); gap: 0; }
 .porost .pc b { font-size: 21px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.1; }
-.porost .pc span { font-size: 10.5px; font-weight: 700; color: var(--ink3); text-transform: uppercase; letter-spacing: .04em; }
+.porost .pc span { font-size: 12px; font-weight: 600; color: var(--ink3); }
 
 .akce { display: flex; gap: 8px; padding: 0 13px 12px; }
 .akce button {
@@ -934,54 +810,130 @@ body { font-size: 17px; }
 .varovani .ik { width: 20px; height: 20px; flex: none; margin-top: 1px; }
 
 /* pás zahrad nahoře */
-.zpas {
-  position: absolute; top: 10px; left: 72px; right: 10px; z-index: 5;
-  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px;
-}
-.zpas::-webkit-scrollbar { display: none; }
-.zchip {
-  flex: none; display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px 0 11px;
-  border-radius: 20px; background: var(--card); border: 1.5px solid var(--line);
-  box-shadow: var(--sh); font-size: 14px; font-weight: 700; color: var(--ink2);
-  max-width: 54vw;
-}
-.zchip .ik { width: 19px; height: 19px; flex: none; }
-.zchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.zchip.on { background: var(--acc); border-color: var(--acc-dark); color: var(--acc-ink); }
-.zchip.plus { padding: 0; width: 40px; justify-content: center; font-size: 24px; font-weight: 400; color: var(--acc-dark); }
-.zchip:active { transform: scale(.95); }
 
-/* ---------- nástroje na plán ----------
-   Dřív to byl svislý sloupec u levého kraje. Na telefonu se nevešel,
-   přetékal přes plán a schovával zoom. Teď je to vodorovná lišta dole:
-   plán má celou šířku a nástroje se posouvají prstem.                 */
-.mrail {
-  position: absolute; left: 0; right: 0; z-index: 6;
-  display: flex; gap: 6px; align-items: stretch;
-  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
-  padding: 8px max(10px, env(safe-area-inset-left, 0px));
-  background: color-mix(in srgb, var(--card) 92%, transparent);
-  backdrop-filter: blur(16px); border-top: 1px solid var(--line);
-}
-.mrail::-webkit-scrollbar { display: none; }
-.mrail button {
-  flex: none; width: 62px; border-radius: 16px; background: none; border: 1.5px solid transparent;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  padding: 7px 2px 6px; color: var(--ink2);
-  font-size: 10.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.mrail button .ik { width: 26px; height: 26px; flex: none; }
-.mrail button[disabled] { opacity: .35; }
-.mrail button.on {
-  background: var(--acc); border-color: var(--acc-dark); color: var(--acc-ink);
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--acc) 35%, transparent);
-}
-.mrail button:active { transform: scale(.94); }
-.mrail .del { width: 1px; align-self: center; height: 34px; background: var(--line); margin: 0 3px; border: 0; flex: none; }
+</style>
 
-.m-zoom button { width: 48px; height: 48px; padding: 13px; }
-.m-zoom button .ik { width: 22px; height: 22px; }
+<style>
+/* ========================================================================
+   VZHLED — plochý, světlý, bez rámečků a stínů. Barvu nese výplň karty,
+   ne obrys. Velké nadpisy, kulaté tvary, plovoucí navigace.
+   ===================================================================== */
+
+/* horní lišta: splývá se stránkou, nese jen název a ozubené kolo */
+#bar {
+  height: 64px; background: var(--bg); color: var(--ink); gap: 11px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+}
+#bar h1 { font-size: 26px; font-weight: 800; letter-spacing: -.035em; }
+#bar .sub { display: none; }
+.bar-mark { width: 34px; height: 34px; border-radius: 12px; background: none; box-shadow: none; }
+.bar-mark svg { width: 34px; height: 34px; }
+.bar-btn { color: var(--ink2); border-radius: 50%; }
+.bar-btn:active { background: var(--bg2); }
+
+/* plovoucí navigace: aktivní záložka se roztáhne a ukáže název */
+#nav {
+  display: block; width: 100%; background: none; border-top: 0;
+  padding: 0 12px calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.navbox {
+  display: flex; gap: 2px; width: 100%; max-width: 616px; margin: 0 auto;
+  background: var(--bg2); border-radius: 31px; padding: 5px; box-shadow: var(--sh-lift);
+}
+#nav button {
+  flex: 1 1 0; min-width: 0; padding: 0; gap: 7px;
+  flex-direction: row; align-items: center; justify-content: center;
+  height: 52px; border-radius: 26px; color: var(--ink3);
+  font-size: 0; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; overflow: hidden;
+  transition: background .22s, color .22s;
+}
+#nav button .ni { width: 26px; height: 26px; flex: none; background: none !important; }
+#nav button .ni .ik, #nav button .ni .pix { width: 26px; height: 26px; }
+#nav button.on {
+  flex: 0 0 auto; background: var(--acc); color: var(--acc-ink);
+  font-size: 15px; padding: 0 19px 0 15px;
+}
+
+
+/* karty: výplň, žádný obrys */
+.card { border: 0; background: var(--bg2); box-shadow: none; border-radius: var(--r); }
+.list { gap: 9px; }
+.row { padding: 15px 16px; }
+.row .thumb { background: var(--bg); border-radius: 18px; }
+.row .act { background: var(--bg); color: var(--ink2); border-radius: 18px; }
+.row .act.done { background: var(--bg); color: var(--ink3); }
+
+/* nadpisy sekcí: normální text, žádné kapitálky */
+.sec-h { margin-bottom: 10px; align-items: center; }
+.sec-h h2 {
+  font-size: 16px; font-weight: 800; letter-spacing: -.02em;
+  text-transform: none; color: var(--ink);
+}
+.sec-h h2::before { display: none; }
+.sec-h .n { font-size: 14px; font-weight: 700; color: var(--ink3); }
+
+/* tlačítka: plná pilulka */
+.btn {
+  border-radius: 999px; background: var(--acc); box-shadow: none;
+  height: 56px; font-size: 16.5px; font-weight: 800;
+}
+.btn:active { background: var(--acc-dark); }
+.btn.sec { background: var(--bg2); border: 0; color: var(--ink); }
+.btn.sm { height: 46px; border-radius: 999px; font-size: 15px; }
+
+/* pole a přepínače */
+.field input, .field select, .field textarea {
+  border: 0; background: var(--bg2); border-radius: 18px; height: 54px;
+}
+.field textarea { border-radius: 18px; }
+.field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 0 0 2px var(--acc); }
+.field label { font-size: 13px; font-weight: 700; color: var(--ink3); margin-bottom: 7px; }
+.chip { border: 0; background: var(--bg2); height: 44px; border-radius: 22px; font-size: 15px; }
+.chip.on { background: var(--acc); color: var(--acc-ink); box-shadow: none; }
+.seg { background: var(--bg2); border-radius: 999px; padding: 5px; }
+.seg button { border-radius: 999px; height: 44px; font-size: 15px; }
+.seg button.on { background: var(--acc); color: var(--acc-ink); box-shadow: none; }
+.tag { background: var(--bg); border-radius: 999px; height: 40px; padding: 0 15px; font-weight: 700; }
+.hled, .pridej input { border: 0; background: var(--bg2); border-radius: 999px; height: 54px; }
+.hled:focus-within, .pridej input:focus { box-shadow: 0 0 0 2px var(--acc); }
+.pridej-ok { border-radius: 50%; background: var(--acc); box-shadow: none; width: 54px; height: 54px; }
+.zask { border-radius: 50%; background: var(--bg); border-color: transparent; }
+
+/* dlaždice plodin */
+.tile { border: 0; background: var(--bg2); border-radius: var(--r); }
+.tile .top { border-radius: var(--r) var(--r) 0 0; }
+.tile .cam { background: color-mix(in srgb, var(--bg) 85%, transparent); border-radius: 50%; }
+.tile .mine, .tile .kat { border-radius: 999px; }
+
+/* hlavička obrazovky Dnes */
+.dnes-hlava { margin-top: 8px; margin-bottom: 4px; }
+.dh-t b { font-size: 30px; letter-spacing: -.04em; }
+.dh-t span { font-size: 15px; }
+.dh-w { background: var(--acc); border-radius: 999px; box-shadow: none; padding: 10px 16px 10px 12px; }
+
+/* kartičky hlídače a úkolů */
+.watch { background: var(--bg2); border-radius: var(--r); padding: 16px; }
+.watch.alert { border-left: 0; }
+.watch .wb span { font-size: 14px; }
+.ukol .ui, .ukol .ok { border-radius: 18px; }
+.ukol .ok { box-shadow: none; }
+.krok { border-radius: 20px; }
+.porost button, .akce button { border: 0; background: var(--bg); border-radius: 18px; }
+.plodinka { border: 0; background: var(--bg); border-radius: 20px; }
+.info { background: var(--bg); border-radius: 18px; }
+.dlg { border-radius: 30px 30px 0 0; }
+.dlg h2 { font-size: 25px; letter-spacing: -.035em; }
+.msym { color: inherit; }
+
+/* kalendář */
+.cal .cday { border-radius: 16px; background: var(--bg2); border: 0; }
+.cal .cday.dnes { background: var(--acc); color: var(--acc-ink); }
+.cal .cday.mam { background: var(--bg2); }
+.calhead .ar { border-radius: 50%; }
+.toast { border-radius: 999px; bottom: calc(104px + env(safe-area-inset-bottom,0px)); }
+.empty h3 { font-size: 22px; letter-spacing: -.03em; }
+.note { color: var(--ink3); }
 </style>
 
 <div id="app">
@@ -998,7 +950,6 @@ body { font-size: 17px; }
 
   <div id="view">
     <section class="scr on" id="s-dnes"></section>
-    <section class="scr" id="s-map"></section>
     <section class="scr" id="s-beds"></section>
     <section class="scr" id="s-crops"></section>
     <section class="scr" id="s-cal"></section>
@@ -1007,21 +958,20 @@ body { font-size: 17px; }
 
   </div>
 
-  <nav id="nav">
+  <nav id="nav"><div class="navbox">
     <button data-tab="dnes" class="on"><span class="ni" data-pix="dnes"></span>Dnes</button>
-    <button data-tab="map"><span class="ni" data-pix="mapa"></span>Zahrada</button>
     <button data-tab="beds"><span class="ni" data-pix="zahon"></span>Záhonky</button>
     <button data-tab="crops"><span class="ni" data-pix="listek"></span>Plodiny</button>
     <button data-tab="cal"><span class="ni" data-pix="kalendar"></span>Kalendář</button>
-  </nav>
+  </div></nav>
 </div>
 
 <script>
 
 /* Cislo verze je cele cislo: major*10 + minor. Musi souhlasit se
    ZABUDOVANA_VERZE v MainActivity.java a s polem cislo ve verze.json. */
-const CISLO_VERZE = 50;
-const VERZE = 'v5.0 · 7. 12. 2026';
+const CISLO_VERZE = 60;
+const VERZE = 'v6.0 · 7. 12. 2026';
 /* Zahradni trpaslik: cervena capka, bily vous, cervenny nos.
    Barevny, takze sedi na bile plosce v hlavicce. */
 const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true">
@@ -1035,7 +985,6 @@ const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true">
 </svg>`;
 /* ============ STAV ============ */
 let state = {
-  adresa: '', parcela: '', psc: '',
   outline: [],        // [[x,y], ...] v metrech
   outlineDone: false,
   items: {},          // id -> { id, typ, x, y, w, h, nazev, cropId, datumVysadby, poznamka, fotky, hnojeni }
@@ -1047,8 +996,6 @@ let state = {
   lokalita: 'praha',  // vybrana lokalita pro predpoved
   customCrops: [],    // vlastni plodiny uzivatele
   cropEdits: {},      // upravy vestavenych plodin: id -> castecny prepis
-  vedlejsi: [],       // dalsi vybrane parcely (vedle hlavni)
-  katParcely: null,   // parcely nalezene v katastru, k vyberu
   katStred: null,
   katObec: '',
   live: null,         // ziva predpoved z Open-Meteo
@@ -1057,12 +1004,10 @@ let state = {
   panel: false,
   crops_tab: 'list',
   sel: null,            // vybrany prvek
-  selVert: null,        // vybrany vrchol obrysu
   view: null,
   calMonth: new Date().getMonth(),
   calRok: new Date().getFullYear(),
   zamek: false,         // zamceny plan zahrady
-  katKontrola: null,    // srovnani plochy obrysu s vymerou z katastru
   tab: 'garden',
   cropFilter: 'Vše',
   theme: null,
@@ -1079,12 +1024,11 @@ let state = {
   nakup: [],           // nakupni seznam: { id, text, cropId, hotovo }
   hledam: '',          // text v hledani plodin
 };
-/* Zásobník kroků zpět. Ukládá se celý plán, je malý a je to spolehlivé. */
+/* Zásobník kroků zpět. Ukládá se celý stav, je malý a je to spolehlivé. */
 let zpetZasobnik = [];
 function zapamatuj() {
   try {
     zpetZasobnik.push(JSON.stringify({
-      outline: state.outline, outlineDone: state.outlineDone, vedlejsi: state.vedlejsi,
       items: state.items, nextId: state.nextId,
     }));
     if (zpetZasobnik.length > 25) zpetZasobnik.shift();
@@ -1095,10 +1039,9 @@ function krokZpet() {
   if (!s) { toast('Není se kam vrátit'); return; }
   try {
     const p = JSON.parse(s);
-    state.outline = p.outline; state.outlineDone = p.outlineDone;
-    state.vedlejsi = p.vedlejsi; state.items = p.items; state.nextId = p.nextId;
-    state.sel = null; state.selVert = null;
-    save(); kresliMapu(); kresliZahonky(); toast('Vráceno zpět');
+    state.items = p.items; state.nextId = p.nextId;
+    state.sel = null;
+    save(); kresliZahonky(); toast('Vráceno zpět');
   } catch (e) { toast('Krok zpět se nepovedl'); }
 }
 
@@ -1126,9 +1069,7 @@ function save() {
 const zahradaAktivni = () => zahrady.find(z => z.id === aktivniZahrada) || zahrady[0];
 function cistyStav() {
   state = JSON.parse(JSON.stringify(VYCHOZI_STAV));
-  view = { ox: -3, oy: -3, scale: 11 };
   zpetZasobnik = [];
-  katStav = { stav:'idle', text:'' };
   seedShops();
 }
 function prepniZahradu(id) {
@@ -1140,8 +1081,7 @@ function prepniZahradu(id) {
   if (state.theme) document.documentElement.setAttribute('data-theme', state.theme);
   else document.documentElement.removeAttribute('data-theme');
   save();
-  prepni('map');
-  requestAnimationFrame(() => { if (!state.view) fitView(); });
+  prepni('beds');
   toast('Otevřeno: ' + (zahradaAktivni().nazev || 'zahrada'));
 }
 function novaZahrada(nazev) {
@@ -1151,8 +1091,8 @@ function novaZahrada(nazev) {
   aktivniZahrada = id;
   cistyStav();
   save();
-  prepni('map');
-  toast('Nová zahrada je připravená');
+  prepni('beds');
+  toast('Hotovo');
 }
 function prejmenujZahradu(id, nazev) {
   const z = zahrady.find(x => x.id === id);
@@ -1167,7 +1107,7 @@ function smazZahradu(id) {
     cistyStav();
     nactiStav(localStorage.getItem(klicZahrady(aktivniZahrada)));
   }
-  save(); prepni('map'); toast('Zahrada smazána');
+  save(); prepni('beds'); toast('Zahrada smazána');
 }
 function load() {
   let ix = null;
@@ -1237,8 +1177,7 @@ function nactiStav(raw) {
       }
     }
   } catch (e) {}
-  // prazdna zahrada, uzivatel si nacte svou parcelu nebo ji nakresli
-  state.outline = []; state.outlineDone = false; state.items = {}; state.vedlejsi = [];
+  state.items = {};
   seedShops();
 }
 function seedShops() {
@@ -1248,55 +1187,6 @@ function seedShops() {
 }
 
 /* Ukazkova zahrada u domu: parcela 1040 m2 s uriznutym rohem */
-function seed() {
-  state.outline = [[0,0],[28,0],[28,30],[22,38],[0,38]];
-  state.outlineDone = true;
-  state.adresa = '';
-  state.parcela = '1351/15';
-  state.items = {};
-  state.nextId = 1;
-  state.sel = null; state.selVert = null;
-  const add = (typ,x,y,w,h,nazev,cropId,datum,pozn,hnoj,zal,foto) => {
-    const id = 'p'+state.nextId++;
-    state.items[id] = { id, typ, cells: rectKeys(x, y, x+w, y+h), nazev, cropId: cropId||null,
-      datumVysadby: datum||'', poznamka: pozn||'', hnojeni: hnoj||[],
-      zalivka: zal||[], fotky: foto||[] };
-  };
-  add('house', 2, 2, 11, 9, 'Dům');
-  add('paved', 13, 3, 4, 6, 'Terasa');
-  add('paved', 13, 11, 3, 25, 'Cesta k zahradě');
-  add('bed', 3, 15, 8, 2, 'Rajčatový záhon', 'rajce', '2026-05-18', 'Odrůda Stupické, sazenice z trhu.',
-      [{ datum:'2026-04-12', co:'Kompost', mnozstvi:'2 kolečka', pozn:'Zaryto do hloubky rýče.' },
-       { datum:'2026-06-20', co:'Kopřivová zálivka', mnozstvi:'10 l', pozn:'Ředěno 1:10.' }],
-      ['2026-10-14','2026-10-18']);
-  add('bed', 3, 18, 8, 2, 'Kořenový záhon', 'mrkev', '2026-04-02', '',
-      [{ datum:'2026-03-20', co:'Kompost', mnozstvi:'1 kolečko', pozn:'Jen zralý, mrkev nesnáší svěží hnůj.' }],
-      ['2026-10-19']);
-  add('raised', 3, 21, 6, 1, 'Vyvýšený záhon', 'salat', '2026-08-20', 'Sít postupně po čtrnácti dnech.',
-      [{ datum:'2026-08-15', co:'Vermikompost', mnozstvi:'5 l', pozn:'' }],
-      ['2026-10-20']);
-  add('bed', 18, 15, 6, 1, 'Česnekový pás', 'cesnek', '2026-10-12', 'Paličák, sadba z loňska.',
-      [{ datum:'2026-09-28', co:'Kompost', mnozstvi:'1 kolečko', pozn:'Před výsadbou stroužků.' }],
-      ['2026-10-12']);
-  add('bed', 18, 17, 6, 2, 'Jahodník', 'jahody', '2026-08-14', 'Třetí rok, na jaře obnovit z výběžků.',
-      [{ datum:'2026-04-05', co:'Rohová moučka', mnozstvi:'300 g', pozn:'Po odstranění suchých listů.' }],
-      ['2026-10-16']);
-  add('bed', 17, 24, 5, 4, 'Dýně a cukety', 'dyne', '2026-05-22', '',
-      [{ datum:'2026-04-28', co:'Zralý hnůj', mnozstvi:'3 kolečka', pozn:'Do jamek, dýně jsou žravé.' }],
-      ['2026-10-11']);
-  add('trough', 13, 2, 4, 1, 'Truhlík u terasy', 'spenat', '2026-09-05', 'Na zimní trhání.', [], ['2026-10-20']);
-  add('pot', 17, 3, 1, 1, 'Kýbl 1', 'rajce', '2026-05-20', 'Balkonové rajče.', [], ['2026-10-19']);
-  add('pot', 17, 5, 1, 1, 'Kýbl 2', 'redkvicka', '2026-09-10', '', [], []);
-
-  seedShops();
-  state.cropPlan = {
-    rajce:  { shops:['o1','o6'], odruda:'Stupické polní rané' },
-    mrkev:  { shops:['o1'], odruda:'Nantská' },
-    cesnek: { shops:[], odruda:'Paličák — vlastní sadba z loňska' },
-    jahody: { shops:['o6'], odruda:'Korona' },
-    dyne:   { shops:['o2'], odruda:'Hokaido' },
-  };
-}
 
 function shrinkImage(dataUrl, maxW, cb) {
   const img = new Image();
@@ -1931,117 +1821,6 @@ const PIX = {
     '................','................','................','.....bbbbbb.....','.....bbbbbb.....','.bbbbbbbbbbbbbb.','.bbbbbbdddbbbbb.','.bbbbbddlddbwbb.','.bbbbddlllddbbb.','.bbbbdllllldbbb.','.bbbbddlllddbbb.','.bbbbbddlddbbbb.','.bbbbbbdddbbbbb.','.bbbbbbbbbbbbbb.','................','................'
   ] },
 };
-/* ============ DLAŽDICE ZAHRADY ============
-   Pixelartové textury: jeden metr je mřížka 16 × 16 pixelů, takže se
-   s plánem posouvají i přibližují. */
-const DLAZDICE = {
-  trava: { p:{'a':'#6aae46','b':'#71b74c','c':'#4f8c33','d':'#8ccb62'}, d:[
-    'dbbbdaaadbbbdaaa',
-    'cbbbcaaacbbbcaaa',
-    'bbbbaaaabbbbacaa',
-    'bbbbaaaabbbbcaca',
-    'aadabbdbaadabcdb',
-    'aacabbcbaacabbcb',
-    'aaaabbbbaaaabbbb',
-    'aaaabbbbaaaabbbb',
-    'dbbbdacadbbbdaaa',
-    'cbbbccaccbbbcaaa',
-    'bbbbaacabbbbaaaa',
-    'bbbbaaaabbbbaaaa',
-    'aacabbdbaadabbdb',
-    'acccbbcbaacabbcb',
-    'aacabbbbaaaabbbb',
-    'aaaabbbbaaaabbbb'
-  ] },
-  hlina: { p:{'e':'#7b5330','f':'#916539','g':'#5f3d22','h':'#4b2f18','i':'#a07749'}, d:[
-    'fffffeeeeefffffe',
-    'eieeegggggeeeeeg',
-    'igggihhhhhgggggh',
-    'hhhhhiffffhhhhhf',
-    'fffffeeeeefffffe',
-    'eeeeegggggeeeeig',
-    'ggggghhhhhggggih',
-    'hhhhhfifffhhhhhf',
-    'fffffeeeeefffffe',
-    'eeeeegggggeeeeig',
-    'ggggghhhhhgggggh',
-    'hhhhhfffffhhhhhf',
-    'fifffeeeeefffffe',
-    'eeeeegggggeeeeeg',
-    'igggghhhhhigggih',
-    'hhhhhiffffhhhhhf'
-  ] },
-  dlazba: { p:{'j':'#b7ae9c','k':'#968c7c','l':'#6b6354'}, d:[
-    'kkkkkkklkkkkkkkl',
-    'kjjjjjjlkjjjjjjl',
-    'kjjjjjjlkjjjjjjl',
-    'kjjjjjjlkjjjjjjl',
-    'kjjjjjjlkjjjjjjl',
-    'llllllllllllllll',
-    'kkkkklkkkkkkkkkl',
-    'kjjjjlkjjjjjjjjl',
-    'kjjjjlkjjjjjjjjl',
-    'kjjjjlkjjjjjjjjl',
-    'llllllllllllllll',
-    'kkkkkkkkklkkkkkl',
-    'kjjjjjjjjlkjjjjl',
-    'kjjjjjjjjlkjjjjl',
-    'kjjjjjjjjlkjjjjl',
-    'llllllllllllllll'
-  ] },
-  drevo: { p:{'m':'#a9763f','n':'#c0904f','o':'#7a5126'}, d:[
-    'nnnnnnnnnnnnnnnn',
-    'mmmmmmmmmmmmmmmm',
-    'mmmmoommmmmmmmmm',
-    'mmmmmmmmmmmmmmmm',
-    'oooooooooooooooo',
-    'nnnnnnnnnnnnnnnn',
-    'mmmmmmmmmmmmmmmm',
-    'mmmmmmmmmmmoommm',
-    'mmmmmmmmmmmmmmmm',
-    'oooooooooooooooo',
-    'nnnnnnnnnnnnnnnn',
-    'mmmmmmmmmmmmmmmm',
-    'mmmmmmmoommmmmmm',
-    'mmmmmmmmmmmmmmmm',
-    'oooooooooooooooo',
-    'nnnnnnnnnnnnnnnn'
-  ] },
-  strecha: { p:{'p':'#b04a38','q':'#8e3b2c','r':'#742f22','s':'#c75b46'}, d:[
-    'qsssqsssqsssqsss',
-    'qpppqpppqpppqppp',
-    'qpppqpppqpppqppp',
-    'rrrrrrrrrrrrrrrr',
-    'ssqsssqsssqsssqs',
-    'ppqpppqpppqpppqp',
-    'ppqpppqpppqpppqp',
-    'rrrrrrrrrrrrrrrr',
-    'qsssqsssqsssqsss',
-    'qpppqpppqpppqppp',
-    'qpppqpppqpppqppp',
-    'rrrrrrrrrrrrrrrr',
-    'ssqsssqsssqsssqs',
-    'ppqpppqpppqpppqp',
-    'ppqpppqpppqpppqp',
-    'rrrrrrrrrrrrrrrr'
-  ] },
-};
-/* Z dlaždice udělá SVG vzor ukotvený ke světu: metr = 16 pixelů. */
-function vzorDlazdice(id, nazev, s, ox, oy) {
-  const t = DLAZDICE[id];
-  if (!t) return '';
-  const px = s / 16;
-  let r = '';
-  for (let y = 0; y < 16; y++) {
-    const row = t.d[y];
-    for (let x = 0; x < 16; x++) {
-      const c = t.p[row[x]];
-      if (c) r += `<rect x="${(x*px).toFixed(3)}" y="${(y*px).toFixed(3)}" width="${(px*1.02).toFixed(3)}" height="${(px*1.02).toFixed(3)}" fill="${c}"/>`;
-    }
-  }
-  return `<pattern id="${nazev}" width="${s.toFixed(2)}" height="${s.toFixed(2)}" patternUnits="userSpaceOnUse" patternTransform="translate(${ox} ${oy})">${r}</pattern>`;
-}
-
 function pixSvg(id) {
   const s = PIX[id];
   if (!s) return '';
@@ -2186,30 +1965,30 @@ const cropArtId = (c) => (c && PLOD[c.id]) ? c.id : null;
    vypnout nebo doplnit vlastní — appka má radit tak, jak to dělá tenhle
    zahradník na týhle zahradě, ne obecně. */
 const RADY_ZAKLAD = [
-  { id:'r-leden', skupina:'Měsíc po měsíci', mesice:[1], nadpis:'Leden — plánování',
-    text:'Nakresli si, co kam přijde, a objednej osivo, dokud je z čeho vybírat. Zkontroluj uskladněné brambory a jablka, vyber nahnilé. Sníh ze skleníku a z keřů setřes, ať je neroztrhá.' },
-  { id:'r-unor', skupina:'Měsíc po měsíci', mesice:[2], nadpis:'Únor — první výsevy na okně',
-    text:'Rajčata, papriky a celer vysej do truhlíku na okno. Potřebují teplo kolem 20 °C a hodně světla, jinak se vytáhnou. Ovocné stromy prořež, dokud spí a nemrzne pod −5 °C.' },
-  { id:'r-brezen', skupina:'Měsíc po měsíci', mesice:[3], nadpis:'Březen — půda se probouzí',
-    text:'Jakmile půda není rozbředlá, nahrab záhony a zarej kompost. Vysej mrkev, ředkvičku, hrášek a špenát. Sazenice z okna přepíchej do větších kelímků.' },
-  { id:'r-duben', skupina:'Měsíc po měsíci', mesice:[4], nadpis:'Duben — sázení naplno',
-    text:'Brambory do země, cibule a česnek dokončit. Sazenice otužuj — vynášej je přes den ven. Pozor na noční mrazíky, netkanou textilii měj po ruce.' },
-  { id:'r-kveten', skupina:'Měsíc po měsíci', mesice:[5], nadpis:'Květen — až po zmrzlých',
-    text:'Rajčata, papriky, cukety a dýně ven až po 15. květnu. Záhony mulčuj, ušetří to polovinu zálivky. Plevel vytrhej, dokud je malý.' },
-  { id:'r-cerven', skupina:'Měsíc po měsíci', mesice:[6], nadpis:'Červen — péče a první sklizně',
-    text:'Rajčatům vyštipuj zálistky a vyvazuj je. Zalévej vydatně a ráno, ke korenům. Sklízej hrášek, ředkvičku, salát a jahody.' },
-  { id:'r-cervenec', skupina:'Měsíc po měsíci', mesice:[7], nadpis:'Červenec — sucho a sklizeň',
-    text:'Hlavní sezóna zálivky. Radši jednou týdně vydatně než denně po troše — kořeny musí jít za vodou do hloubky. Po sklizni raných plodin zasej druhou várku salátu nebo špenátu.' },
-  { id:'r-srpen', skupina:'Měsíc po měsíci', mesice:[8], nadpis:'Srpen — sbírej a zakládej',
-    text:'Hlavní sklizeň rajčat, cuket a fazolí. Zakládej jahodník z výběžků. Na uvolněné záhony zasej zelené hnojení, třeba hořčici nebo svazenku.' },
-  { id:'r-zari', skupina:'Měsíc po měsíci', mesice:[9], nadpis:'Září — podzimní práce',
-    text:'Dýně sklízej, než přijde první mrazík. Vysej polníček a špenát na přezimování. Kompost přehoď a prolej.' },
-  { id:'r-rijen', skupina:'Měsíc po měsíci', mesice:[10], nadpis:'Říjen — sklizeň a česnek',
-    text:'Sklidit zbytek kořenové zeleniny, než přijdou mrazy. Sázej česnek — do poloviny listopadu stihne zakořenit. Zalévat se venku už nemusí.' },
-  { id:'r-listopad', skupina:'Měsíc po měsíci', mesice:[11], nadpis:'Listopad — zazimování',
-    text:'Záhony zakryj kompostem nebo listím, holá půda v zimě trpí. Hadice vypusť, konve obrať dnem vzhůru, ať nepopraskají. Květináče odnes pod střechu.' },
-  { id:'r-prosinec', skupina:'Měsíc po měsíci', mesice:[12], nadpis:'Prosinec — klid',
-    text:'Zahrada spí. Projdi si zápisy sezóny: co se urodilo, co uhynulo a proč. Z toho vyjde plán na příští rok.' },
+  { id:'r-leden', skupina:'Měsíc po měsíci', mesice:[1], nadpis:'Plánování',
+    text:'Objednej osivo. Zkontroluj uskladněné brambory a jablka.' },
+  { id:'r-unor', skupina:'Měsíc po měsíci', mesice:[2], nadpis:'První výsevy na okně',
+    text:'Rajčata, papriky a celer vysej do truhlíku na okno. Potřebují teplo a hodně světla.' },
+  { id:'r-brezen', skupina:'Měsíc po měsíci', mesice:[3], nadpis:'Půda se probouzí',
+    text:'Nahrab záhony a zarej kompost. Vysej mrkev, ředkvičku, hrášek a špenát.' },
+  { id:'r-duben', skupina:'Měsíc po měsíci', mesice:[4], nadpis:'Sázení naplno',
+    text:'Brambory do země, cibule a česnek dokončit. Sazenice otužuj, pozor na noční mrazíky.' },
+  { id:'r-kveten', skupina:'Měsíc po měsíci', mesice:[5], nadpis:'Až po zmrzlých',
+    text:'Rajčata, papriky, cukety a dýně ven až po 15. květnu. Záhony mulčuj.' },
+  { id:'r-cerven', skupina:'Měsíc po měsíci', mesice:[6], nadpis:'Péče a první sklizně',
+    text:'Rajčatům vyštipuj zálistky a vyvazuj je. Sklízej hrášek, ředkvičku, salát a jahody.' },
+  { id:'r-cervenec', skupina:'Měsíc po měsíci', mesice:[7], nadpis:'Sucho a sklizeň',
+    text:'Zalévej ráno ke kořenům, vydatně a méně často. Mulč ušetří polovinu vody.' },
+  { id:'r-srpen', skupina:'Měsíc po měsíci', mesice:[8], nadpis:'Sbírej a zakládej',
+    text:'Hlavní sklizeň rajčat, cuket a fazolí. Na uvolněné záhony zasej zelené hnojení.' },
+  { id:'r-zari', skupina:'Měsíc po měsíci', mesice:[9], nadpis:'Podzimní práce',
+    text:'Dýně sklízej před prvním mrazíkem. Vysej polníček a špenát na přezimování.' },
+  { id:'r-rijen', skupina:'Měsíc po měsíci', mesice:[10], nadpis:'Sklizeň a česnek',
+    text:'Sklidit kořenovou zeleninu před mrazy. Česnek sázej do poloviny listopadu.' },
+  { id:'r-listopad', skupina:'Měsíc po měsíci', mesice:[11], nadpis:'Zazimování',
+    text:'Záhony zakryj kompostem nebo listím. Hadice vypusť, konve obrať dnem vzhůru.' },
+  { id:'r-prosinec', skupina:'Měsíc po měsíci', mesice:[12], nadpis:'Klid',
+    text:'Zahrada spí. Projdi si zápisy sezóny a naplánuj další rok.' },
   { id:'r-zalivka', skupina:'Zásady', mesice:[], nadpis:'Jak zalévat',
     text:'Ráno, ke korenům, vydatně a méně často. Voda na listech za slunce pálí a v noci zve plíseň. Mulč ze slámy nebo posekané trávy udrží vláhu výrazně déle.' },
   { id:'r-postup', skupina:'Zásady', mesice:[], nadpis:'Osevní postup',
@@ -2269,9 +2048,8 @@ function bbox(pts) {
 const ck = (x, y) => x + ',' + y;
 const cxy = (k) => { const p = k.split(','); return [ +p[0], +p[1] ]; };
 const cellsOf = (it) => (it && it.cells) || [];
-const itArea = (it) => (PRVKY[it.typ] && PRVKY[it.typ].maly)
-  ? ((it.rozmer || PRVKY[it.typ].rozmer).w * (it.rozmer || PRVKY[it.typ].rozmer).h)
-  : cellsOf(it).length;
+/* Plocha v m2. Nove zahony maji rozmer, zahony z puvodniho planu ctverecky. */
+const itArea = (it) => (it && it.rozmer) ? it.rozmer.w * it.rozmer.h : cellsOf(it).length;
 const itRozmer = (it) => (PRVKY[it.typ] && PRVKY[it.typ].maly && it.rozmer)
   ? { w: it.rozmer.w, h: it.rozmer.h } : null;
 function itBBox(it) {
@@ -2445,18 +2223,6 @@ function reshapeRect(it, w, h) {
   addCells(it, rectKeys(b.x0, b.y0, b.x0 + Math.max(1, Math.round(w)), b.y0 + Math.max(1, Math.round(h))));
 }
 /* Prvek je v zahrade, kdyz lezi v obrysu nebo na nektere vedlejsi parcele */
-function itemInside(it) {
-  if (!state.outlineDone || state.outline.length < 3) return true;
-  const plochy = [state.outline].concat(state.vedlejsi || []);
-  const cs = cellsOf(it);
-  if (!cs.length) return true;
-  let uvnitr = 0;
-  cs.forEach(k => {
-    const c = cxy(k), x = c[0]+0.5, y = c[1]+0.5;
-    if (plochy.some(poly => poly.length >= 3 && pointInPoly(x, y, poly))) uvnitr++;
-  });
-  return uvnitr / cs.length >= 0.6;
-}
 /* Hrany unie ctverecku: kreslime linku jen tam, kde vedle neni dalsi ctverecek */
 function edgeSegments(it) {
   const s = new Set(cellsOf(it));
@@ -2544,6 +2310,8 @@ function lok() {
    zakazany, takze to tise selze a appka pouzije ulozena data. Kdekoli jinde
    (vlastni hosting, WebView v aplikaci) to bezi naplno. */
 const DNY_KR = ['Ne','Po','Út','St','Čt','Pá','So'];
+const velke = (t) => String(t||'').charAt(0).toUpperCase() + String(t||'').slice(1);
+const DNY_PLNE = ['Neděle','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'];
 let liveStav = { stav:'idle', chyba:'' };
 
 async function nactiZivePocasi(dotaz) {
@@ -2846,7 +2614,7 @@ function dialogPorostu(id, typ) {
     d.querySelector('#u-zrus').onclick = zavri;
     d.querySelector('#u-ok').onclick = () => {
       zapisUdalost(it, uhyn ? 'uhyn' : 'dosadba', n, uhyn ? duvod : '');
-      zavri(); kresliZahonky(); kresliMapu();
+      zavri(); kresliZahonky();
       toast(uhyn ? `Zapsáno: −${n} (${duvod})` : `Zapsáno: +${n} dosazeno`);
     };
   };
@@ -2876,7 +2644,7 @@ function dialogPoctu(id) {
   d.querySelector('#pc-ok').onclick = () => {
     const v = parseInt(d.querySelector('#pc-n').value, 10);
     if (v >= 0) it.rostliny = v;
-    save(); zavri(); kresliZahonky(); kresliMapu();
+    save(); zavri(); kresliZahonky();
   };
 }
 const todayISO = () => new Date().toISOString().slice(0,10);
@@ -2962,7 +2730,7 @@ function postupRada(it) {
 function dalsiKrok(b) {
   const c = crop(b.cropId);
   const m = new Date().getMonth() + 1;
-  if (!c) return { ik:'sazenice', t:'Vyber, co tu poroste', s:'Zatím tu nic není. Teprve podle plodiny ti appka poradí, kdy sít, zalévat a sklízet.', akce:'edit' };
+  if (!c) return { ik:'sazenice', t:'Vyber plodinu', s:'Pak začnou chodit úkoly.', akce:'edit' };
 
   if (c.harvest.includes(m)) {
     const ls = lastHarvest(b);
@@ -2997,7 +2765,7 @@ function dalsiKrok(b) {
     if (prsi) {
       const d = dny.slice(0,2).find(x => maMm ? x.mm >= 3 : x.p >= 60);
       return { ik:'dest', t:'Zalévat nemusíš', akce:null,
-        s:`${d.d} ${maMm && d.mm > 0 ? 'spadne ' + fmtN(d.mm) + ' mm' : 'je ' + d.p + ' % šance na déšť'}. Nech to na přírodu.` };
+        s:`${d.d} ${maMm && d.mm > 0 ? 'spadne ' + fmtN(d.mm) + ' mm' : 'je ' + d.p + ' % šance na déšť'}` };
     }
   }
 
@@ -3018,10 +2786,9 @@ function dalsiKrok(b) {
 
   if (m >= 10 || m <= 2) {
     const r = postupRada(b);
-    return { ik:'klid', t:'Teď je klid', akce:null,
-      s: r || `${c.nazev} má po sezóně. Přes zimu stačí záhon zakrýt kompostem nebo listím.` };
+    return { ik:'klid', t:'Klid', akce:null, s: r || 'Po sezóně. Zakryj kompostem nebo listím.' };
   }
-  return { ik:'klid', t:'Nic nutného', akce:null, s:`${c.nazev} teď nic nepotřebuje. Příští úkon se objeví sám.` };
+  return { ik:'klid', t:'Klid', akce:null, s:'Nic nutného.' };
 }
 function lastWater(it) {
   const z = (it.zalivka || []).slice().sort();
@@ -3040,63 +2807,6 @@ function fotky(it) {
   return (it.fotky || []).slice().sort((x,y) => (y.datum||'') < (x.datum||'') ? -1 : 1);
 }
 /* Maly nahled pudorysu se zvyraznenym zahonem */
-function miniPlan(hiId, size) {
-  const all = [];
-  if (state.outline.length >= 2) all.push(...state.outline);
-  items().forEach(i => { const b = itBBox(i); all.push([b.x0,b.y0],[b.x1,b.y1]); });
-  if (!all.length) return '';
-  const g = bbox(all);
-  const gw = Math.max(g.x1-g.x0, 1), gh = Math.max(g.y1-g.y0, 1);
-  const it = state.items[hiId];
-
-  // Okno vyrezu: kolem zahonu nechame kontext podle jeho velikosti, ne celou zahradu
-  let side, cx, cy, crop_ = false;
-  if (it && itArea(it)) {
-    const b = itBBox(it);
-    const pad = clamp(Math.max(b.w, b.h) * 0.75, 3, 10);
-    side = Math.max(b.w, b.h) + pad*2;
-    cx = (b.x0+b.x1)/2; cy = (b.y0+b.y1)/2;
-    if (side >= Math.max(gw, gh)) {
-      side = Math.max(gw, gh) + 2; cx = (g.x0+g.x1)/2; cy = (g.y0+g.y1)/2;
-    } else {
-      crop_ = true;
-      if (side <= gw) cx = clamp(cx, g.x0 + side/2, g.x1 - side/2);
-      if (side <= gh) cy = clamp(cy, g.y0 + side/2, g.y1 - side/2);
-    }
-  } else {
-    side = Math.max(gw, gh) + 2; cx = (g.x0+g.x1)/2; cy = (g.y0+g.y1)/2;
-  }
-  const wx0 = cx - side/2, wy0 = cy - side/2;
-  const s = size / side;
-  const X = (x) => ((x-wx0)*s).toFixed(1), Y = (y) => ((y-wy0)*s).toFixed(1);
-
-  const parts = [`<rect width="${size}" height="${size}" fill="var(--paper)"/>`];
-  if (state.outlineDone && state.outline.length >= 3) {
-    parts.push(`<polygon points="${state.outline.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.6"/>`);
-  }
-  const zo = { paved:0, house:1, bed:2 }, ov = (s+0.5).toFixed(1);
-  // kreslime jen to, co do vyrezu zasahuje
-  items().filter(i => {
-    const b = itBBox(i);
-    return b.x1 > wx0 && b.x0 < wx0+side && b.y1 > wy0 && b.y0 < wy0+side;
-  }).sort((x,y)=>(zo[x.typ]||0)-(zo[y.typ]||0)).forEach(i => {
-    const hi = i.id === hiId, d = PRVKY[i.typ] || PRVKY.bed;
-    const c = crop(i.cropId);
-    let fp = '';
-    cellsOf(i).forEach(k => { const q = cxy(k); fp += `M${X(q[0])} ${Y(q[1])}h${ov}v${ov}h-${ov}Z`; });
-    const fill = hi ? 'var(--warn)' : ((i.typ === 'bed' && c) ? 'var(--acc)' : d.fill);
-    parts.push(`<path d="${fp}" fill="${fill}" fill-opacity="${hi?1:0.8}"/>`);
-    if (!hi) parts.push(`<path d="${fp}" fill="none" stroke="${d.line}" stroke-width="0.7" opacity=".5"/>`);
-  });
-  if (it && itArea(it)) {
-    const b = itBBox(it);
-    parts.push(`<rect x="${X(b.x0)}" y="${Y(b.y0)}" width="${(b.w*s).toFixed(1)}" height="${(b.h*s).toFixed(1)}" fill="none" stroke="var(--warn)" stroke-width="2.4" rx="2"/>`);
-  }
-  if (crop_) {
-    parts.push(`<text x="${size-3}" y="${size-3}" text-anchor="end" font-size="7.5" font-weight="800" fill="var(--ink3)">${Math.round(side)} m</text>`);
-  }
-  return `<svg class="mini" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-label="Poloha v zahradě">${parts.join('')}</svg>`;
-}
 const cropFotky = (id) => (state.cropFoto && state.cropFoto[id]) || [];
 /* Ikona plodiny na plánu: výchozí emoji, vlastní emoji, nebo fotka */
 const cropIkona = (id) => (state.cropIkona && state.cropIkona[id]) || null;
@@ -3170,21 +2880,6 @@ function hnojeniZanedbano(it) {
   return d != null && d > 365;
 }
 
-
-/* ============ KATASTR ============
-   Obrys zahrady z verejnych sluzeb CUZK, bez klice a bez registrace.
-
-   1) adresa + PSC -> souradnice (Nominatim, ma importovana adresni mista z RUIAN)
-   2) parcely v okoli            (inspire-cp-wfs, typenames cp:CadastralParcel)
-   3) budovy v okoli             (inspire-CPX-wfs, typenames cp-ext:Building)
-
-   Parcela, na ktere stoji budova, je zastavena plocha. Parcela bez budovy je
-   zahrada nebo travni porost - a presne ta nas zajima. */
-const CUZK_CP  = 'https://services.cuzk.cz/wfs/inspire-cp-wfs.asp';
-const CUZK_CPX = 'https://services.cuzk.cz/wfs/inspire-CPX-wfs.asp';
-const CRS84 = 'http://www.opengis.net/def/crs/EPSG/0/4326';
-const CP_NS = 'http://inspire.ec.europa.eu/schemas/cp/4.0';
-const CPX_NS = 'http://services.cuzk.cz/xsd/inspire/cp-ext/4.0';
 
 /* V aplikaci jde pozadavek pres nativni most, ktery obchazi CORS. */
 async function httpGet(url, accept) {
@@ -3279,346 +2974,6 @@ function restartAplikace() {
   location.reload();
 }
 
-async function geokoduj(dotaz) {
-  const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=cz&q='
-    + encodeURIComponent(dotaz);
-  const j = JSON.parse(await httpGet(u, 'application/json'));
-  if (!j || !j.length) return null;
-  return { lat: parseFloat(j[0].lat), lon: parseFloat(j[0].lon), nazev: j[0].display_name };
-}
-
-/* Chyba je jen tehdy, kdyz je ExceptionReport korenem dokumentu. Sluzba totiz
-   k platne odpovedi pripojuje truncatedResponse s ExceptionReport uvnitr. */
-function chybaSluzby(xml) {
-  if (!xml) return 'prázdná odpověď';
-  let doc;
-  try { doc = new DOMParser().parseFromString(xml, 'application/xml'); }
-  catch (q) { return 'odpověď nejde přečíst'; }
-  const root = doc.documentElement;
-  if (!root || doc.querySelector('parsererror')) return 'odpověď nejde přečíst';
-  if (root.localName !== 'ExceptionReport') return null;
-  const t = root.getElementsByTagNameNS('*', 'ExceptionText');
-  if (t.length) return (t[0].textContent || '').trim().slice(0, 200);
-  return 'služba vrátila chybové hlášení';
-}
-
-/* Souradnice ze znacky: poradi os overujeme podle rozsahu CR */
-function paryZTextu(txt) {
-  const c = (txt || '').trim().split(/\s+/).map(Number);
-  const out = [];
-  for (let k = 0; k + 1 < c.length; k += 2) {
-    const a = c[k], b = c[k+1];
-    const ok = (a > 48 && a < 52 && b > 12 && b < 19);
-    out.push(ok ? [a, b] : [b, a]);
-  }
-  return out;
-}
-
-/* Parcely: pole polygonu, kazdy { body:[[lat,lon]], cislo, vymera } */
-function parsujParcely(xml) {
-  const doc = new DOMParser().parseFromString(xml, 'application/xml');
-  const out = [];
-  const cleny = doc.getElementsByTagNameNS('*', 'CadastralParcel');
-  for (let i = 0; i < cleny.length; i++) {
-    const el = cleny[i];
-    const pl = el.getElementsByTagNameNS('*', 'posList');
-    if (!pl.length) continue;
-    const body = paryZTextu(pl[0].textContent);
-    if (body.length < 4) continue;
-    const lab = el.getElementsByTagNameNS('*', 'label');
-    const ar = el.getElementsByTagNameNS('*', 'areaValue');
-    out.push({
-      body,
-      cislo: lab.length ? (lab[0].textContent || '').trim() : '',
-      vymera: ar.length ? parseFloat(ar[0].textContent) : null,
-    });
-  }
-  return out;
-}
-
-/* Budovy: jen poloha symbolu a natoceni, pudorys sluzba nedava */
-function parsujBudovy(xml) {
-  const doc = new DOMParser().parseFromString(xml, 'application/xml');
-  const out = [];
-  const cleny = doc.getElementsByTagNameNS('*', 'Building');
-  for (let i = 0; i < cleny.length; i++) {
-    const pos = cleny[i].getElementsByTagNameNS('*', 'pos');
-    if (!pos.length) continue;
-    const p = paryZTextu(pos[0].textContent);
-    if (!p.length) continue;
-    const rot = cleny[i].getElementsByTagNameNS('*', 'rotation');
-    out.push({ lat: p[0][0], lon: p[0][1], uhel: rot.length ? parseFloat(rot[0].textContent) || 0 : 0 });
-  }
-  return out;
-}
-
-const vPolygonu = (lat, lon, body) => pointInPoly(lon, lat, body.map(q => [q[1], q[0]]));
-
-/* Sousedni parcely sdili hranu, ale ne vzdy i lomovy bod. Proto meríme
-   vzdalenost vrcholu jedne parcely od hran te druhe. */
-function vzdalenostOdUsecky(p, a, b) {
-  const dx = b[0]-a[0], dy = b[1]-a[1];
-  const L = dx*dx + dy*dy;
-  const t = L ? Math.max(0, Math.min(1, ((p[0]-a[0])*dx + (p[1]-a[1])*dy) / L)) : 0;
-  return Math.hypot(p[0]-(a[0]+t*dx), p[1]-(a[1]+t*dy));
-}
-function sousedi(a, b, tol) {
-  tol = tol || 1.0;
-  const lat0 = a[0][0];
-  const naM = (p) => [ (p[1]) * 111320 * Math.cos(lat0*Math.PI/180), p[0] * 110540 ];
-  const A = a.map(naM), B = b.map(naM);
-  for (const dvojice of [[A,B],[B,A]]) {
-    const X = dvojice[0], Y = dvojice[1];
-    for (const q of X) {
-      for (let i = 0; i < Y.length; i++) {
-        if (vzdalenostOdUsecky(q, Y[i], Y[(i+1) % Y.length]) < tol) return true;
-      }
-    }
-  }
-  return false;
-}
-/* 23/1 a 23/2 jsou dily tehoz puvodniho pozemku, obvykle jednoho vlastnika */
-const kmenCisla = (c) => String(c || '').split('/')[0].trim();
-
-/* Natoceni: najdeme smer, ve kterem ma parcela nejmensi opsany obdelnik,
-   a postavime ji na vysku - na telefonu se tak vyuzije cela obrazovka. */
-function hezkeNatoceni(body) {
-  let nej = { uhel: 0, plocha: Infinity, w: 0, h: 0 };
-  for (let i = 0; i < body.length; i++) {
-    const a = body[i], b = body[(i+1) % body.length];
-    const uhel = Math.atan2(b[1]-a[1], b[0]-a[0]);
-    const ot = body.map(p => otoc(p, -uhel));
-    const xs = ot.map(p=>p[0]), ys = ot.map(p=>p[1]);
-    const w = Math.max(...xs)-Math.min(...xs), h = Math.max(...ys)-Math.min(...ys);
-    if (w*h < nej.plocha) nej = { uhel, plocha: w*h, w, h };
-  }
-  // naPlan otaci o +uhel, merili jsme o -uhel; na vysku = delsi strana svisle
-  return nej.w > nej.h ? -nej.uhel + Math.PI/2 : -nej.uhel;
-}
-const otoc = (p, u) => [ p[0]*Math.cos(u) - p[1]*Math.sin(u), p[0]*Math.sin(u) + p[1]*Math.cos(u) ];
-
-/* Prevod stupnu na metry kolem referencniho bodu, pak natoceni a posun do pocatku */
-function naPlan(body, lat0, lon0, uhel) {
-  const mLat = 110540, mLon = 111320 * Math.cos(lat0 * Math.PI / 180);
-  let m = body.map(p => [ (p[1]-lon0)*mLon, -(p[0]-lat0)*mLat ]);
-  if (uhel) m = m.map(p => otoc(p, uhel));
-  return m;
-}
-function doPocatku(sada) {
-  const vse = [].concat(...sada);
-  const x0 = Math.min(...vse.map(p=>p[0])), y0 = Math.min(...vse.map(p=>p[1]));
-  return sada.map(poly => poly.map(p => [
-    Math.round((p[0]-x0)*10)/10, Math.round((p[1]-y0)*10)/10 ]));
-}
-function bezDuplicitnihoKonce(m) {
-  if (m.length > 2) {
-    const a = m[0], b = m[m.length-1];
-    if (Math.abs(a[0]-b[0]) < 0.2 && Math.abs(a[1]-b[1]) < 0.2) m.pop();
-  }
-  return m;
-}
-
-let katStav = { stav:'idle', text:'' };
-
-async function nactiParcelu(dotaz) {
-  katStav = { stav:'hledam', text:'Hledám adresu…' };
-  kresliMapu();
-  const m = await geokoduj(dotaz);
-  if (!m) {
-    katStav = { stav:'chyba', text:'Adresu „' + dotaz + '" jsem nenašel. Zkus doplnit PSČ nebo obec.' };
-    kresliMapu(); return;
-  }
-
-  katStav = { stav:'hledam', text:'Stahuji parcely z katastru…' };
-  kresliMapu();
-  // asi 90 x 90 m. Vetsi vyrez v zastavbe narazi na strop poctu parcel
-  // a hledana zahrada se do odpovedi vubec nedostane.
-  const d = 0.00042;
-  const dLon = d / Math.cos(m.lat * Math.PI / 180);
-  const bbox = [ m.lat-d, m.lon-dLon, m.lat+d, m.lon+dLon ].map(x=>x.toFixed(6)).join(',');
-  const uP = CUZK_CP + '?service=WFS&version=2.0.0&request=GetFeature'
-    + '&typenames=' + encodeURIComponent('cp:CadastralParcel')
-    + '&namespaces=' + encodeURIComponent('xmlns(cp,' + CP_NS + ')')
-    + '&count=60&srsName=' + encodeURIComponent(CRS84)
-    + '&BBOX=' + bbox + ',' + encodeURIComponent(CRS84);
-  const xmlP = await httpGet(uP, 'application/xml');
-  const chyba = chybaSluzby(xmlP);
-  if (chyba) { katStav = { stav:'chyba', text:'Katastr odmítl dotaz: ' + chyba }; kresliMapu(); return; }
-  const parcely = parsujParcely(xmlP);
-  if (!parcely.length) {
-    katStav = { stav:'chyba', text:'Katastr tu nenašel parcely. Může jít o území bez digitální mapy.' };
-    kresliMapu(); return;
-  }
-
-  // budovy jsou nepovinne: kdyz sluzba nedopovi, jedeme dal bez nich
-  let budovy = [];
-  try {
-    const uB = CUZK_CPX + '?service=WFS&version=2.0.0&request=GetFeature'
-      + '&typenames=' + encodeURIComponent('cp-ext:Building')
-      + '&namespaces=' + encodeURIComponent('xmlns(cp-ext,' + CPX_NS + ')')
-      + '&count=60&srsName=' + encodeURIComponent(CRS84)
-      + '&BBOX=' + bbox + ',' + encodeURIComponent(CRS84);
-    const xmlB = await httpGet(uB, 'application/xml');
-    if (!chybaSluzby(xmlB)) budovy = parsujBudovy(xmlB);
-  } catch (q) {}
-
-  // ke kazde parcele poznamename, jestli na ni stoji budova
-  parcely.forEach(p => {
-    p.zastavena = budovy.some(b => vPolygonu(b.lat, b.lon, p.body));
-    p.budovy = budovy.filter(b => vPolygonu(b.lat, b.lon, p.body));
-  });
-
-  const adresni = parcely.findIndex(p => vPolygonu(m.lat, m.lon, p.body));
-  if (adresni < 0) {
-    katStav = { stav:'chyba', text:'Adresu jsem našel, ale nepadla do žádné parcely. Zkus přesnější adresu.' };
-    kresliMapu(); return;
-  }
-
-  // Sousedni parcela bez budovy muze byt zahrada, ale taky ulice nebo
-  // verejna zelen. Rozhoduje kmen cisla: 23/2 patri k domu na 23/1.
-  const adr = parcely[adresni];
-  const adrKmen = kmenCisla(adr.cislo);
-  parcely.forEach((q, i) => {
-    q.sousedi = i === adresni || sousedi(q.body, adr.body);
-    q.stejnyKmen = kmenCisla(q.cislo) === adrKmen;
-  });
-  const vybrane = new Set([adresni]);
-  parcely.forEach((q, i) => {
-    if (i === adresni || q.zastavena || !q.sousedi) return;
-    if (q.stejnyKmen) vybrane.add(i);
-  });
-  // kdyz se podle cisla nic nenaslo, vezmeme jedinou rozumne velkou sousedni
-  if (vybrane.size === 1) {
-    const kand = parcely.map((q,i)=>({q,i}))
-      .filter(o => o.i !== adresni && !o.q.zastavena && o.q.sousedi
-                   && o.q.vymera && o.q.vymera <= Math.max(1200, (adr.vymera||300) * 4));
-    if (kand.length === 1) vybrane.add(kand[0].i);
-  }
-
-  const nabidka = parcely.map((q,i) => ({ q, i }))
-    .filter(o => o.i === adresni || (o.q.sousedi && (!o.q.vymera || o.q.vymera < 8000)))
-    .sort((x,y) => (x.i === adresni ? -1 : y.i === adresni ? 1
-      : (y.q.stejnyKmen - x.q.stejnyKmen) || ((x.q.vymera||0) - (y.q.vymera||0))));
-  state.katParcely = nabidka.map(o => ({
-    cislo: o.q.cislo, vymera: o.q.vymera, zastavena: o.q.zastavena,
-    stejnyKmen: o.q.stejnyKmen, adresni: o.i === adresni,
-    body: o.q.body, budovy: o.q.budovy, vybrana: vybrane.has(o.i),
-  }));
-  state.katStred = { lat: m.lat, lon: m.lon };
-  state.katObec = (m.nazev || '').split(',').slice(0,3).join(',').trim();
-  state.adresa = dotaz;
-  postavZahradu();
-  katStav = { stav:'vyber', text:'' };
-  state.panelAdresa = false;
-  save(); kresliMapu();
-  requestAnimationFrame(() => fitView());
-}
-
-/* Z vybranych parcel postavi novou prazdnou zahradu: obrys, dum, zadne zahony */
-function postavZahradu() {
-  const vyb = (state.katParcely || []).filter(p => p.vybrana);
-  if (!vyb.length) return;
-  // uplne novy plan: nic z predchozi zahrady nezustava
-  state.outline = []; state.outlineDone = false; state.vedlejsi = [];
-  state.items = {}; state.nextId = 1;
-  state.sel = null; state.selVert = null; state.tool = 'pan'; state.zamek = false;
-  const s = state.katStred;
-
-  // natoceni pocitame z nejvetsi vybrane parcely
-  const hlavni = vyb.slice().sort((a,b) => plochaStupnu(b.body) - plochaStupnu(a.body))[0];
-  const uhel = hezkeNatoceni(naPlan(hlavni.body, s.lat, s.lon, 0));
-
-  const sada = vyb.map(p => naPlan(p.body, s.lat, s.lon, uhel));
-  const budovyBody = [];
-  vyb.forEach(p => (p.budovy || []).forEach(b => {
-    budovyBody.push(naPlan([[b.lat, b.lon]], s.lat, s.lon, uhel)[0]);
-  }));
-  const vsechno = doPocatku(sada.concat(budovyBody.map(b => [b])));
-  const obrysy = vsechno.slice(0, sada.length).map(bezDuplicitnihoKonce);
-  const domy = vsechno.slice(sada.length).map(a => a[0]);
-
-  // obrysem je nejvetsi parcela bez budovy, tedy zahrada. Zastavene az potom.
-  const poradi = obrysy.map((o,i) => ({ o, z: !!vyb[i].zastavena, v: vyb[i].vymera }));
-  poradi.sort((a,b) => (a.z === b.z) ? polyArea(b.o) - polyArea(a.o) : (a.z ? 1 : -1));
-  // Kontrola rozmeru proti katastru. Plan je v metrech, takze priblizeni
-  // s nim nehybe — tady jen overime, ze prepocet stupnu na metry nesedl vedle.
-  const hl2 = srovnejVymeru(poradi[0].o, poradi[0].v);
-  poradi[0].o = hl2.poly;
-  state.katKontrola = { plocha: hl2.plocha, vymera: hl2.vymera, upraveno: hl2.upraveno };
-  state.outline = poradi[0].o;
-  state.outlineDone = true;
-  state.vedlejsi = poradi.slice(1).map(q => srovnejVymeru(q.o, q.v).poly);
-
-  // nova zahrada: zadne zahony, jen dum podle katastru
-  state.items = {};
-  state.nextId = 1;
-  state.sel = null; state.selVert = null;
-  domy.forEach((d, i) => {
-    const x = Math.max(0, Math.round(d[0]) - 3), y = Math.max(0, Math.round(d[1]) - 3);
-    const id = 'p' + state.nextId++;
-    state.items[id] = { id, typ:'house', cells: rectKeys(x, y, x+7, y+7),
-      nazev: domy.length > 1 ? 'Dům ' + (i+1) : 'Dům',
-      cropId:null, datumVysadby:'', poznamka:'', fotky:[], hnojeni:[], zalivka:[], rostliny:null };
-  });
-}
-/* Katastr u kazde parcely uvadi vymeru v m². Kdyz nase geometrie vyjde jinak
-   nez o par promile, prepocet stupnu na metry se nekde rozesel — polygon
-   proto nafoukneme nebo zmensime kolem jeho stredu, aby plocha sedela.
-   Tvar ani pomer stran se tim nemeni. */
-function srovnejVymeru(poly, vymera) {
-  const plocha = polyArea(poly);
-  if (!vymera || !plocha || poly.length < 3) return { poly, plocha, vymera, upraveno:false };
-  const pomer = vymera / plocha;
-  if (!isFinite(pomer) || pomer <= 0 || Math.abs(pomer - 1) <= 0.02) {
-    return { poly, plocha, vymera, upraveno:false };
-  }
-  if (pomer < 0.5 || pomer > 2) return { poly, plocha, vymera, upraveno:false };
-  const k = Math.sqrt(pomer);
-  const cx = poly.reduce((a,q) => a + q[0], 0) / poly.length;
-  const cy = poly.reduce((a,q) => a + q[1], 0) / poly.length;
-  const np = poly.map(q => [ cx + (q[0]-cx)*k, cy + (q[1]-cy)*k ]);
-  return { poly: np, plocha: polyArea(np), vymera, upraveno:true };
-}
-function plochaStupnu(body) {
-  let s = 0;
-  for (let i = 0; i < body.length; i++) {
-    const a = body[i], b = body[(i+1) % body.length];
-    s += a[0]*b[1] - b[0]*a[1];
-  }
-  return Math.abs(s)/2;
-}
-
-function nactiObrys() {
-  const a = (el('addr-input').value || '').trim();
-  const psc = ((el('psc-input') || {}).value || '').trim();
-  if (!a) { toast('Napiš ulici a číslo popisné'); return; }
-  state.adresa = a; state.psc = psc; save();
-  nactiParcelu(psc ? a + ', ' + psc : a).catch(e => {
-    katStav = { stav:'blokovano', text: String((e && e.message) || e) };
-    kresliMapu();
-  });
-}
-function prepniParcelu(i) {
-  const p = (state.katParcely || [])[i];
-  if (!p) return;
-  p.vybrana = !p.vybrana;
-  if (!(state.katParcely || []).some(q => q.vybrana)) { p.vybrana = true; return; }
-  postavZahradu();
-  save(); kresliMapu();
-  requestAnimationFrame(() => fitView());
-}
-function ukazkovyObrys() {
-  state.outline = [[0,0],[28,0],[28,30],[22,38],[0,38]];
-  state.outlineDone = true; state.sel = null; state.selVert = null;
-  state.vedlejsi = []; state.katParcely = null;
-  state.items = {}; state.nextId = 1;
-  const id = 'p' + state.nextId++;
-  state.items[id] = { id, typ:'house', cells: rectKeys(2,2,13,11), nazev:'Dům',
-    cropId:null, datumVysadby:'', poznamka:'', fotky:[], hnojeni:[], zalivka:[], rostliny:null };
-  katStav = { stav:'ok', text:'Ukázková parcela 1040 m². Záhony si nakresli sám.' };
-  save(); kresliMapu();
-  requestAnimationFrame(() => fitView());
-}
 
 /* ============ SLUPKA ============ */
 const el = (id) => document.getElementById(id);
@@ -3626,7 +2981,6 @@ const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','
 
 const TABY = {
   dnes:    { nadpis: 'Trpaslík', render: () => kresliDnes() },
-  map:     { nadpis: 'Zahrada',  render: () => kresliMapu() },
   beds:    { nadpis: 'Záhonky',  render: () => kresliZahonky() },
   crops:   { nadpis: 'Plodiny',  render: () => kresliPlodiny() },
   cal:     { nadpis: 'Kalendář', render: () => kresliKalendar() },
@@ -3752,21 +3106,7 @@ function kresliNastaveni() {
         </div>`).join('')}
       </div>
       <button class="btn sm sec wide" id="n-nova" style="margin-top:10px">+ Založit novou zahradu</button>
-      <p class="note">Každá má vlastní plán i zápisy.</p>
-
-      <div class="sec-h" style="margin-top:22px"><h2>Otevřená zahrada</h2></div>
-      <div class="list">
-        <div class="card row" style="padding:12px 13px">
-          <span class="mid"><b>${esc(state.adresa || 'Adresa nezadaná')}</b>
-            <span>${state.outline.length ? fmtA(polyArea(state.outline)) + ' · ' + beds().length + ' záhonků' : 'plán ještě není'}</span></span>
-          <button class="tag" id="n-zahrada">Otevřít</button>
-        </div>
-        <div class="card row" style="padding:12px 13px">
-          <span class="mid"><b>${state.zamek ? 'Plán je zamčený' : 'Plán je odemčený'}</b>
-            <span>${state.zamek ? 'nedá se s ním hýbat' : 'dá se překreslovat'}</span></span>
-          <button class="tag" id="n-zamek">${state.zamek ? 'Odemknout' : 'Zamknout'}</button>
-        </div>
-      </div>
+      <p class="note">Každá má vlastní záhonky i zápisy.</p>
 
       <div class="sec-h" id="nsek-akce" style="margin-top:26px"><h2>Rychlé akce u záhonku</h2><span class="n">${ak.length}</span></div>
       <div class="list">
@@ -3847,8 +3187,6 @@ function kresliNastaveni() {
   });
   el('n-akce').onclick = () => dialogAkce(null);
   el('n-rada').onclick = () => dialogRady(null);
-  el('n-zahrada').onclick = () => prepni('map');
-  el('n-zamek').onclick = () => { state.zamek = !state.zamek; save(); kresliNastaveni(); kresliMapu(); };
   s.querySelectorAll('[data-zotevri]').forEach(b => b.onclick = () => prepniZahradu(b.dataset.zotevri));
   s.querySelectorAll('[data-zuprav]').forEach(b => b.onclick = () => dialogZahrady(b.dataset.zuprav));
   el('n-nova').onclick = () => dialogZahrady(null);
@@ -3987,7 +3325,7 @@ function ulozRadu(r, nadpis, text, mesice, zap) {
 function dialogEmoji(cropId) {
   const c = crop(cropId); if (!c) return;
   let sada = state.sadaIkon || 'emoji';
-  const hotovo = () => { zavri(); dialogPlodiny(cropId); kresliPlodiny(); kresliZahonky(); kresliMapu(); };
+  const hotovo = () => { zavri(); dialogPlodiny(cropId); kresliPlodiny(); kresliZahonky(); };
   const kresli = () => {
     const ted = cropIkona(c.id);
     const d = dialog(`<h2>Vyber ikonu</h2>
@@ -4111,12 +3449,11 @@ function kresliDnes() {
     const t = todayISO();
     return (b.zalivka||[]).includes(t) || (b.hnojeni||[]).some(f=>f.datum===t) || (b.sklizen||[]).some(f=>f.datum===t);
   }).length;
-  const den = ['v neděli','v pondělí','v úterý','ve středu','ve čtvrtek','v pátek','v sobotu'][new Date().getDay()];
 
   s.innerHTML = `<div class="scroll">
     <div class="dnes-hlava">
       <div class="dh-t">
-        <b>Trpaslík</b>
+        <b>${esc(DNY_PLNE[new Date().getDay()])}</b>
         <span>${esc(formatDate(todayISO()))}</span>
       </div>
       <button class="dh-w" id="d-pocasi">
@@ -4155,7 +3492,7 @@ function kresliDnes() {
     </div>` : `
 
     <div class="sec">
-      <div class="sec-h"><h2>Na dnešek</h2><span class="n">${uk.length ? uk.length : 'hotovo'}</span></div>
+      <div class="sec-h"><h2>Dnes</h2><span class="n">${uk.length ? uk.length : ''}</span></div>
       ${uk.length ? `<div class="list">
         ${uk.map(o => `<div class="card ukol">
           <span class="ui ${o.k.akce}">${ik(o.k.ik)}</span>
@@ -4164,12 +3501,12 @@ function kresliDnes() {
         </div>`).join('')}
       </div>` : `<div class="card task">
         <span class="ti2" style="background:var(--acc-soft);color:var(--acc-dark)">${ik('hotovo')}</span>
-        <span class="tm"><b>Dneska nic nehoří</b><span>${hotovoDnes ? 'Zapsal sis ' + hotovoDnes + '× práci. ' : ''}Zahrada si vystačí sama, stav najdeš v Záhoncích.</span></span>
+        <span class="tm"><b>Nic na práci</b><span>${hotovoDnes ? hotovoDnes + '× zapsáno' : ''}</span></span>
       </div>`}
     </div>
 
     ${hlidac.length ? `<div class="sec">
-      <div class="sec-h"><h2>Hlídač počasí</h2><span class="n">${hlidac.length}</span></div>
+      <div class="sec-h"><h2>Počasí</h2><span class="n">${hlidac.length}</span></div>
       <div class="list">
         ${hlidac.map(x=>`<div class="card watch alert"><span class="wi">${x.ic}</span>
           <span class="wb"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span></span></div>`).join('')}
@@ -4185,11 +3522,11 @@ function kresliDnes() {
           <span class="mid"><b>${esc(x.c.nazev)}</b><span>${esc(soucetText({kg:x.kg, ks:x.ks}))}</span></span>
           <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
         </button>`).join('')}
-      </div>` : `<p class="note" style="margin-top:0">Zatím nic. Sklizeň zapíšeš u záhonku tlačítkem <b>Sklidit</b>.</p>`}
+      </div>` : `<p class="note" style="margin-top:0">Zatím nic.</p>`}
     </div>
 
     ${radyMesice(new Date().getMonth()+1).length ? `<div class="sec">
-      <div class="sec-h"><h2>Co dělat v ${esc(MESICE[new Date().getMonth()])}u</h2>
+      <div class="sec-h"><h2>${esc(velke(MESICE[new Date().getMonth()]))}</h2>
         <span class="n">${radyMesice(new Date().getMonth()+1).length}</span></div>
       <div class="list">
         ${radyMesice(new Date().getMonth()+1).map(r=>`<button class="card task" data-radu="${esc(r.id)}" style="width:100%;text-align:left">
@@ -4210,7 +3547,7 @@ function kresliDnes() {
     `}
   </div>`;
 
-  const np = el('d-naplan'); if (np) np.onclick = () => prepni('map');
+  const np = el('d-naplan'); if (np) np.onclick = () => prepni('beds');
   const dv = el('d-vice'); if (dv) dv.onclick = () => otevriPocasi();
   el('d-pocasi').onclick = () => otevriPocasi();
   const dn = el('d-nakup');
@@ -4234,1261 +3571,81 @@ function otevriPocasi() {
   kresliPocasi();
 }
 
-/* ============ OBRAZOVKA: ZAHRADA (mapa) ============ */
-/* Co se dá na plán přidat. Zobrazí se v dialogu Přidat. */
-const PRIDAT = ['bed','raised','paved','house'];   // štětce rovnou v liště
-/* V liste je misto jen na jedno slovo. */
-const KRATCE = { bed:'Záhon', raised:'Vyvýšený', trough:'Truhlík', pot:'Květináč',
-  paved:'Cesta', house:'Dům', sklenik:'Skleník', strom:'Strom', ker:'Keř',
-  travnik:'Trávník', sterk:'Štěrk', kulna:'Kůlna', pergola:'Pergola',
-  jezirko:'Jezírko', kompost:'Kompost', sud:'Sud', posezeni:'Posezení',
-  pareniste:'Pařeniště' };
-const kratce = (t) => KRATCE[t] || (PRVKY[t] ? PRVKY[t].nazev : t);
-const RADY = {
-  outline:  { t:'Kreslíš obrys zahrady', s:'Klepej po obvodu. Vrcholy se dají tahat, kroužkem na hraně vložíš nový.' },
-  erase:    { t:'Mažeš', s:'Táhni prstem přes to, co má zmizet.' },
-  bed:      { t:'Maluješ záhon', s:'Táhni prstem po zahradě, maluje se po čtverečcích.' },
-  raised:   { t:'Maluješ vyvýšený záhon', s:'Táhni prstem, kudy má vést dřevěný rám.' },
-  trough:   { t:'Truhlík', s:'Klepni, kam ho postavíš. Pak ho posuň, zvětši nebo otoč a potvrď.' },
-  pot:      { t:'Květináč', s:'Klepni, kam ho postavíš. Pak ho posuň, zvětši nebo otoč a potvrď.' },
-  house:    { t:'Maluješ dům', s:'Táhni prstem půdorys domu, garáže nebo skleníku.' },
-  paved:    { t:'Maluješ cestu', s:'Táhni prstem, kudy cesta vede.' },
-  sklenik:  { t:'Maluješ skleník', s:'Táhni půdorys skleníku nebo fóliovníku.' },
-  pareniste:{ t:'Maluješ pařeniště', s:'Táhni prstem nízký kryt na předpěstování.' },
-  strom:    { t:'Sázíš strom', s:'Klepni, kam přijde. Pak uprav průměr koruny a potvrď.' },
-  ker:      { t:'Sázíš keř', s:'Klepni, kam přijde. Rybíz, angrešt, maliník.' },
-  travnik:  { t:'Maluješ trávník', s:'Táhni prstem sekanou plochu.' },
-  sterk:    { t:'Maluješ štěrk', s:'Táhni prstem sypanou plochu.' },
-  jezirko:  { t:'Maluješ vodu', s:'Jezírko, bazén nebo nádrž.' },
-  kulna:    { t:'Maluješ kůlnu', s:'Táhni půdorys zahradního domku.' },
-  pergola:  { t:'Maluješ pergolu', s:'Táhni půdorys zastřešeného posezení.' },
-  kompost:  { t:'Maluješ kompost', s:'Táhni prstem, kde vzniká hnojivo.' },
-  sud:      { t:'Stavíš sud', s:'Klepni, kam přijde sud na dešťovku.' },
-  posezeni: { t:'Stavíš posezení', s:'Klepni, kam přijde stůl se židlemi.' },
-};
+/* ============ ZÁHONKY ============ */
 
-function kresliMapu() {
-  const s = el('s-map');
-  const vyb = state.sel ? state.items[state.sel] : null;
-  if (state.sel && !vyb) state.sel = null;
-  const prazdno = !state.outline.length && !items().length;
-  const nacitam = katStav.stav === 'hledam';
-  const rezim = state.tool !== 'pan' ? RADY[state.tool] : null;
-  const rozdel = (rezim && state.rozdelano && state.items[state.rozdelano]) ? state.items[state.rozdelano] : null;
-  const vyberParcel = katStav.stav === 'vyber' && state.katParcely;
-  /* Adresu nabízíme jen dokud není zahrada. Potom už jen malým tlačítkem v liště. */
-  const nabidniAdresu = !state.panel && !rezim && !state.outline.length && !items().length;
+/* Typy, ktere se daji zalozit. Vic uz by byl rozcestnik, ne seznam. */
+const TYPY_ZAHONU = [
+  { t:'bed',    nazev:'Záhon',           w:4,   h:1.2 },
+  { t:'raised', nazev:'Vyvýšený záhon',  w:2,   h:0.8 },
+  { t:'trough', nazev:'Truhlík',         w:0.8, h:0.2 },
+  { t:'pot',    nazev:'Květináč',        w:0.4, h:0.4 }
+];
 
-  s.innerHTML = `
-    <div class="map">
-      <div id="cv"><svg id="svg" aria-label="Plán zahrady"></svg></div>
-
-      ${prazdno && !state.panel ? `<div class="empty" style="position:absolute;inset:0;display:grid;place-content:center;z-index:2;pointer-events:none">
-        <div class="ei">${ik('mapa')}</div>
-        <h3>Zatím prázdná zahrada</h3>
-        <p>Vlevo si vyber, co kreslit, a táhni prstem.<br>Nebo si načti parcelu z katastru podle adresy.</p>
-      </div>` : ''}
-
-      ${nacitam ? `<div class="m-load"><div class="spin"></div><span>${esc(katStav.text)}</span></div>` : ''}
-
-      ${rezim ? `<div class="m-mode">
-        <span class="mi">${state.tool === 'outline' ? ik('obrys') : (state.tool === 'erase' ? ik('guma') : ik('p_' + state.tool))}</span>
-        <span class="mt"><b>${rozdel ? esc(rozdel.nazev) : esc(rezim.t)}</b>
-          <span>${rozdel ? fmtA(itArea(rozdel)) + ' · zelenou fajfkou tvar potvrdíš' : esc(rezim.s)}</span></span>
-        <button id="m-hotovo" aria-label="Konec kreslení">${ik('zavrit')}</button>
-      </div>` : ''}
-
-      ${!rezim && !state.panel ? `<div class="zpas" id="zpas">
-        ${zahrady.map(z=>`<button class="zchip ${z.id===aktivniZahrada?'on':''}" data-zahrada="${esc(z.id)}">
-          ${ik(z.id===aktivniZahrada ? 'mapa' : 'zahon')}<span>${esc(z.nazev)}</span></button>`).join('')}
-        <button class="zchip plus" id="z-nova" aria-label="Nová zahrada">+</button>
-      </div>` : ''}
-
-      ${nabidniAdresu ? `<button class="m-search plain" id="otevri-adresu">
-        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10.5" r="3"/><path d="M12 21s7-5.6 7-10.5a7 7 0 1 0-14 0C5 15.4 12 21 12 21z"/></svg></span>
-        <span class="st">Najít mou parcelu podle adresy</span>
-        <span class="sx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
-      </button>` : ''}
-
-      ${state.panel ? panelAdresy() : ''}
-
-      <div class="m-zoom" id="m-zoom">
-        <button id="z-in" aria-label="Přiblížit" title="Přiblížit">${ik('plus')}</button>
-        <button id="z-out" aria-label="Oddálit" title="Oddálit">${S('<path d="M5 12h14"/>')}</button>
-        <button id="z-fit" aria-label="Celá zahrada" title="Celá zahrada">${S('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button>
+function novyZahon() {
+  let typ = 'bed';
+  const kresli = () => {
+    const def = TYPY_ZAHONU.find(x => x.t === typ);
+    const d = dialog(`<h2>Nový záhon</h2>
+      <div class="chips" style="flex-wrap:wrap;margin-bottom:16px">
+        ${TYPY_ZAHONU.map(x=>`<button class="chip ${x.t===typ?'on':''}" data-typ="${x.t}">${esc(x.nazev)}</button>`).join('')}
       </div>
-
-      <div class="m-scale" id="m-scale"><span class="b" id="sc-b"></span><span id="sc-t">5 m</span></div>
-
-      ${vyberParcel || vyb || (state.tool === 'outline' && state.outline.length) ? `<div class="msheet" id="msheet">
-        ${vyberParcel ? `
-          <h3>Co patří k zahradě</h3>
-          <div class="parcels">
-            ${state.katParcely.map((q,i)=>`<button class="parcel ${q.vybrana?'on':''}" data-parcela="${i}">
-              <span class="pn">${esc(q.cislo || '—')}</span>
-              <span class="pm">${q.vymera ? Math.round(q.vymera)+' m²' : ''}${q.zastavena ? ' · dům' : (q.stejnyKmen ? ' · zahrada' : '')}</span>
-            </button>`).join('')}
-          </div>
-          <p class="note">${esc(state.katObec || '')} · klepnutím přidáš nebo odebereš${kontrolaText()}</p>
-          <button class="btn sm wide" id="kat-ok" style="margin-top:12px">Takhle je to dobře</button>
-        ` : ''}
-        ${vyb ? (roste(vyb) ? `
-          <div class="selhlava">
-            <b>${esc(vyb.nazev)}</b>
-            <button class="tag" id="v-upravit">Upravit</button>
-            <button class="tag" id="v-off">×</button>
-          </div>
-          ${kartaZahonu(vyb, new Date().getMonth()+1)}
-        ` : vybranyPrvek(vyb)) : ''}
-        ${state.tool === 'outline' && state.outline.length ? `
-          <p class="note" style="margin:${vyberParcel||vyb?'12px':'0'} 0 10px">
-            ${state.outlineDone ? 'Vrcholy se dají tahat, tažením uvnitř posuneš celý obrys.' : 'Klepej po obvodu. Až budeš mít objeto, obrys uzavři.'}</p>
-          <div class="dacts">
-            ${!state.outlineDone && state.outline.length >= 3 ? `<button class="btn sm" id="o-close">Uzavřít obrys</button>` : ''}
-            ${state.selVert != null && state.outline.length > 3 ? `<button class="btn sm sec" id="o-del">Smazat vrchol</button>` : ''}
-            <button class="btn sm sec" id="o-undo">Zpět</button>
-            <button class="btn sm sec" id="o-smaz" style="color:var(--danger)">Smazat obrys</button>
-          </div>` : ''}
-      </div>` : ''}
-
-      <div class="mrail" id="mrail">
-        <button class="${state.tool==='pan'?'on':''}" data-nastroj="pan" aria-label="Posouvat plán">${ik('ruka')}Posouvat</button>
-        <button id="r-zpet" aria-label="Krok zpět" ${zpetZasobnik.length?'':'disabled'}>${ik('zpet')}Zpět</button>
-        <hr class="del">
-        ${PRIDAT.map(t=>`<button class="${state.tool===t?'on':''}" data-nastroj="${t}"
-          aria-label="${esc(PRVKY[t].nazev)}">${ik('p_' + t)}${esc(kratce(t))}</button>`).join('')}
-        <button class="${PRVKY[state.tool] && PRIDAT.indexOf(state.tool) < 0 ? 'on' : ''}" id="t-vic" aria-label="Další prvky">
-          ${PRVKY[state.tool] && PRIDAT.indexOf(state.tool) < 0 ? ik('p_' + state.tool) + esc(kratce(state.tool)) : ik('vic') + 'Další'}</button>
-        <hr class="del">
-        <button class="${state.tool==='outline'?'on':''}" data-nastroj="outline" aria-label="Upravit obrys zahrady">${ik('obrys')}Obrys</button>
-        <button class="${state.tool==='erase'?'on':''}" data-nastroj="erase" aria-label="Mazat">${ik('guma')}Guma</button>
-        <hr class="del">
-        <button id="t-adresa" aria-label="Najít parcelu podle adresy">${ik('adresa')}Adresa</button>
-        <button class="${state.zamek?'on':''}" id="z-zamek" aria-label="${state.zamek?'Odemknout zahradu':'Zamknout zahradu'}">${ik(state.zamek?'zamek':'odemek')}${state.zamek?'Odemknout':'Zamknout'}</button>
+      <div class="field"><label for="z-n">Název</label>
+        <input id="z-n" placeholder="${esc(def.nazev)} u plotu" autocomplete="off"></div>
+      <div class="row2">
+        <div class="field"><label for="z-w">Šířka (m)</label>
+          <input id="z-w" type="number" inputmode="decimal" min="0.1" step="0.1" value="${def.w}"></div>
+        <div class="field"><label for="z-h">Délka (m)</label>
+          <input id="z-h" type="number" inputmode="decimal" min="0.1" step="0.1" value="${def.h}"></div>
       </div>
-    </div>
-  `;
-
-  s.querySelectorAll('[data-zahrada]').forEach(b => b.onclick = () => {
-    if (b.dataset.zahrada === aktivniZahrada) dialogZahrady(aktivniZahrada);
-    else prepniZahradu(b.dataset.zahrada);
-  });
-  const zn = el('z-nova'); if (zn) zn.onclick = () => dialogZahrady(null);
-
-  const oa = el('otevri-adresu');
-  if (oa) oa.onclick = () => { state.panel = true; save(); kresliMapu(); };
-  if (state.panel) napojPanel();
-
-  const nastav = (t) => {
-    if (state.zamek && t !== 'pan') { dialogZamek(); return; }
-    if (state.tool === t && t !== 'pan') t = 'pan';
-    if (t !== state.tool) state.rozdelano = null;
-    state.tool = t;
-    if (t !== 'outline') state.selVert = null;
-    if (t !== 'pan') state.sel = null;
-    save(); kresliMapu();
-  };
-  s.querySelectorAll('[data-nastroj]').forEach(b => b.onclick = () => nastav(b.dataset.nastroj));
-  const tv = el('t-vic'); if (tv) tv.onclick = () => { if (state.zamek) { dialogZamek(); return; } dialogPridat(); };
-  const rz = el('r-zpet'); if (rz) rz.onclick = () => krokZpet();
-
-  // lišta může být sbalená, proto se na každé tlačítko sáhne jen když existuje
-  const zz = el('z-zamek');
-  if (zz) zz.onclick = () => {
-    if (!state.zamek) {
-      state.zamek = true; state.tool = 'pan'; state.selVert = null;
-      save(); kresliMapu(); toast('Zamčeno — zahrada se ukáže v plné parádě');
-    } else dialogZamek();
-  };
-  const ta = el('t-adresa');
-  if (ta) ta.onclick = () => { state.panel = true; state.tool = 'pan'; save(); kresliMapu(); };
-  const mh = el('m-hotovo'); if (mh) mh.onclick = () => { state.rozdelano = null; nastav('pan'); };
-
-  s.querySelectorAll('[data-parcela]').forEach(b => b.onclick = () => prepniParcelu(Number(b.dataset.parcela)));
-  const ko = el('kat-ok');
-  if (ko) ko.onclick = () => { katStav = { stav:'ok', text:'' }; save(); kresliMapu(); requestAnimationFrame(() => fitView()); };
-
-  if (vyb && roste(vyb)) {
-    napojZahonky(el('msheet'));
-    el('v-upravit').onclick = () => dialogPrvku(vyb.id);
-    el('v-off').onclick = () => { state.sel = null; save(); kresliMapu(); };
-  } else if (vyb) {
-    el('v-edit').onclick = () => dialogPrvku(vyb.id);
-    el('v-off').onclick = () => { state.sel = null; save(); kresliMapu(); };
-    el('v-zamek').onclick = () => {
-      vyb.zamek = !vyb.zamek; save(); kresliMapu();
-      toast(vyb.zamek ? esc(vyb.nazev) + ' zamčený' : esc(vyb.nazev) + ' odemčený');
+      <div class="field"><label for="z-c">Co tu roste</label>
+        <select id="z-c"><option value="">— zatím nic —</option>
+        ${allCrops().map(c=>`<option value="${c.id}">${esc(c.nazev)}</option>`).join('')}</select></div>
+      <div class="dacts"><button class="btn sec" id="z-zrus">Zrušit</button>
+      <button class="btn" id="z-ok">Přidat</button></div>`);
+    d.querySelectorAll('[data-typ]').forEach(b => b.onclick = () => { typ = b.dataset.typ; kresli(); });
+    d.querySelector('#z-zrus').onclick = zavri;
+    d.querySelector('#z-ok').onclick = () => {
+      const w = parseFloat(d.querySelector('#z-w').value) || def.w;
+      const h = parseFloat(d.querySelector('#z-h').value) || def.h;
+      const id = 'p' + (state.nextId = (state.nextId || 1) + 1);
+      state.items[id] = {
+        id, typ, rozmer: { w: Math.round(w*100)/100, h: Math.round(h*100)/100 },
+        nazev: d.querySelector('#z-n').value.trim() || def.nazev,
+        cropId: d.querySelector('#z-c').value || null,
+        datumVysadby: '', poznamka: '', rostliny: null,
+        fotky: [], hnojeni: [], zalivka: [], sklizen: [], historie: [], poznamky: []
+      };
+      if (state.items[id].cropId) zapisHistorii(state.items[id], state.items[id].cropId);
+      save(); zavri(); kresliZahonky(); toast('Přidáno');
     };
-  }
-  const oc = el('o-close'); if (oc) oc.onclick = () => { state.outlineDone = true; save(); kresliMapu(); toast('Obrys uzavřen'); };
-  const od = el('o-del'); if (od) od.onclick = () => { state.outline.splice(state.selVert,1); state.selVert = null; save(); kresliMapu(); };
-  const os = el('o-smaz');
-  if (os) os.onclick = () => potvrd('Smazat obrys zahrady?',
-    'Záhonky, dům ani cesty to nesmaže, zmizí jen hranice pozemku.', () => {
-      state.outline = []; state.outlineDone = false; state.vedlejsi = [];
-      state.selVert = null; state.katParcely = null; state.katKontrola = null;
-      katStav = { stav:'idle', text:'' };
-      save(); kresliMapu(); toast('Obrys smazán');
-    });
-  const ou = el('o-undo'); if (ou) ou.onclick = () => {
-    state.outline.pop(); state.selVert = null;
-    if (state.outline.length < 3) state.outlineDone = false;
-    save(); kresliMapu();
   };
-
-  if (el('z-in')) el('z-in').onclick  = () => { const r = cvRect(); zoomAt(1.3, r.width/2, r.height/2); };
-  el('z-out').onclick = () => { const r = cvRect(); zoomAt(1/1.3, r.width/2, r.height/2); };
-  el('z-fit').onclick = () => fitView();
-
-  napojPlatno();
-  posadPanel();
-  requestAnimationFrame(() => { posadPanel(); kresliPlatno(); });
+  kresli();
 }
 
-/* Dialog Přidat: pixelartové dlaždice, ať je to čitelné i pro dítě */
-function dialogPridat() {
-  const d = dialog(`<h2>Co přidáš do zahrady</h2>
-    <p class="lead">Vyber a pak to na plánu nakresli prstem.</p>
-    ${SKUPINY_PRVKU.map(sk=>`
-      <div class="sec-h" style="margin-top:14px"><h2>${esc(sk.nazev)}</h2></div>
-      <div class="pick">
-        ${sk.typy.map(t=>`<button data-pridat="${t}" class="${state.tool===t?'on':''}">
-          <span class="pe">${ik('p_' + t)}</span>
-          <span class="pn2"><b>${esc(PRVKY[t].nazev)}</b><span>${esc(PRVKY[t].popis)}</span></span>
-        </button>`).join('')}
-      </div>`).join('')}
-    <div class="dacts"><button class="btn sec wide" id="pr-zrus">Zavřít</button></div>`);
-  d.querySelector('#pr-zrus').onclick = zavri;
-  d.querySelectorAll('[data-pridat]').forEach(b => b.onclick = () => {
-    state.tool = b.dataset.pridat; state.sel = null; state.selVert = null;
-    save(); zavri(); kresliMapu();
-  });
-}
-
-/* Správa zahrad: přejmenovat, přepnout, založit novou, smazat. */
-function dialogZahrady(id) {
-  const z = id ? zahrady.find(x => x.id === id) : null;
-  const d = dialog(`<h2>${z ? 'Zahrada' : 'Nová zahrada'}</h2>
-    <p class="lead">${z ? 'Každá zahrada má vlastní plán, záhonky i zápisy.' : 'Založí se prázdná zahrada. Ta stávající zůstane uložená.'}</p>
-    <div class="field"><label for="z-n">Název</label>
-      <input id="z-n" value="${z ? esc(z.nazev) : ''}" placeholder="Chata, předzahrádka, babiččina…"></div>
-    ${z ? `<div class="sec-h"><h2>Obsah</h2></div>
-      <p class="note" style="margin-top:0">${beds().length} záhonků${state.outline.length ? ' · ' + fmtA(polyArea(state.outline)) : ''}${state.adresa ? ' · ' + esc(state.adresa) : ''}</p>` : ''}
-    <div class="dacts">
-      ${z && zahrady.length > 1 ? `<button class="btn sec" id="z-smaz" style="color:var(--danger)">Smazat</button>` : ''}
-      <button class="btn" id="z-ok">${z ? 'Uložit' : 'Založit'}</button>
-    </div>
-    ${z ? `<div class="dacts" style="margin-top:10px"><button class="btn sec wide" id="z-dalsi">+ Další zahrada</button></div>` : ''}`);
-  const sm = d.querySelector('#z-smaz');
-  if (sm) sm.onclick = () => potvrd('Smazat ' + z.nazev + '?',
-    'Zmizí její plán, záhonky, fotky i zápisy. Ostatní zahrady zůstanou.', () => { zavri(); smazZahradu(z.id); });
-  const dl = d.querySelector('#z-dalsi');
-  if (dl) dl.onclick = () => { zavri(); dialogZahrady(null); };
-  d.querySelector('#z-ok').onclick = () => {
-    const n = d.querySelector('#z-n').value.trim();
-    if (z) { prejmenujZahradu(z.id, n || z.nazev); zavri(); kresliMapu(); kresliNastaveni(); toast('Uloženo'); }
-    else { zavri(); novaZahrada(n); }
-  };
-}
-
-/* Odemknutí je vždycky možné, ale je to vědomá akce — ne omylem prstem. */
-function dialogZamek() {
-  const d = dialog(`<h2>Zahrada je zamčená</h2>
-    <p class="lead">Plán se nedá měnit, aby se s ním omylem nehýbalo. Zálivku, hnojení, fotky a počty rostlin to neblokuje.</p>
-    <div style="width:64px;height:64px;margin:4px auto 18px">${ik('zamek')}</div>
-    <div class="dacts"><button class="btn sec" id="zm-ne">Nechat zamčené</button>
-    <button class="btn" id="zm-ano">Odemknout</button></div>`);
-  d.querySelector('#zm-ne').onclick = zavri;
-  d.querySelector('#zm-ano').onclick = () => {
-    state.zamek = false; save(); zavri(); kresliMapu(); toast('Odemčeno');
-  };
-}
-
-function vybranyPrvek(it) {
-  const c = crop(it.cropId), b = itBBox(it);
-  return `<div class="selbar">
-    <span class="si">${c ? cropArt(c) : prvekPix(it.typ)}</span>
-    <span class="sn"><b>${esc(c ? c.nazev : it.nazev)}</b><span>${esc(PRVKY[it.typ].nazev)} · ${fmtA(itArea(it))} · ${fmtDim(b.w,b.h)}</span></span>
-    <button class="btn sm sec" id="v-zamek" style="width:44px;padding:0" aria-label="${it.zamek?'Odemknout':'Zamknout'}">
-      <span style="width:22px;height:22px;display:block">${ik(it.zamek?'zamek':'odemek')}</span></button>
-    <button class="btn sm" id="v-edit">Upravit</button>
-    <button class="btn sm sec" id="v-off" style="width:44px;padding:0">×</button>
-  </div>`;
-}
-/* Kontrolní věta: souhlasí plocha obrysu s výměrou z katastru? */
-function kontrolaText() {
-  const k = state.katKontrola;
-  if (!k || !k.vymera) return '';
-  return ` · obrys ${Math.round(k.plocha)} m² proti ${Math.round(k.vymera)} m² v katastru`
-    + (k.upraveno ? ' (dorovnáno)' : '');
-}
-
-/* panel pro hledání adresy */
-function panelAdresy() {
-  return `<div class="m-panel">
-    <div class="ph"><h3>Najít parcelu</h3>
-      <button class="bar-btn" id="p-zavri" aria-label="Zavřít"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-    <div class="row2">
-      <div class="field" style="flex:2"><label for="f-adr">Ulice a číslo</label>
-        <input id="f-adr" value="${esc(state.adresa)}" placeholder="Věštínská 815" autocomplete="off"></div>
-      <div class="field" style="flex:0 0 104px"><label for="f-psc">PSČ</label>
-        <input id="f-psc" value="${esc(state.psc||'')}" placeholder="153 00" inputmode="numeric" maxlength="7"></div>
-    </div>
-    <button class="btn wide" id="p-hledat">Načíst z katastru</button>
-    ${katStav.text && katStav.stav !== 'hledam' && katStav.stav !== 'vyber'
-      ? `<div class="info" style="margin-top:12px">${esc(katStav.text)}</div>` : ''}
-    <p class="note">Vznikne nový plán. Záhonky dokreslíš sám.</p>
-  </div>`;
-}
-function napojPanel() {
-  el('p-zavri').onclick = () => { state.panel = false; save(); kresliMapu(); };
-  el('p-hledat').onclick = () => {
-    const a = el('f-adr').value.trim(), psc = el('f-psc').value.trim();
-    if (!a) { toast('Napiš ulici a číslo popisné'); return; }
-    state.adresa = a; state.psc = psc; save();
-    nactiParcelu(psc ? a + ', ' + psc : a).catch(e => {
-      katStav = { stav:'chyba', text: String((e && e.message) || e) };
-      kresliMapu();
-    });
-  };
-}
-
-/* Odspodu nahoru: lišta nástrojů, nad ní vysouvací kartička, nad ní
-   přiblížení a měřítko. Nic se nepřekrývá a plán má celou šířku. */
-function posadPanel() {
-  const sh = el('msheet'), zo = el('m-zoom'), sc = el('m-scale'), ra = el('mrail');
-  const hr = ra ? (ra.offsetHeight || 0) : 0;
-  if (ra) ra.style.bottom = '0px';
-  let hs = 0;
-  if (sh) { sh.style.bottom = hr + 'px'; hs = sh.offsetHeight || 0; }
-  const spodek = hr + hs;
-  if (zo) zo.style.bottom = (spodek + 14) + 'px';
-  if (sc) sc.style.bottom = (spodek + 18) + 'px';
-}
-
-/* --- prepocty mezi metry a pixely --- */
-function cvRect() { const c = el('cv'); return c ? c.getBoundingClientRect() : { width:0, height:0, left:0, top:0 }; }
-/* ============ IZOMETRIE ============
-   Zamčená zahrada se kreslí šikmo shora: metr čtvereční je kosočtverec
-   široký T a vysoký T/2. Odemčený plán zůstává kolmý shora, aby se
-   v něm dalo přesně kreslit. */
-let isoOff = { x: 0, y: 0 };
-const izo = () => false;   // izometrie se neosvědčila, plán zůstává kolmý shora
-function w2iso(x, y) {
-  const T = view.scale, u = x - view.ox, v = y - view.oy;
-  return [ (u - v) * T * 0.5 + isoOff.x, (u + v) * T * 0.25 + isoOff.y ];
-}
-function iso2w(px, py) {
-  const T = view.scale;
-  const a = (px - isoOff.x) / (T * 0.5), b = (py - isoOff.y) / (T * 0.25);
-  return [ view.ox + (a + b) / 2, view.oy + (b - a) / 2 ];
-}
-function w2s(x, y) {
-  return izo() ? w2iso(x, y) : [ (x - view.ox) * view.scale, (y - view.oy) * view.scale ];
-}
-function s2w(px, py) {
-  return izo() ? iso2w(px, py) : [ px / view.scale + view.ox, py / view.scale + view.oy ];
-}
-function snapW(x, y) { return [ Math.round(x/snapStep)*snapStep, Math.round(y/snapStep)*snapStep ]; }
-function cellAt(px, py) { const w = s2w(px, py); return ck(Math.floor(w[0]), Math.floor(w[1])); }
-
-function panelVyska() {
-  const sh = el('msheet'), ra = el('mrail');
-  return (sh ? sh.offsetHeight : 0) + (ra ? ra.offsetHeight : 0);
-}
-function fitView() {
-  let pts = [];
-  if (state.outline.length >= 2) {
-    pts = state.outline.slice();
-    (state.vedlejsi || []).forEach(v => { if (v.length >= 2) pts = pts.concat(v); });
-  } else {
-    pts = items().flatMap(i => { const b = itBBox(i); return [[b.x0,b.y0],[b.x1,b.y1]]; });
-  }
-  const r = cvRect();
-  if (!pts.length) { kresliPlatno(); return; }
-  // plátno ještě nemá rozměry (právě se překreslilo) - zkusíme to v dalším snímku
-  if (!r.width || !r.height) {
-    kresliPlatno();
-    if (!fitView._znovu) {
-      fitView._znovu = true;
-      requestAnimationFrame(() => { fitView._znovu = false; fitView(); });
-    }
-    return;
-  }
-  if (izo()) {
-    const T0 = 1;
-    const xs = pts.map(q => (q[0]-q[1]) * 0.5), ys = pts.map(q => (q[0]+q[1]) * 0.25);
-    const iw = Math.max(0.5, Math.max(...xs) - Math.min(...xs));
-    const ih = Math.max(0.5, Math.max(...ys) - Math.min(...ys));
-    const zdola2 = panelVyska();
-    const sirka2 = Math.max(140, r.width - 110);
-    const vyska2 = Math.max(120, r.height - zdola2 - 76);
-    view.scale = clamp(Math.min(sirka2 / iw, vyska2 / ih) * 0.94, 1.2, 60);
-    const bb = bbox(pts);
-    view.ox = (bb.x0 + bb.x1) / 2;
-    view.oy = (bb.y0 + bb.y1) / 2;
-    save(); kresliPlatno(); return;
-  }
-  const b = bbox(pts);
-  // mapu zakryva nahore pilulka s adresou a dole vysouvaci panel,
-  // zahrada se musi vejit mezi ne
-  const shora = (el('otevri-adresu') || el('p-zavri')) ? 124 : (el('m-hotovo') ? 80 : (el('zpas') ? 58 : 14));
-  const zdola = panelVyska();
-  const uzitna = Math.max(120, r.height - zdola - shora);
-  // vpravo sloupec přiblížení, jinak má plán celou šířku
-  const zleva = 14, zprava = 74;
-  const siroka = Math.max(140, r.width - zleva - zprava);
-  const pad = 3;
-  const w = Math.max(b.x1-b.x0, 4) + pad*2, h = Math.max(b.y1-b.y0, 4) + pad*2;
-  view.scale = clamp(Math.min(siroka/w, uzitna/h), 1.2, 60);
-  view.ox = (b.x0+b.x1)/2 - (zleva + siroka/2)/view.scale;
-  view.oy = (b.y0+b.y1)/2 - (shora + uzitna/2)/view.scale;
-  save(); kresliPlatno();
-}
-function centerOn(it) {
-  const b = itBBox(it), r = cvRect();
-  if (!r.width) return;
-  const pad = 6;
-  const w = b.w + pad*2, hh = b.h + pad*2;
-  view.scale = clamp(Math.min(r.width/w, r.height/hh), 1.2, 30);
-  view.ox = (b.x0+b.x1)/2 - r.width/(2*view.scale);
-  view.oy = (b.y0+b.y1)/2 - r.height/(2*view.scale);
-  save(); kresliPlatno();
-}
-function zoomAt(f, px, py) {
-  const w = s2w(px, py);
-  view.scale = clamp(view.scale * f, 1.2, 60);
-  if (izo()) {
-    const T = view.scale;
-    const a = (px - isoOff.x) / (T * 0.5), b = (py - isoOff.y) / (T * 0.25);
-    view.ox = w[0] - (a + b) / 2;
-    view.oy = w[1] - (b - a) / 2;
-  } else {
-    view.ox = w[0] - px/view.scale;
-    view.oy = w[1] - py/view.scale;
-  }
-  save(); kresliPlatno();
-}
-
-/* --- uchyty pro roztahovani --- */
-function handlesOf(it) {
-  const b = itBBox(it);
-  return [
-    { side:'N', p: w2s((b.x0+b.x1)/2, b.y0), ax:'v' },
-    { side:'S', p: w2s((b.x0+b.x1)/2, b.y1), ax:'v' },
-    { side:'W', p: w2s(b.x0, (b.y0+b.y1)/2), ax:'h' },
-    { side:'E', p: w2s(b.x1, (b.y0+b.y1)/2), ax:'h' },
-  ];
-}
-
-/* --- kresleni --- */
-let preview = null;
-let potvrdBod = null;      // kde na plátně sedí potvrzovací fajfka
-let otocBod = null;        // tlačítko na otočení rozdělaného kusu
-let malyUchyt = null;      // úchyt na zvětšení truhlíku či květináče
-let rafId = null;
-function scheduleRender() { if (rafId) return; rafId = requestAnimationFrame(() => { rafId = null; kresliPlatno(); }); }
-
-function kresliPlatno() {
-  const cv = el('cv'), svg = el('svg');
-  if (!cv || !svg) return;
-  const W = cv.clientWidth, H = cv.clientHeight;
-
-  snapStep = 1;
-  const dotStep = view.scale >= 9 ? 1 : (view.scale >= 3.5 ? 5 : 10);
-  const tile = dotStep * view.scale, tile5 = dotStep * 5 * view.scale;
-  const px = -view.ox * view.scale, py = -view.oy * view.scale;
-  cv.style.backgroundImage =
-    'radial-gradient(circle, var(--dot) 1.1px, transparent 1.7px),' +
-    'linear-gradient(to right, var(--grid) 1px, transparent 1px),' +
-    'linear-gradient(to bottom, var(--grid) 1px, transparent 1px)';
-  cv.style.backgroundSize = `${tile}px ${tile}px, ${tile5}px ${tile5}px, ${tile5}px ${tile5}px`;
-  cv.style.backgroundPosition = `${px - tile/2}px ${py - tile/2}px, ${px}px ${py}px, ${px}px ${py}px`;
-
-  const sb = el('sc-b'), sbl = el('sc-t');
-  if (sb) {
-    let mm = 5;
-    for (const cand of [1,2,5,10,20,50,100]) { mm = cand; if (cand*view.scale >= 46) break; }
-    sb.style.width = (mm*view.scale) + 'px';
-    sbl.textContent = mm + ' m';
-  }
-
-  const parts = [];
-  /* Zamčená zahrada se přepne do hezkého režimu: tráva, hlína, dlažba.
-     Dokud se kreslí, zůstává plán plochý, ať je dobře vidět, co dělám. */
-  const hezky = !!state.zamek;
-  if (hezky) {
-    /* Dlaždice je přesně jeden metr, takže textury neplavou po obrazovce,
-       ale drží se zahrady — posouvají se i přibližují spolu s plánem. */
-    const T = Math.max(12, view.scale);
-    const ox = (-view.ox * view.scale).toFixed(2), oy = (-view.oy * view.scale).toFixed(2);
-    parts.push(`<defs>`
-      + vzorDlazdice('trava', 'vz-trava', T, ox, oy)
-      + vzorDlazdice('hlina', 'vz-hlina', T, ox, oy)
-      + vzorDlazdice('dlazba', 'vz-dlazba', T, ox, oy)
-      + vzorDlazdice('drevo', 'vz-drevo', T, ox, oy)
-      + vzorDlazdice('strecha', 'vz-strecha', T, ox, oy)
-      + vzorDlazdice('trava', 'vz-travnik', T, ox, oy)
-      + `</defs>`);
-  }
-  // dalsi vybrane parcely pod hlavnim obrysem
-  (state.vedlejsi || []).forEach(poly => {
-    if (poly.length < 3) return;
-    const ps = poly.map(q => w2s(q[0],q[1]).map(n=>n.toFixed(1)).join(',')).join(' ');
-    parts.push(`<polygon points="${ps}" fill="#e4f0da" fill-opacity="0.8" stroke="#79a35e" stroke-width="1.8" stroke-dasharray="7 5" stroke-linejoin="round"/>`);
-  });
-  // obrys parcely
-  if (state.outline.length >= 2) {
-    const pstr = state.outline.map(p => w2s(p[0],p[1]).map(n=>n.toFixed(1)).join(',')).join(' ');
-    if (state.outlineDone && state.outline.length >= 3) {
-      parts.push(`<polygon points="${pstr}" fill="${hezky ? 'url(#vz-trava)' : '#dceccf'}" fill-opacity="${hezky?1:0.95}" stroke="#79a35e" stroke-width="7" stroke-opacity=".28" stroke-linejoin="round"/>`);
-      parts.push(`<polygon points="${pstr}" fill="none" stroke="#4f8c3f" stroke-width="2.6" stroke-linejoin="round"/>`);
-    } else {
-      parts.push(`<polyline points="${pstr}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" stroke-linecap="round"/>`);
-    }
-  }
-  // prvky ze ctverecku
-  const zo = { paved:0, house:1, bed:2, raised:3, trough:4, pot:5 };
-  const sorted = items().slice().sort((a,b) => {
-    if (!hezky) return (zo[a.typ]||0) - (zo[b.typ]||0);
-    // malířův postup: co je níž, kreslí se později a překrývá
-    return (rectOf(a).y1 - rectOf(b).y1) || ((zo[a.typ]||0) - (zo[b.typ]||0));
-  });
-  const s = view.scale, ov = 0.6;
-  sorted.forEach(it => {
-    const d = PRVKY[it.typ] || PRVKY.bed;
-    const c = crop(it.cropId);
-    const out = !itemInside(it);
-    const b = rectOf(it);
-    const sp0 = w2s(b.x0, b.y0), bw = b.w*s, bh = b.h*s;
-    const r = PRVKY[it.typ].kulaty ? Math.min(bw, bh)/2
-      : Math.min(7, Math.max(2, Math.min(bw,bh)*0.22));
-
-    /* Obdelnikove prvky kreslime jako jeden zakulaceny tvar — plan tak
-       vypada jako zahrada, ne jako milimetrovy papir. Nepravidelne
-       tvary zustavaji po ctverecich. */
-    const jednoduchy = isRect(it) || jeMaly(it);
-    const telo = (vypln, opacita, posunX, posunY, uzsi) => {
-      if (jednoduchy) {
-        return `<rect x="${(sp0[0]+(posunX||0)).toFixed(1)}" y="${(sp0[1]+(posunY||0)).toFixed(1)}" width="${Math.max(1,bw-(uzsi||0)*2).toFixed(1)}" height="${Math.max(1,bh-(uzsi||0)*2).toFixed(1)}" rx="${r.toFixed(1)}" fill="${vypln}" fill-opacity="${opacita}"/>`;
-      }
-      let fp = '';
-      cellsOf(it).forEach(k => {
-        const cc = cxy(k), sp = w2s(cc[0], cc[1]);
-        fp += `M${sp[0].toFixed(1)} ${sp[1].toFixed(1)}h${(s+ov).toFixed(1)}v${(s+ov).toFixed(1)}h${(-(s+ov)).toFixed(1)}Z`;
-      });
-      return `<path d="${fp}" fill="${vypln}" fill-opacity="${opacita}"/>`;
-    };
-
-    // stín: vyvýšený záhon a květináč stojí nad terénem, proto větší
-    const vyska = hezky ? (it.typ === 'raised' ? 6 : (it.typ === 'pot' || it.typ === 'trough' ? 4 : (it.typ === 'house' ? 7 : 1.5))) : 1.5;
-    if (jednoduchy && s > 4) parts.push(`<rect x="${(sp0[0]+vyska*0.6).toFixed(1)}" y="${(sp0[1]+vyska+1).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${r.toFixed(1)}" fill="rgba(31,45,28,${hezky?0.2:0.13})"/>`);
-
-    /* Zamčená zahrada má výšku: u domu, vyvýšeného záhonu, truhlíku
-       i květináče se dopředu vykreslí stěna, takže je vidět, že stojí
-       nad terénem, a u domu i kolik má pater. */
-    if (hezky && jednoduchy && s > 5) {
-      const patro = 2.6 * s * 0.34;
-      let vys = 0, zed = '#e6ded0', lem = '#b9ad99';
-      if (it.typ === 'house') { vys = Math.max(1, Math.min(5, it.patra || 1)) * patro; }
-      else if (it.typ === 'raised') { vys = Math.min(bh * 0.5, 0.4 * s * 0.5); zed = '#9a6c3c'; lem = '#6f4b25'; }
-      else if (it.typ === 'trough') { vys = Math.min(bh * 0.7, 0.25 * s * 0.6); zed = '#9a6c3c'; lem = '#6f4b25'; }
-      else if (it.typ === 'pot') { vys = Math.min(bh * 0.6, 0.3 * s * 0.6); zed = '#c2724a'; lem = '#94522f'; }
-      if (vys > 2) {
-        const sy = sp0[1] + bh;
-        if (PRVKY[it.typ].kulaty) {
-          parts.push(`<path d="M${sp0[0].toFixed(1)} ${(sy-bh/2).toFixed(1)}v${vys.toFixed(1)}a${(bw/2).toFixed(1)} ${(bh/2*0.5).toFixed(1)} 0 0 0 ${bw.toFixed(1)} 0v-${vys.toFixed(1)}z" fill="${zed}" stroke="${lem}" stroke-width="1.6"/>`);
-        } else {
-          parts.push(`<rect x="${sp0[0].toFixed(1)}" y="${sy.toFixed(1)}" width="${bw.toFixed(1)}" height="${vys.toFixed(1)}" fill="${zed}" stroke="${lem}" stroke-width="1.6"/>`);
-          if (it.typ === 'house') {
-            const patra = Math.max(1, Math.min(5, it.patra || 1));
-            const oken = Math.max(1, Math.min(5, Math.round(bw / (1.9 * s))));
-            const ow = Math.min(patro * 0.46, bw / (oken * 2.4));
-            for (let f = 0; f < patra; f++) {
-              const fy = sy + f * patro;
-              if (f > 0) parts.push(`<path d="M${sp0[0].toFixed(1)} ${fy.toFixed(1)}h${bw.toFixed(1)}" stroke="${lem}" stroke-width="1" opacity=".55"/>`);
-              for (let o = 0; o < oken; o++) {
-                const ox2 = sp0[0] + bw * (o + 0.5) / oken - ow/2;
-                parts.push(`<rect x="${ox2.toFixed(1)}" y="${(fy + patro*0.26).toFixed(1)}" width="${ow.toFixed(1)}" height="${(patro*0.42).toFixed(1)}" fill="#86a7bd" stroke="#5d7488" stroke-width="1"/>`);
-              }
-            }
-            const dw2 = Math.min(patro * 0.52, bw * 0.22);
-            parts.push(`<rect x="${(sp0[0] + bw/2 - dw2/2).toFixed(1)}" y="${(sy + vys - patro*0.72).toFixed(1)}" width="${dw2.toFixed(1)}" height="${(patro*0.72).toFixed(1)}" fill="#8a5f33" stroke="${lem}" stroke-width="1"/>`);
-          }
-        }
-      }
-    }
-
-    const vypln = !hezky ? d.fill
-      : (it.typ === 'paved' ? 'url(#vz-dlazba)'
-      : (it.typ === 'travnik' ? 'url(#vz-travnik)'
-      : (it.typ === 'house' || it.typ === 'kulna' ? 'url(#vz-strecha)'
-      : (it.typ === 'raised' || it.typ === 'trough' || it.typ === 'kompost' || it.typ === 'pergola' ? 'url(#vz-drevo)'
-      : ((it.typ === 'bed' || it.typ === 'pareniste' || it.typ === 'pot') ? 'url(#vz-hlina)' : d.fill)))));
-    parts.push(telo(vypln, 1));
-    // hlína v záhonu: jemné řádky, ne šachovnice
-    if (roste(it) && s >= 7 && jednoduchy && !hezky) {
-      let rad = '';
-      for (let y = b.y0 + 0.5; y < b.y1; y += 0.5) {
-        const a2 = w2s(b.x0 + 0.25, y), b3 = w2s(b.x1 - 0.25, y);
-        rad += `M${a2[0].toFixed(1)} ${a2[1].toFixed(1)}L${b3[0].toFixed(1)} ${b3[1].toFixed(1)}`;
-      }
-      parts.push(`<path d="${rad}" stroke="rgba(0,0,0,.08)" stroke-width="1" fill="none"/>`);
-    }
-    // osázený záhon má zelený nádech
-    if (roste(it) && c && it.typ !== 'strom' && it.typ !== 'ker') parts.push(telo('#3f8c3f', hezky ? 0.22 : 0.3));
-    if (hezky && (it.typ === 'strom' || it.typ === 'ker') && bw > 14) {
-      const kr = Math.min(bw, bh) / 2, cx3 = sp0[0] + bw/2, cy3 = sp0[1] + bh/2;
-      parts.push(`<circle cx="${cx3.toFixed(1)}" cy="${cy3.toFixed(1)}" r="${(kr*0.72).toFixed(1)}" fill="#8cc268" fill-opacity=".85"/>`);
-      parts.push(`<circle cx="${(cx3-kr*0.3).toFixed(1)}" cy="${(cy3-kr*0.28).toFixed(1)}" r="${(kr*0.42).toFixed(1)}" fill="#a4d47e" fill-opacity=".7"/>`);
-      parts.push(`<circle cx="${(cx3+kr*0.3).toFixed(1)}" cy="${(cy3+kr*0.25).toFixed(1)}" r="${(kr*0.36).toFixed(1)}" fill="#6fa64f" fill-opacity=".55"/>`);
-    }
-    if (hezky && jednoduchy && (it.typ === 'house' || it.typ === 'kulna') && bw > 20 && bh > 20) {
-      // hřeben střechy po delší straně
-      if (bw >= bh) parts.push(`<path d="M${(sp0[0]+3).toFixed(1)} ${(sp0[1]+bh/2).toFixed(1)}h${(bw-6).toFixed(1)}" stroke="#6d2b1f" stroke-width="3"/>`);
-      else parts.push(`<path d="M${(sp0[0]+bw/2).toFixed(1)} ${(sp0[1]+3).toFixed(1)}v${(bh-6).toFixed(1)}" stroke="#6d2b1f" stroke-width="3"/>`);
-    }
-    if (hezky && jednoduchy && (it.typ === 'raised' || it.typ === 'trough') && bw > 16 && bh > 16) {
-      const ram = Math.max(2.5, Math.min(bw, bh) * 0.13);
-      parts.push(`<rect x="${(sp0[0]+ram).toFixed(1)}" y="${(sp0[1]+ram).toFixed(1)}" width="${(bw-ram*2).toFixed(1)}" height="${(bh-ram*2).toFixed(1)}" rx="${Math.max(1,r-2).toFixed(1)}" fill="url(#vz-hlina)"/>`);
-    }
-    // v hezkém režimu dostane vyvýšený záhon a truhlík dřevěný bok
-    if (hezky && jednoduchy && (it.typ === 'raised' || it.typ === 'trough' || it.typ === 'pot') && bh > 14) {
-      const bok = Math.min(7, bh * 0.22);
-      parts.push(`<rect x="${sp0[0].toFixed(1)}" y="${(sp0[1]+bh-bok).toFixed(1)}" width="${bw.toFixed(1)}" height="${bok.toFixed(1)}" rx="${Math.min(r,bok/2).toFixed(1)}" fill="${d.line}" fill-opacity=".85"/>`);
-      parts.push(`<rect x="${sp0[0].toFixed(1)}" y="${sp0[1].toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.min(4,bh*0.16).toFixed(1)}" fill="#ffffff" fill-opacity=".22"/>`);
-    }
-    // dřevěný rám u vyvýšeného záhonu a truhlíku
-    if ((it.typ === 'raised' || it.typ === 'trough') && jednoduchy && Math.min(bw,bh) > 16) {
-      parts.push(`<rect x="${(sp0[0]+3).toFixed(1)}" y="${(sp0[1]+3).toFixed(1)}" width="${(bw-6).toFixed(1)}" height="${(bh-6).toFixed(1)}" rx="${Math.max(1,r-2).toFixed(1)}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6"/>`);
-    }
-    if (hezky && jednoduchy && (it.typ === 'sklenik' || it.typ === 'pareniste') && bw > 16 && bh > 16) {
-      let tab = '';
-      for (let x = sp0[0] + bw/4; x < sp0[0] + bw - 2; x += Math.max(10, bw/4))
-        tab += `M${x.toFixed(1)} ${(sp0[1]+2).toFixed(1)}v${(bh-4).toFixed(1)}`;
-      parts.push(`<rect x="${sp0[0].toFixed(1)}" y="${sp0[1].toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${r.toFixed(1)}" fill="#dcecf2" fill-opacity=".75"/>`);
-      parts.push(`<path d="${tab}" stroke="#8fb3bf" stroke-width="1.6" fill="none"/>`);
-    }
-    if (hezky && it.typ === 'jezirko' && bw > 18 && bh > 18) {
-      let vlny = '';
-      for (let y = sp0[1] + bh*0.3; y < sp0[1] + bh - 4; y += Math.max(8, bh/5))
-        vlny += `M${(sp0[0]+bw*0.2).toFixed(1)} ${y.toFixed(1)}q${(bw*0.15).toFixed(1)} -4 ${(bw*0.3).toFixed(1)} 0t${(bw*0.3).toFixed(1)} 0`;
-      parts.push(`<path d="${vlny}" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".55" fill="none" stroke-linecap="round"/>`);
-    }
-    // obrys
-    if (jednoduchy) {
-      parts.push(`<rect x="${sp0[0].toFixed(1)}" y="${sp0[1].toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${r.toFixed(1)}" fill="none" stroke="${out?'var(--danger)':d.line}" stroke-width="${out?2.6:2}" ${out?'stroke-dasharray="6 4"':''}/>`);
-    } else {
-      let ep = '';
-      edgeSegments(it).forEach(g => {
-        const a = w2s(g[0], g[1]), b2 = w2s(g[2], g[3]);
-        ep += `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b2[0].toFixed(1)} ${b2[1].toFixed(1)}`;
-      });
-      parts.push(`<path d="${ep}" fill="none" stroke="${out?'var(--danger)':d.line}" stroke-width="${out?2.6:2}" stroke-linejoin="round" stroke-linecap="round" ${out?'stroke-dasharray="6 4"':''}/>`);
-    }
-
-    /* V zamčené zahradě nejsou plodiny jen ikonka uprostřed, ale
-       rozsazené v řádcích podle svého rozestupu — záhon tak vypadá
-       opravdu osázený. */
-    let radky = false;
-    if (hezky && roste(it) && c && s >= 14) {
-      const hust = c.hustota || 4;
-      const rozestup = clamp(1 / Math.sqrt(hust), 0.25, 0.9);
-      const krok = rozestup * s;
-      const sloupcu = Math.floor((bw - krok*0.35) / krok), rad = Math.floor((bh - krok*0.35) / krok);
-      if (sloupcu >= 1 && rad >= 1 && krok >= 7 && sloupcu * rad <= 180) {
-        const zn2 = (PIX[c.id] && !cropIkona(c.id) && !cropFotky(c.id).length)
-          ? { typ:'pixel', v:c.id } : plodinaZnak(c);
-        const vel2 = Math.min(krok * 0.78, 26);
-        const okX = sp0[0] + (bw - sloupcu*krok)/2 + krok/2;
-        const okY = sp0[1] + (bh - rad*krok)/2 + krok/2;
-        for (let ry = 0; ry < rad; ry++) for (let rx = 0; rx < sloupcu; rx++) {
-          const cx2 = okX + rx*krok, cy2 = okY + ry*krok;
-          if (zn2.typ === 'pixel') {
-            parts.push(pixInto(zn2.v, cx2 - vel2/2, cy2 - vel2/2, vel2));
-          } else if (zn2.typ === 'msym') {
-            parts.push(`<text x="${cx2.toFixed(1)}" y="${cy2.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${vel2.toFixed(1)}" font-family="${SADY[zn2.sada].font}" fill="#2f6b2f">${esc(zn2.v)}</text>`);
-          } else if (zn2.typ === 'emoji') {
-            parts.push(`<text x="${cx2.toFixed(1)}" y="${cy2.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${vel2.toFixed(1)}">${zn2.v}</text>`);
-          } else {
-            parts.push(`<circle cx="${cx2.toFixed(1)}" cy="${cy2.toFixed(1)}" r="${(vel2*0.34).toFixed(1)}" fill="#4e9b48"/>`);
-          }
-        }
-        radky = true;
-      }
-    }
-
-    /* Obrázek a jméno vedle sebe, bez podkladu. Cesty a zpevněné plochy
-       žádnou ikonu nedostanou, jen popisek. */
-    const zn = (it.typ === 'paved') ? null
-      : (c ? plodinaZnak(c) : { typ:'prvek', v:'p_' + it.typ });
-    const txt = c ? c.nazev : it.nazev;
-    const fs = Math.min(13, Math.max(9, bh * 0.36));
-    const velI = Math.min(bh * 0.62, bw * 0.5, 30);
-    const siroky = bw > 54 && bh > 13;
-    const maIkonu = !!(zn && zn.v) && velI >= 12 && bh > 16 && !radky;
-    const sirkaTxt = (siroky && it.typ !== 'paved') ? txt.length * fs * 0.53 : 0;
-    const mezera = (maIkonu && siroky) ? 5 : 0;
-    const cel = (maIkonu ? velI : 0) + mezera + sirkaTxt;
-    let bx = sp0[0] + bw/2 - cel/2;
-    const by = sp0[1] + bh/2;
-    const svetly = roste(it) || (hezky && it.typ === 'house');
-    const barva = svetly ? '#ffffff' : 'var(--ink)';
-    const halo = svetly ? 'rgba(40,26,14,.42)' : 'rgba(255,255,255,.7)';
-
-    if (maIkonu) {
-      const cx = bx + velI/2, cy = by;
-      if (zn.typ === 'foto') {
-        const cid = 'cl' + it.id, rr = velI/2;
-        parts.push(`<clipPath id="${cid}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rr.toFixed(1)}"/></clipPath>`);
-        parts.push(`<image href="${zn.v}" x="${(cx-rr).toFixed(1)}" y="${(cy-rr).toFixed(1)}" width="${(rr*2).toFixed(1)}" height="${(rr*2).toFixed(1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${cid})"/>`);
-      } else if (zn.typ === 'msym') {
-        parts.push(`<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${velI.toFixed(1)}" font-family="${SADY[zn.sada].font}" fill="${barva}" style="paint-order:stroke" stroke="${halo}" stroke-width="2.6">${esc(zn.v)}</text>`);
-      } else if (zn.typ === 'prvek') {
-        parts.push(`<g color="${barva}" opacity=".92">` + artInto(zn.v, cx - velI/2, cy - velI/2, velI) + `</g>`);
-      } else {
-        parts.push(`<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${velI.toFixed(1)}">${zn.v}</text>`);
-      }
-      bx += velI + mezera;
-    }
-    if (siroky && sirkaTxt > 0 && it.typ !== 'paved') {
-      if (radky) {
-        const pw = sirkaTxt + 12, ph = fs * 1.7;
-        parts.push(`<rect x="${(sp0[0] + bw/2 - pw/2).toFixed(1)}" y="${(by - ph/2).toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" rx="${(ph/2).toFixed(1)}" fill="rgba(28,42,28,.62)"/>`);
-        parts.push(`<text x="${(sp0[0] + bw/2).toFixed(1)}" y="${by.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${fs.toFixed(1)}" font-weight="700" fill="#ffffff">${esc(txt)}</text>`);
-      } else {
-        parts.push(`<text x="${bx.toFixed(1)}" y="${by.toFixed(1)}" dominant-baseline="central" font-size="${fs.toFixed(1)}" font-weight="700" fill="${barva}" style="paint-order:stroke" stroke="${halo}" stroke-width="2.8">${esc(txt)}</text>`);
-      }
-    }
-
-    // stavove odznaky v rohu: co tenhle zahon prave potrebuje
-    if (roste(it) && bw > 30 && bh > 17) {
-      const sv = stavy(it).filter(x => x !== 'prazdny').slice(0, bw > 110 ? 3 : (bw > 72 ? 2 : 1));
-      const r2 = Math.min(9, Math.max(5.5, Math.min(bw, bh) * 0.2));
-      sv.forEach((sx, i) => {
-        const cx = sp0[0] + bw - 3 - r2 - i * (r2*2 + 2.5), cy = sp0[1] + 3 + r2;
-        parts.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r2.toFixed(1)}" fill="${STAV_BARVY[sx].bg}" stroke="#fffdf6" stroke-width="1.8"/>`);
-        parts.push(`<g color="#ffffff">` + artInto(STAV_BARVY[sx].ik, cx - r2*0.62, cy - r2*0.62, r2*1.24) + `</g>`);
-      });
-    } else if (it.zamek && bw > 26 && bh > 26) {
-      parts.push(`<g color="var(--ink2)">` + artInto('zamek', sp0[0] + bw - 20, sp0[1] + 4, 16) + `</g>`);
-    }
-  });
-  // rozdělaný truhlík nebo květináč se dá posunout, zvětšit i otočit
-  malyUchyt = null;
-  if (state.rozdelano && state.items[state.rozdelano] && jeMaly(state.items[state.rozdelano]) && !state.zamek) {
-    const mi = state.items[state.rozdelano], mr = rectOf(mi);
-    const a = w2s(mr.x0, mr.y0), b2 = w2s(mr.x1, mr.y1);
-    parts.push(`<rect x="${(a[0]-4).toFixed(1)}" y="${(a[1]-4).toFixed(1)}" width="${(b2[0]-a[0]+8).toFixed(1)}" height="${(b2[1]-a[1]+8).toFixed(1)}" fill="none" stroke="var(--acc-dark)" stroke-width="2" stroke-dasharray="5 4" rx="4"/>`);
-    // úchyt na zvětšení v pravém dolním rohu
-    const ux = b2[0], uy = b2[1];
-    malyUchyt = { x:ux, y:uy, r:17, id:mi.id };
-    parts.push(`<circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="13" fill="#ffffff" stroke="var(--acc-dark)" stroke-width="2.5"/>`);
-    parts.push(`<path d="M${(ux-5).toFixed(1)} ${(uy+5).toFixed(1)}l10 -10M${(ux+1).toFixed(1)} ${(uy-5).toFixed(1)}h4v4" fill="none" stroke="var(--acc-dark)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`);
-  }
-
-  // potvrzovací fajfka visí rovnou u rozdělaného tvaru
-  potvrdBod = null; otocBod = null;
-  if (state.rozdelano && state.items[state.rozdelano] && state.tool !== 'pan') {
-    const it2 = state.items[state.rozdelano];
-    const rb = rectOf(it2);
-    const rp = w2s(rb.x1, (rb.y0 + rb.y1) / 2);     // u pravého okraje, na střed výšky
-    const rr = 23;
-    const cx = clamp(rp[0] + rr + 22, 92, W - rr - 76);
-    const cy = clamp(rp[1], rr + 10, H - rr - 10);
-    potvrdBod = { x:cx, y:cy, r:rr + 8 };
-    parts.push(`<circle cx="${cx.toFixed(1)}" cy="${(cy+2).toFixed(1)}" r="${rr}" fill="rgba(21,96,48,.28)"/>`);
-    parts.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rr}" fill="#1e7a3c" stroke="#ffffff" stroke-width="3"/>`);
-    parts.push(`<path d="M${(cx-10).toFixed(1)} ${cy.toFixed(1)}l${7} ${7.5} ${13} -${14}" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`);
-    if (jeMaly(it2) && !PRVKY[it2.typ].kulaty) {
-      const oy2 = cy + rr*2 + 8;
-      otocBod = { x:cx, y:oy2, r:rr + 6, id:it2.id };
-      parts.push(`<circle cx="${cx.toFixed(1)}" cy="${oy2.toFixed(1)}" r="${(rr-2)}" fill="#ffffff" stroke="var(--acc-dark)" stroke-width="2.5"/>`);
-      parts.push(`<path d="M${(cx-8).toFixed(1)} ${(oy2-2).toFixed(1)}a8 8 0 1 1 2.5 6" fill="none" stroke="var(--acc-dark)" stroke-width="2.6" stroke-linecap="round"/>`);
-      parts.push(`<path d="M${(cx-11.5).toFixed(1)} ${(oy2-6).toFixed(1)}l3.5 4 4 -3.2" fill="none" stroke="var(--acc-dark)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`);
-    }
-  }
-
-  // vybrany prvek: ramec a uchyty
-  const sel = state.sel ? state.items[state.sel] : null;
-  if (sel && state.tool === 'pan') {
-    const b = itBBox(sel), sp = w2s(b.x0, b.y0);
-    parts.push(`<rect x="${(sp[0]-3).toFixed(1)}" y="${(sp[1]-3).toFixed(1)}" width="${(b.w*s+6).toFixed(1)}" height="${(b.h*s+6).toFixed(1)}" fill="none" stroke="var(--acc-dark)" stroke-width="2" stroke-dasharray="6 4" rx="4"/>`);
-    if (!sel.zamek && !state.zamek) handlesOf(sel).forEach(h => {
-      parts.push(`<circle cx="${h.p[0].toFixed(1)}" cy="${h.p[1].toFixed(1)}" r="9.5" fill="var(--card)" stroke="var(--acc-dark)" stroke-width="2.5"/>`);
-      const l = 4;
-      parts.push(h.ax === 'h'
-        ? `<path d="M${(h.p[0]).toFixed(1)} ${(h.p[1]-l).toFixed(1)}v${l*2}" stroke="var(--acc-dark)" stroke-width="2.5" stroke-linecap="round"/>`
-        : `<path d="M${(h.p[0]-l).toFixed(1)} ${(h.p[1]).toFixed(1)}h${l*2}" stroke="var(--acc-dark)" stroke-width="2.5" stroke-linecap="round"/>`);
-    });
-  }
-  // vrcholy obrysu
-  if (state.tool === 'outline') {
-    const n = state.outline.length;
-    if (n >= 2) {
-      const lim = (state.outlineDone && n >= 3) ? n : n-1;
-      for (let i = 0; i < lim; i++) {
-        const a = state.outline[i], b = state.outline[(i+1) % n];
-        const pa = w2s(a[0],a[1]), pb = w2s(b[0],b[1]);
-        if (Math.hypot(pa[0]-pb[0], pa[1]-pb[1]) < 46) continue;
-        const mx = (pa[0]+pb[0])/2, my = (pa[1]+pb[1])/2;
-        parts.push(`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="6" fill="var(--paper)" fill-opacity="0.9" stroke="var(--acc)" stroke-width="1.6" stroke-dasharray="3 2.5" data-mid="${i}"/>`);
-      }
-    }
-    state.outline.forEach((p, i) => {
-      const sp = w2s(p[0], p[1]);
-      const on = state.selVert === i;
-      parts.push(`<circle cx="${sp[0].toFixed(1)}" cy="${sp[1].toFixed(1)}" r="${on?8:6.5}" fill="${on?'var(--acc)':'var(--card)'}" stroke="var(--acc-dark)" stroke-width="2.5"/>`);
-      if (i === 0 && !state.outlineDone && state.outline.length >= 3) {
-        parts.push(`<circle cx="${sp[0].toFixed(1)}" cy="${sp[1].toFixed(1)}" r="12" fill="none" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="3 3"/>`);
-      }
-    });
-  }
-  // nahled tazeneho bloku
-  if (preview && preview.w > 0 && preview.h > 0) {
-    const d = PRVKY[preview.prvek] || PRVKY.bed;
-    const sp = w2s(preview.x, preview.y);
-    parts.push(`<rect x="${sp[0].toFixed(1)}" y="${sp[1].toFixed(1)}" width="${(preview.w*s).toFixed(1)}" height="${(preview.h*s).toFixed(1)}" fill="${d.fill}" fill-opacity="0.55" stroke="${d.line}" stroke-width="2" stroke-dasharray="6 4"/>`);
-    parts.push(`<text x="${(sp[0] + preview.w*s/2).toFixed(1)}" y="${(sp[1] - 7).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">${preview.w} × ${preview.h} m</text>`);
-  }
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.setAttribute('shape-rendering', hezky ? 'crispEdges' : 'auto');
-  svg.innerHTML = parts.join('');
-}
-
-/* ============ ŠTĚTEC ============
-   Prst maluje, co je pod ním. Velké prvky po čtverečcích a slepují se
-   se sousedem stejného druhu, malé se kladou jeden vedle druhého, takže
-   se jich do jednoho metru vejde několik. */
-function namaluj(g, wx, wy) {
-  /* Prst se mezi dvěma událostmi posune klidně o metr. Bez dokreslení
-     mezikroků by zůstal děravý záhon, do kterého se pak nedá klepnout. */
-  let zmena = false;
-  const a = g.posledni;
-  if (a) {
-    const dx = wx - a.x, dy = wy - a.y;
-    const kroku = Math.ceil(Math.hypot(dx, dy) / 0.3);
-    for (let i = 1; i < kroku && i < 400; i++) {
-      if (malujBod(g, a.x + dx*i/kroku, a.y + dy*i/kroku)) zmena = true;
-    }
-  }
-  if (malujBod(g, wx, wy)) zmena = true;
-  g.posledni = { x:wx, y:wy };
-  return zmena;
-}
-function malujBod(g, wx, wy) {
-  const typ = g.prvek, d = PRVKY[typ];
-  if (d.maly) {
-    // jeden kus po druhém: dokud není potvrzený, další se nepokládá
-    const minuly = state.rozdelano ? state.items[state.rozdelano] : null;
-    if (minuly && jeMaly(minuly)) { g.cekaPotvrzeni = true; return false; }
-    const rz = { w: d.rozmer.w, h: d.rozmer.h };
-    // razítkuje se po celém rozměru, aby šly klást těsně vedle sebe
-    const krok = Math.max(rz.w, rz.h);
-    const kl = Math.round(wx/krok) + ',' + Math.round(wy/krok);
-    if (g.done.has(kl)) return false;
-    g.done.add(kl);
-    const x = Math.round((wx - rz.w/2) * 20) / 20;
-    const y = Math.round((wy - rz.h/2) * 20) / 20;
-    // na obsazené místo se nestaví; zkusíme ještě kousek vedle
-    let mx = x, my = y;
-    const prekazka = coPrekazi(mx, my, rz.w, rz.h);
-    if (prekazka === 'velky') { g.naPrvku = true; return false; }   // na dům ani do záhonu ne
-    if (prekazka === 'maly') {
-      // vedle souseda se ještě podíváme, ať jde klást těsně v řadě
-      const posuny = [[rz.w,0],[-rz.w,0],[0,rz.h],[0,-rz.h]];
-      const nasel = posuny.find(o => volnoProMaly(x+o[0], y+o[1], rz.w, rz.h));
-      if (!nasel) { g.obsazeno = true; return false; }
-      mx = Math.round((x+nasel[0])*20)/20; my = Math.round((y+nasel[1])*20)/20;
-    }
-    const it = novyPrvek(typ, [ck(Math.floor(mx), Math.floor(my))]);
-    it.m = { x:mx, y:my };
-    state.rozdelano = it.id;
-    return true;
-  }
-  const kx = Math.floor(wx), ky = Math.floor(wy), k = ck(kx, ky);
-  if (g.done.has(k)) return false;
-  const stary = ownerAt(k);
-  if (stary && stary.zamek) { g.zamceno = true; return false; }
-  /* Režim tahu určí první čtvereček: když jsem začal na svém, celý tah
-     maže. Druhé klepnutí tak políčko zase sundá. */
-  if (g.rezim === undefined) g.rezim = (stary && stary.typ === typ) ? 'mazat' : 'malovat';
-  if (g.rezim === 'mazat') {
-    if (!stary || stary.typ !== typ) return false;
-    g.done.add(k);
-    removeCells([k]);
-    if (!state.items[state.rozdelano]) state.rozdelano = null;
-    return true;
-  }
-  g.done.add(k);
-  if (stary && stary.typ === typ) return false;
-  // slepit se sousedem stejného druhu, ať záhon zůstane jeden celek
-  let cil = g.cil ? state.items[g.cil] : null;
-  if (!cil && state.rozdelano && state.items[state.rozdelano]
-      && state.items[state.rozdelano].typ === typ) {
-    // rozdělaný tvar se dokresluje dál; hotový už se nespojí
-    cil = state.items[state.rozdelano];
-  }
-  if (!cil) {
-    // rovnou s prvním čtverečkem — prázdný prvek by se hned zahodil
-    cil = novyPrvek(typ, [k]);
-    g.cil = cil.id;
-    state.rozdelano = cil.id;
-    return true;
-  }
-  g.cil = cil.id;
-  state.rozdelano = cil.id;
-  addCells(cil, [k]);
-  return true;
-}
-/* Guma maže také po celé dráze prstu */
-function smazNaBode(g, wx, wy) {
-  let zmena = false;
-  const a = g.posledni;
-  if (a) {
-    const dx = wx - a.x, dy = wy - a.y;
-    const kroku = Math.ceil(Math.hypot(dx, dy) / 0.3);
-    for (let i = 1; i < kroku && i < 400; i++) {
-      if (smazBod(g, a.x + dx*i/kroku, a.y + dy*i/kroku)) zmena = true;
-    }
-  }
-  if (smazBod(g, wx, wy)) zmena = true;
-  g.posledni = { x:wx, y:wy };
-  return zmena;
-}
-function smazBod(g, wx, wy) {
-  const male = items().filter(jeMaly).reverse();
-  for (const i of male) {
-    const r = rectOf(i);
-    if (wx >= r.x0 && wx <= r.x1 && wy >= r.y0 && wy <= r.y1) {
-      if (i.zamek) { g.zamceno = true; return false; }
-      delete state.items[i.id];
-      if (state.sel === i.id) state.sel = null;
-      return true;
-    }
-  }
-  const k = ck(Math.floor(wx), Math.floor(wy));
-  if (g.done.has(k)) return false;
-  const o = ownerAt(k);
-  if (!o) return false;
-  if (o.zamek) { g.zamceno = true; return false; }
-  g.done.add(k);
-  removeCells([k]);
-  return true;
-}
-
-/* --- gesta --- */
-let ptrs = new Map(), gest = null;
-function napojPlatno() {
-  const cv = el('cv'); if (!cv || cv.dataset.bound) return;
-  cv.dataset.bound = '1';
-  const local = (e) => { const r = cvRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-
-  cv.addEventListener('pointerdown', (e) => {
-    cv.setPointerCapture(e.pointerId);
-    const p = local(e);
-    ptrs.set(e.pointerId, p);
-    // fajfka má přednost úplně nejvyšší, ať ji nepřebije úchyt vedle ní
-    if (ptrs.size === 1 && potvrdBod && Math.hypot(p.x - potvrdBod.x, p.y - potvrdBod.y) <= potvrdBod.r) {
-      const t = state.items[state.rozdelano];
-      state.rozdelano = null; gest = null; ptrs.clear();
-      save(); kresliMapu();
-      toast((t ? t.nazev : 'Tvar') + ' hotový — další kreslení začne nový');
-      return;
-    }
-    if (ptrs.size === 1 && otocBod && Math.hypot(p.x - otocBod.x, p.y - otocBod.y) <= otocBod.r) {
-      const it3 = state.items[otocBod.id];
-      if (it3) {
-        const rz3 = it3.rozmer || PRVKY[it3.typ].rozmer;
-        const nove = { w: rz3.h, h: rz3.w };
-        if (volnoProMaly(it3.m.x, it3.m.y, nove.w, nove.h, it3.id)) {
-          it3.rozmer = nove; save(); kresliMapu(); toast('Otočeno');
-        } else toast('Otočený se sem nevejde');
-      }
-      gest = null; ptrs.clear(); return;
-    }
-    if (ptrs.size === 1 && malyUchyt && Math.hypot(p.x - malyUchyt.x, p.y - malyUchyt.y) <= malyUchyt.r) {
-      const it4 = state.items[malyUchyt.id];
-      if (it4) {
-        const rz4 = it4.rozmer || PRVKY[it4.typ].rozmer;
-        gest = { type:'zvetsitMaly', id:it4.id, start:p, w0:rz4.w, h0:rz4.h, moved:false };
-        return;
-      }
-    }
-    if (ptrs.size === 1 && state.tool !== 'pan' && !state.zamek) zapamatuj();
-
-    if (ptrs.size === 2) {
-      const a = [...ptrs.values()];
-      const mid = { x:(a[0].x+a[1].x)/2, y:(a[0].y+a[1].y)/2 };
-      gest = { type:'pinch', d0: Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y) || 1, s0: view.scale, w0: s2w(mid.x, mid.y) };
-      preview = null; return;
-    }
-
-    /* Zamčená zahrada: prst jen posouvá a vybírá, nic se nepřekreslí. */
-    if (state.zamek && state.tool !== 'pan') {
-      gest = { type:'pan', start:p, o0:{ ox:view.ox, oy:view.oy }, moved:false };
-      return;
-    }
-
-    if (state.tool === 'outline') {
-      const hv = state.outline.findIndex(q => { const sp = w2s(q[0],q[1]); return Math.hypot(sp[0]-p.x, sp[1]-p.y) <= 17; });
-      if (hv >= 0) { gest = { type:'vertex', i:hv, start:p, moved:false }; return; }
-      const n = state.outline.length;
-      if (n >= 2) {
-        const lim = (state.outlineDone && n >= 3) ? n : n-1;
-        for (let i = 0; i < lim; i++) {
-          const a = state.outline[i], b = state.outline[(i+1) % n];
-          const pa = w2s(a[0],a[1]), pb = w2s(b[0],b[1]);
-          if (Math.hypot(pa[0]-pb[0], pa[1]-pb[1]) < 46) continue;
-          const mx = (pa[0]+pb[0])/2, my = (pa[1]+pb[1])/2;
-          if (Math.hypot(mx-p.x, my-p.y) <= 15) { gest = { type:'insert', i, start:p, moved:false }; return; }
-        }
-      }
-      // uzavřeným obrysem se dá hýbat celým: chytne se zevnitř a táhne
-      if (state.outlineDone && state.outline.length >= 3) {
-        const w = s2w(p.x, p.y);
-        if (pointInPoly(w[0], w[1], state.outline)) {
-          gest = { type:'obrysPosun', start:p, moved:false, last:{dx:0,dy:0},
-                   zaloha: state.outline.map(q => q.slice()),
-                   zalohaV: (state.vedlejsi||[]).map(v => v.map(q => q.slice())) };
-          return;
-        }
-      }
-      gest = { type:'tapAdd', start:p, moved:false }; return;
-    }
-
-    if (state.tool === 'erase') {
-      gest = { type:'erase', start:p, moved:false, done:new Set() };
-      const w = s2w(p.x, p.y);
-      if (smazNaBode(gest, w[0], w[1])) scheduleRender();
-      return;
-    }
-
-    if (PRVKY[state.tool]) {
-      const roz = state.rozdelano ? state.items[state.rozdelano] : null;
-      if (roz && jeMaly(roz)) {
-        const w6 = s2w(p.x, p.y), r6 = rectOf(roz);
-        if (w6[0] >= r6.x0 && w6[0] <= r6.x1 && w6[1] >= r6.y0 && w6[1] <= r6.y1) {
-          gest = { type:'move', id:roz.id, start:p, last:{dx:0,dy:0}, moved:false };
-          return;
-        }
-      }
-      gest = { type:'stetec', prvek: state.tool, start:p, moved:false, done:new Set() };
-      const w = s2w(p.x, p.y);
-      namaluj(gest, w[0], w[1]);
-      scheduleRender();
-      return;
-    }
-
-    /* Ruka: prst vždy posouvá plán. Prvek se hýbe jen když je předtím vybraný —
-       jinak by se při listování zahradou omylem přetahovaly záhony. */
-    const sel = state.sel ? state.items[state.sel] : null;
-    if (sel && !sel.zamek) {
-      const h = handlesOf(sel).find(h => Math.hypot(h.p[0]-p.x, h.p[1]-p.y) <= 18);
-      if (h) { gest = { type:'stretch', id:sel.id, side:h.side, start:p, applied:0, moved:false }; return; }
-    }
-    const wq = s2w(p.x, p.y);
-    const own = prvekNaBode(wq[0], wq[1]);
-    if (own && state.sel === own.id && !own.zamek && !state.zamek) {
-      gest = { type:'move', id:own.id, start:p, last:{dx:0,dy:0}, moved:false }; return;
-    }
-    gest = { type:'pan', start:p, o0:{ ox:view.ox, oy:view.oy }, moved:false, klep: own ? own.id : null };
-  });
-
-  cv.addEventListener('pointermove', (e) => {
-    if (!ptrs.has(e.pointerId)) return;
-    const p = local(e);
-    ptrs.set(e.pointerId, p);
-    if (!gest) return;
-    if (gest.type !== 'pinch' && !gest.moved && Math.hypot(p.x-gest.start.x, p.y-gest.start.y) > 7) gest.moved = true;
-
-    if (gest.type === 'pinch') {
-      const a = [...ptrs.values()]; if (a.length < 2) return;
-      const d = Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y) || 1;
-      const mid = { x:(a[0].x+a[1].x)/2, y:(a[0].y+a[1].y)/2 };
-      view.scale = clamp(gest.s0 * (d/gest.d0), 1.2, 60);
-      if (izo()) {
-        const T = view.scale;
-        const a = (mid.x - isoOff.x) / (T * 0.5), b = (mid.y - isoOff.y) / (T * 0.25);
-        view.ox = gest.w0[0] - (a + b) / 2;
-        view.oy = gest.w0[1] - (b - a) / 2;
-      } else {
-        view.ox = gest.w0[0] - mid.x/view.scale;
-        view.oy = gest.w0[1] - mid.y/view.scale;
-      }
-      scheduleRender(); return;
-    }
-    if (gest.type === 'pan' && gest.moved) {
-      if (izo()) {
-        const T = view.scale;
-        const da = (p.x - gest.start.x) / (T * 0.5), db = (p.y - gest.start.y) / (T * 0.25);
-        view.ox = gest.o0.ox - (da + db) / 2;
-        view.oy = gest.o0.oy - (db - da) / 2;
-      } else {
-        view.ox = gest.o0.ox - (p.x - gest.start.x)/view.scale;
-        view.oy = gest.o0.oy - (p.y - gest.start.y)/view.scale;
-      }
-      scheduleRender(); return;
-    }
-    if (gest.type === 'erase') {
-      const w = s2w(p.x, p.y);
-      if (smazNaBode(gest, w[0], w[1])) scheduleRender();
-      return;
-    }
-    if (gest.type === 'zvetsitMaly') {
-      const it5 = state.items[gest.id]; if (!it5) return;
-      const dw = (p.x - gest.start.x)/view.scale, dh = (p.y - gest.start.y)/view.scale;
-      const r5 = omezRozmer(it5.typ, gest.w0 + dw, gest.h0 + dh, { w:gest.w0, h:gest.h0 });
-      const w2 = r5.w, h2 = r5.h;
-      if (volnoProMaly(it5.m.x, it5.m.y, w2, h2, it5.id)) {
-        it5.rozmer = { w:w2, h:h2 };
-        it5.cells = [ck(Math.floor(it5.m.x), Math.floor(it5.m.y))];
-        scheduleRender();
-      }
-      return;
-    }
-    if (gest.type === 'stetec') {
-      const w = s2w(p.x, p.y);
-      if (namaluj(gest, w[0], w[1])) scheduleRender();
-      return;
-    }
-    if (gest.type === 'obrysPosun' && gest.moved) {
-      const dx = (p.x - gest.start.x)/view.scale, dy = (p.y - gest.start.y)/view.scale;
-      state.outline = gest.zaloha.map(q => snapW(q[0]+dx, q[1]+dy));
-      state.vedlejsi = gest.zalohaV.map(v => v.map(q => snapW(q[0]+dx, q[1]+dy)));
-      scheduleRender(); return;
-    }
-    if (gest.type === 'vertex' && gest.moved) {
-      state.outline[gest.i] = snapW(...s2w(p.x, p.y));
-      scheduleRender(); return;
-    }
-    if (gest.type === 'stretch') {
-      const it = state.items[gest.id]; if (!it) return;
-      const side = gest.side;
-      const d = (side === 'E' || side === 'W')
-        ? (p.x - gest.start.x)/view.scale
-        : (p.y - gest.start.y)/view.scale;
-      const want = Math.round((side === 'W' || side === 'N') ? -d : d);
-      let guard = 0;
-      while (gest.applied < want && guard++ < 80) { if (!stretch(it, side, true)) break; gest.applied++; }
-      guard = 0;
-      while (gest.applied > want && guard++ < 80) { if (!stretch(it, side, false)) break; gest.applied--; }
-      scheduleRender(); return;
-    }
-    if (gest.type === 'move' && gest.moved) {
-      const it = state.items[gest.id]; if (!it) return;
-      const dx = Math.round((p.x - gest.start.x)/view.scale);
-      const dy = Math.round((p.y - gest.start.y)/view.scale);
-      if (dx !== gest.last.dx || dy !== gest.last.dy) {
-        moveItemBy(it, dx - gest.last.dx, dy - gest.last.dy);
-        gest.last = { dx, dy };
-        scheduleRender();
-      }
-      return;
-    }
-  });
-
-  const finish = (e) => {
-    ptrs.delete(e.pointerId);
-    if (!gest) return;
-    const g = gest;
-    if (ptrs.size > 0 && g.type === 'pinch') return;
-    gest = null;
-
-    if (g.type === 'pinch') { save(); kresliPlatno(); return; }
-
-    if (g.type === 'tapAdd' && !g.moved) {
-      const w = snapW(...s2w(g.start.x, g.start.y));
-      if (!state.outlineDone && state.outline.length >= 3) {
-        const f = w2s(state.outline[0][0], state.outline[0][1]);
-        if (Math.hypot(f[0]-g.start.x, f[1]-g.start.y) <= 19) {
-          state.outlineDone = true; save(); kresliMapu(); toast('Obrys uzavřen'); return;
-        }
-      }
-      if (state.outlineDone) { state.selVert = null; save(); kresliMapu(); return; }
-      state.outline.push(w); state.selVert = null; save(); kresliMapu(); return;
-    }
-    if (g.type === 'insert' && !g.moved) {
-      const a = state.outline[g.i], b = state.outline[(g.i+1) % state.outline.length];
-      state.outline.splice(g.i+1, 0, snapW((a[0]+b[0])/2, (a[1]+b[1])/2));
-      state.selVert = g.i+1;
-      save(); kresliMapu(); toast('Vrchol vložen'); return;
-    }
-    if (g.type === 'vertex') {
-      if (g.moved) { save(); kresliMapu(); }
-      else { state.selVert = (state.selVert === g.i) ? null : g.i; save(); kresliMapu(); }
-      return;
-    }
-    if (g.type === 'obrysPosun') {
-      if (g.moved) { save(); kresliMapu(); toast('Obrys posunut'); }
-      else { state.selVert = null; save(); kresliMapu(); }
-      return;
-    }
-    if (g.type === 'erase') {
-      if (g.zamceno) toast('Tahle část je zamčená');
-      save(); kresliMapu(); return;
-    }
-
-    if (g.type === 'zvetsitMaly') { save(); kresliMapu(); return; }
-    if (g.type === 'stetec') {
-      if (g.zamceno) toast('Tahle část je zamčená');
-      else if (g.cekaPotvrzeni) toast('Nejdřív tenhle kus potvrď fajfkou');
-      else if (g.naPrvku) toast('Na dům ani do záhonu se nedá postavit');
-      else if (g.obsazeno) toast('Tady už něco stojí, zkus to vedle');
-      state.sel = null;
-      save(); kresliMapu();
-      return;
-    }
-    if (g.type === 'stretch') { save(); kresliMapu(); return; }
-    if (g.type === 'move') {
-      if (g.moved) { save(); kresliMapu(); }
-      else { state.sel = g.id; save(); kresliMapu(); }
-      return;
-    }
-    if (g.type === 'pan') {
-      if (g.moved) { save(); return; }
-      if (g.klep && state.sel !== g.klep) { state.sel = g.klep; save(); kresliMapu(); }
-      else if (state.sel) { state.sel = null; save(); kresliMapu(); }
-      return;
-    }
-  };
-  cv.addEventListener('pointerup', finish);
-  cv.addEventListener('pointercancel', finish);
-
-  cv.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    const r = cvRect();
-    zoomAt(e.deltaY < 0 ? 1.12 : 1/1.12, e.clientX - r.left, e.clientY - r.top);
-  }, { passive:false });
-
-}
-
-
-/* ============ OBRAZOVKA: ZÁHONKY ============ */
 function kresliZahonky() {
   const bs = beds();
   const s = el('s-beds');
   if (!bs.length) {
     s.innerHTML = `<div class="scroll"><div class="empty">
       <div class="ei">${ik('zahon')}</div>
-      <h3>Žádné záhonky</h3>
-      <p>Na plánu zahrady klepni na <b>Přidat</b><br>a vyber záhon, truhlík nebo květináč.</p>
-      <button class="btn" id="go-map">Otevřít plán</button>
+      <h3>Zatím prázdno</h3>
+      <p>Přidej záhon, truhlík nebo květináč.</p>
+      <button class="btn" id="z-novy">Přidat záhon</button>
     </div></div>`;
-    el('go-map').onclick = () => prepni('map');
+    el('z-novy').onclick = () => novyZahon();
     return;
   }
   const m = new Date().getMonth() + 1;
-  /* Rozdeleno po typech, at se v tom da hledat, kdyz je kvetinacu dvacet */
-  const MNOZNE = { bed:'Záhony', raised:'Vyvýšené záhony', trough:'Truhlíky', pot:'Květináče a kýble' };
+  const MNOZNE = { bed:'Záhony', raised:'Vyvýšené záhony', trough:'Truhlíky', pot:'Květináče' };
   const skupiny = ['bed','raised','trough','pot'].map(t => ({ t, a: bs.filter(b => b.typ === t) })).filter(g => g.a.length);
   s.innerHTML = `<div class="scroll">
     ${skupiny.map(g => `<div class="sec">
       <div class="sec-h"><h2>${esc(MNOZNE[g.t])}</h2><span class="n">${g.a.length} · ${fmtA(g.a.reduce((a,b)=>a+itArea(b),0))}</span></div>
       <div class="list">${g.a.map(b => kartaZahonu(b, m)).join('')}</div>
     </div>`).join('')}
+    <button class="btn sec wide" id="z-novy" style="margin-top:18px">+ Přidat záhon</button>
   </div>`;
+  el('z-novy').onclick = () => novyZahon();
   napojZahonky(s);
 }
 
@@ -5552,7 +3709,6 @@ function kartaZahonu(b, m) {
       ${lw ? `<span class="tag">${ik('konev')}${esc(relDays(lw))}</span>` : ''}
       ${lf ? `<span class="tag">${ik('hnojivo')}${esc(relDays(lf.datum))}</span>` : ''}
       ${b.zamek ? `<span class="tag">${ik('zamek')}zamčeno</span>` : ''}
-      ${!itemInside(b) ? `<span class="tag warn">mimo zahradu</span>` : ''}
       ${uhyn ? `<span class="tag warn">${ik('uhyn')}letos −${uhyn}${duv ? ' · ' + esc(duv.toLowerCase()) : ''}</span>` : ''}
       <button class="tag" data-pozn="${b.id}">${ik('poznamka')}Poznámky${poznamky(b).length ? ' · ' + poznamky(b).length : ''}</button>
       <button class="tag" data-upravit="${b.id}">Upravit</button>
@@ -5579,7 +3735,6 @@ function stavy(b) {
   const out = [];
   const c = crop(b.cropId);
   const m = new Date().getMonth() + 1;
-  if (!itemInside(b)) out.push('ven');
   if (b.zamek) out.push('zamek');
   if (!c) { out.push('prazdny'); return out; }
   const k = dalsiKrok(b);
@@ -5595,7 +3750,7 @@ const stavOdznak = (s) => `<span class="odznak" style="background:${STAV_BARVY[s
 const rostlinSlovo = (n) => n === 1 ? 'rostlina' : (n >= 2 && n <= 4 ? 'rostliny' : 'rostlin');
 
 function napojZahonky(s) {
-  const prekresli = () => { if (state.tab === 'map') kresliMapu(); else kresliZahonky(); };
+  const prekresli = () => kresliZahonky();
   s.querySelectorAll('[data-akce]').forEach(b => b.onclick = () => {
     const [id, aid] = b.dataset.akce.split('|');
     if (aid === 'zalij') { quickWater(id); prekresli(); }
@@ -5729,7 +3884,7 @@ function kresliSemena(s) {
             <button class="tag" data-sem="${x.id}">Upravit</button>
           </div>`;
         }).join('')}
-      </div>` : '<p class="note">Zatím nic. Přidej, co máš v šuplíku.</p>'}
+      </div>` : '<p class="note">Zatím nic.</p>'}
       <button class="btn sm sec wide" id="sem-pridat" style="margin-top:10px">+ Přidat osivo</button>
     </div>
   </div>`;
@@ -5832,7 +3987,7 @@ function kresliPlodiny() {
       </div>
       <div class="hled" style="margin-bottom:12px">
         ${ik('lupa')}
-        <input id="pl-q" value="${esc(q)}" placeholder="Hledat mezi ${vse.length} plodinami…" autocomplete="off">
+        <input id="pl-q" value="${esc(q)}" placeholder="Hledat" autocomplete="off">
         ${q ? '<button class="hx" id="pl-x" aria-label="Zrušit hledání">×</button>' : ''}
       </div>
       <div class="chips" style="margin-bottom:14px">
@@ -6104,11 +4259,11 @@ function kresliKalendar() {
           </div>`;
       })()}
 
-      <div class="sec-h" style="margin-top:26px"><h2>Co dělat v ${esc(MESICE[mi])}u</h2><span class="n">${ukMoje.length}</span></div>
+      <div class="sec-h" style="margin-top:26px"><h2>${esc(velke(MESICE[mi]))}</h2><span class="n">${ukMoje.length}</span></div>
       <div class="list">
         ${ukMoje.length ? ukMoje.map(u => radekUkonu(u, true)).join('')
           : `<div class="card"><div class="task"><span class="ti2" style="background:var(--bg2)">${ik('klid')}</span>
-             <span class="tm"><b>V ${esc(MESICE[mi])}u nic nečeká</b><span>Na tvých plodinách není tenhle měsíc žádný úkon.</span></span></div></div>`}
+             <span class="tm"><b>Nic nečeká</b></span></div></div>`}
       </div>
       ${ukOst.length ? `<div class="sec-h" style="margin-top:24px"><h2>Co se dá dělat navíc</h2><span class="n">${ukOst.length}</span></div>
       <div class="list">${ukOst.map(u => radekUkonu(u, false)).join('')}</div>` : ''}
@@ -6390,30 +4545,16 @@ function dialogSklizne(id, potom) {
 function dialogPrvku(id) {
   const it = state.items[id]; if (!it) return;
   const jeZahon = roste(it);
-  const b = itBBox(it), obdelnik = isRect(it);
-  const maly = !!PRVKY[it.typ].maly;
+  const rz = it.rozmer || { w: itBBox(it).w || 1, h: itBBox(it).h || 1 };
   const d = dialog(`
     <h2 style="display:flex;align-items:center;gap:10px">
       <span style="width:30px;height:30px;flex:none">${prvekPix(it.typ)}</span>${esc(PRVKY[it.typ].nazev)}</h2>
-    <p class="lead">${fmtA(itArea(it))}${maly && it.rozmer ? ' · ' + fmtDim(it.rozmer.w, it.rozmer.h) : (obdelnik ? ' · ' + fmtDim(b.w,b.h) : ' · nepravidelný tvar')}</p>
-    ${!itemInside(it) ? `<div class="info" style="margin-bottom:16px">Tenhle prvek přesahuje obrys zahrady.</div>` : ''}
-    <button class="btn sm sec wide" id="d-zamek" style="margin-bottom:16px">
-      <span style="width:22px;height:22px;flex:none">${ik(it.zamek?'zamek':'odemek')}</span>
-      ${it.zamek ? 'Odemknout — teď se s ním nedá hýbat' : 'Zamknout, aby se s ním nehýbalo'}</button>
+    <p class="lead">${fmtA(itArea(it))} · ${fmtDim(rz.w, rz.h)}</p>
     <div class="field"><label for="d-nazev">Název</label><input id="d-nazev" value="${esc(it.nazev)}"></div>
-    ${it.typ === 'house' ? `<div class="field"><label for="d-patra">Počet pater</label>
-      <input type="number" id="d-patra" min="1" max="5" step="1" value="${Math.max(1, Math.min(5, it.patra || 1))}">
-      <p class="note" style="margin-top:6px">Po zamčení zahrady se podle toho vykreslí stěna domu s okny.</p></div>` : ''}
-    ${maly && !it.zamek ? `<div class="row2">
-      <div class="field"><label for="d-mw">${it.typ === 'trough' ? 'Délka (m)' : 'Průměr (m)'}</label><input type="number" id="d-mw" min="0.1" max="${PRVKY[it.typ].max||3}" step="0.05" value="${(it.rozmer||{w:0.4}).w}"></div>
-      <div class="field"><label for="d-mh">${it.typ === 'pot' ? 'Průměr (m)' : 'Šířka (m)'}</label><input type="number" id="d-mh" min="0.1" max="${PRVKY[it.typ].max||3}" step="0.05" value="${(it.rozmer||{h:0.4}).h}"></div>
-    </div><p class="note" style="margin-top:0">${it.typ === 'trough'
-      ? 'Truhlík se protahuje jen do délky, nejvýš na 2 m. Šířka zůstává.'
-      : (it.typ === 'pot' ? 'Květináč je kulatý, průměr nejvýš 1 m.' : 'Klidně pod metr.')}</p>`
-    : obdelnik && !it.zamek ? `<div class="row2">
-      <div class="field"><label for="d-w">Šířka (m)</label><input type="number" id="d-w" min="1" step="1" value="${b.w}"></div>
-      <div class="field"><label for="d-h">Délka (m)</label><input type="number" id="d-h" min="1" step="1" value="${b.h}"></div>
-    </div>` : `<p class="note" style="margin-top:0">${it.zamek ? 'Rozměry jsou zamčené.' : 'Tvar je ze čtverečků. Měň ho na plánu kreslením a gumou.'}</p>`}
+    <div class="row2">
+      <div class="field"><label for="d-w">Šířka (m)</label><input type="number" id="d-w" inputmode="decimal" min="0.1" step="0.1" value="${rz.w}"></div>
+      <div class="field"><label for="d-h">Délka (m)</label><input type="number" id="d-h" inputmode="decimal" min="0.1" step="0.1" value="${rz.h}"></div>
+    </div>
     ${jeZahon ? `
       <div class="field"><label for="d-crop">Co tu roste</label>
         <select id="d-crop"><option value="">— nic —</option>
@@ -6462,10 +4603,6 @@ function dialogPrvku(id) {
     </div>`);
 
   const q = (x) => d.querySelector(x);
-  q('#d-zamek').onclick = () => {
-    it.zamek = !it.zamek; save(); dialogPrvku(id); kresliMapu(); kresliZahonky();
-    toast(it.zamek ? 'Zamčeno' : 'Odemčeno');
-  };
   if (jeZahon) {
     q('#d-fadd').onclick = () => {
       it.hnojeni = it.hnojeni || [];
@@ -6484,18 +4621,8 @@ function dialogPrvku(id) {
   }
   q('#d-ulozit').onclick = () => {
     it.nazev = q('#d-nazev').value || it.nazev;
-    if (q('#d-patra')) {
-      const pt = parseInt(q('#d-patra').value, 10);
-      if (pt >= 1) it.patra = Math.min(5, pt);
-    }
-    if (maly && q('#d-mw')) {
-      const w = parseFloat(q('#d-mw').value), hh = parseFloat(q('#d-mh').value);
-      if (w > 0 && hh > 0) it.rozmer = omezRozmer(it.typ, w, hh, it.rozmer);
-    }
-    if (obdelnik && q('#d-w')) {
-      const w = parseInt(q('#d-w').value,10), hh = parseInt(q('#d-h').value,10);
-      if (w>0 && hh>0 && (w!==b.w || hh!==b.h)) reshapeRect(it, w, hh);
-    }
+    const w = parseFloat(q('#d-w').value), hh = parseFloat(q('#d-h').value);
+    if (w > 0 && hh > 0) { it.rozmer = { w: Math.round(w*100)/100, h: Math.round(hh*100)/100 }; delete it.cells; }
     if (jeZahon) {
       const novy = q('#d-crop').value || null;
       if (novy && novy !== it.cropId) zapisHistorii(it, it.cropId);
@@ -6506,12 +4633,11 @@ function dialogPrvku(id) {
       it.datumVysadby = q('#d-datum').value;
       it.poznamka = q('#d-pozn').value;
     }
-    save(); zavri(); kresliMapu(); kresliZahonky(); toast('Uloženo');
+    save(); zavri(); kresliZahonky(); toast('Uloženo');
   };
   q('#d-smaz').onclick = () => {
-    if (it.zamek) { toast('Nejdřív ho odemkni'); return; }
-    potvrd('Smazat ' + it.nazev + '?', 'Zmizí z plánu i ze Záhonků, včetně fotek a zápisů.', () => {
-      delete state.items[id]; save(); zavri(); kresliMapu(); kresliZahonky(); toast('Smazáno');
+    potvrd('Smazat ' + it.nazev + '?', 'Zmizí i fotky a zápisy.', () => {
+      delete state.items[id]; save(); zavri(); kresliZahonky(); toast('Smazáno');
     });
   };
 }
@@ -6650,7 +4776,7 @@ function dialogPlodiny(cropId) {
   d.querySelector('#p-foto').onclick = () => addCropFoto(c.id, () => dialogPlodiny(c.id));
   d.querySelectorAll('[data-ikona]').forEach(b => b.onclick = () => {
     nastavIkonu(c.id, b.dataset.ikona || null);
-    dialogPlodiny(c.id); kresliPlodiny(); kresliZahonky(); kresliMapu();
+    dialogPlodiny(c.id); kresliPlodiny(); kresliZahonky();
   });
   d.querySelector('#p-vlastni-emo').onclick = () => dialogEmoji(c.id);
   d.querySelectorAll('[data-chlavni]').forEach(b => b.onclick = (e) => {
@@ -6846,9 +4972,7 @@ if (state.theme) document.documentElement.setAttribute('data-theme', state.theme
 document.querySelectorAll('[data-pix]').forEach(x => { x.innerHTML = ik(x.dataset.pix); });
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => prepni(b.dataset.tab));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') zavri(); });
-window.addEventListener('resize', () => { if (state.tab === 'map') { posadPanel(); scheduleRender(); } });
 prepni(state.tab || 'dnes');
-if (!state.view) requestAnimationFrame(() => requestAnimationFrame(() => fitView()));
 
 /* Ohlásíme nativní části, že se stránka rozjela. Dokud tohle nepřijde,
    počítá si neúspěšné starty a po třech se vrátí k verzi z APK. */
