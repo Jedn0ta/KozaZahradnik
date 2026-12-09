@@ -7,594 +7,638 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap">
 <style>
 /* ========================================================================
-   TRPASLÍK — zahradní almanach
+   TRPASLÍK — podle návrhu Trasplik
 
-   Vzhled vychází z tištěných zahradnických ročenek a sáčků od osiva:
-   papír místo bílé, vlasové linky místo rámečků a stínů, patkové písmo
-   na nadpisy a čísla, verzálky na popisky. Žádné obrázky — plodinu
-   nese její jméno, latinský název a pás měsíců, ne obrázek rajčete.
-
-   Barvy jsou tři: inkoust, hluboká zeleň a signální červeň z čepice
-   trpaslíka. Červeň se používá málo, jinak by přestala být signálem.
+   Krémový podklad připomíná papír, teplá bílá nese karty, mechová zelená
+   vede k hlavním akcím, šalvěj značí výběr a průběh, terakota upozorňuje
+   na to, co nepočká. Nadpisy patkové, ovládání bezpatkové.
    ===================================================================== */
 
 :root {
-  --papir:  #faf7f0;
-  --papir2: #f2eee2;
-  --ink:    #17180f;
-  --ink2:   #585a47;
-  --ink3:   #8b8d76;
-  --linka:  #d8d3c2;
-  --linka2: #e8e3d6;
-  --zelen:  #27452f;
-  --zelen2: #3d6b4a;
-  --cerven: #ab3526;
-  --jantar: #9a6a12;
-  --modra:  #2c5d80;
+  --canvas: #f6f5ee;
+  --panel:  #fffefa;
+  --ink:    #242f26;
+  --muted:  #586457;
+  --line:   #e4e6db;
+  --green:      #264737;
+  --green-dark: #1d382b;
+  --sage:       #e5eddf;
+  --sage-ink:   #3b5d43;
+  --sage-line:  #b8c8ad;
+  --clay:       #9c4b35;
+  --clay-bg:    #f5e6db;
+  --clay-ink:   #873f2d;
 
-  --serif: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --sans:  "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono:  ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-
-  --okraj: max(20px, env(safe-area-inset-left, 0px));
+  --serif: Georgia, "Times New Roman", serif;
+  --sans:  system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --shadow: 0 12px 30px #333b2310;
+  --okraj: max(16px, env(safe-area-inset-left, 0px));
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --papir: #14150e; --papir2: #1c1d15;
-    --ink: #efede2; --ink2: #a9ab96; --ink3: #7b7d69;
-    --linka: #343629; --linka2: #262820;
-    --zelen: #86b78f; --zelen2: #6d9c77;
-    --cerven: #e07560; --jantar: #d7a541; --modra: #7fb3d8;
+    --canvas: #141811; --panel: #1b211a; --ink: #e8ece3; --muted: #9aa894; --line: #2b332a;
+    --green: #6d9c77; --green-dark: #5a8a65; --sage: #22301f; --sage-ink: #a8c8ac; --sage-line: #3b5540;
+    --clay: #d98b70; --clay-bg: #2e211b; --clay-ink: #e0a089;
+    --shadow: 0 12px 30px #0006;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --papir: #14150e; --papir2: #1c1d15;
-  --ink: #efede2; --ink2: #a9ab96; --ink3: #7b7d69;
-  --linka: #343629; --linka2: #262820;
-  --zelen: #86b78f; --zelen2: #6d9c77;
-  --cerven: #e07560; --jantar: #d7a541; --modra: #7fb3d8;
+  --canvas: #141811; --panel: #1b211a; --ink: #e8ece3; --muted: #9aa894; --line: #2b332a;
+  --green: #6d9c77; --green-dark: #5a8a65; --sage: #22301f; --sage-ink: #a8c8ac; --sage-line: #3b5540;
+  --clay: #d98b70; --clay-bg: #2e211b; --clay-ink: #e0a089;
+  --shadow: 0 12px 30px #0006;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; }
 body {
-  margin: 0; background: var(--papir); color: var(--ink);
-  font-family: var(--sans); font-size: 16px; line-height: 1.5; font-weight: 400;
-  -webkit-text-size-adjust: 100%; overscroll-behavior: none;
-  font-variant-numeric: tabular-nums;
+  margin: 0; background: var(--canvas); color: var(--ink);
+  font: 15px/1.5 var(--sans); -webkit-text-size-adjust: 100%; overscroll-behavior: none;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; background: none; border: none; padding: 0; text-align: left; }
-h1, h2, h3, h4 { margin: 0; font-family: var(--serif); font-weight: 600; letter-spacing: -.012em; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.04; letter-spacing: -.045em; }
+h1 { font-size: 39px; }
+h2 { font-size: 26px; }
+h3 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
 img { max-width: 100%; }
 
 /* ---------- slupka ---------- */
 #app {
   position: fixed; inset: 0; display: flex; flex-direction: column;
-  max-width: 680px; margin: 0 auto; background: var(--papir);
+  max-width: 760px; margin: 0 auto; background: var(--canvas);
   padding-top: env(safe-area-inset-top, 0px);
 }
 #bar {
-  flex: none; display: flex; align-items: center; gap: 13px; height: 72px;
-  padding: 0 max(14px, env(safe-area-inset-right,0px)) 0 var(--okraj);
-  border-bottom: 1px solid var(--ink);
+  flex: none; display: flex; align-items: center; gap: 10px; height: 68px;
+  padding: 0 var(--okraj);
 }
+.brand { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
+.brand-mark {
+  display: grid; place-items: center; background: var(--green); color: #e2eccf;
+  width: 41px; height: 41px; border-radius: 13px; flex: none;
+}
+.brand-mark svg { width: 27px; height: 27px; }
 #bar h1 {
-  font-size: 30px; line-height: 1.05; letter-spacing: -.025em;
+  font: 700 27px/1 var(--serif); letter-spacing: -.07em; color: var(--ink);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 #bar .sub { display: none; }
-.bar-mark { flex: none; width: 26px; height: 30px; }
 .bar-btn {
-  flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink2);
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 11px; color: var(--muted);
 }
-.bar-btn:active { color: var(--ink); }
-.bar-btn svg { width: 22px; height: 22px; }
+.bar-btn:active { background: var(--sage); color: var(--green-dark); }
+.bar-btn svg { width: 21px; height: 21px; }
+.primary {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 0 14px; border-radius: 11px;
+  background: var(--green); color: #fff; font-weight: 700; font-size: 14.5px; white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .primary { color: #10170f; } }
+.primary:active { background: var(--green-dark); }
+.primary .ik { width: 19px; height: 19px; flex: none; }
+@media (max-width: 400px) { .primary .dlouhy { display: none; } }
 
 #view { flex: 1; min-height: 0; position: relative; }
 .scr { position: absolute; inset: 0; display: none; flex-direction: column; }
 .scr.on { display: flex; }
 .scroll {
   flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  padding: 0 var(--okraj) 40px;
+  -webkit-overflow-scrolling: touch; padding: 0 var(--okraj) 28px;
 }
 
-/* ---------- dolní navigace: text a aktivní linka, žádné pilulky ---------- */
+/* ---------- dolní navigace ---------- */
 #nav {
-  flex: none; display: flex; border-top: 1px solid var(--ink); background: var(--papir);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  flex: none; display: flex; justify-content: center; gap: 5px;
+  border-top: 1px solid var(--line); background: var(--panel);
+  padding: 6px var(--okraj) 6px;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
 }
 #nav button {
-  flex: 1; min-width: 0; height: 58px; display: grid; place-items: center;
-  font-family: var(--sans); font-size: 11.5px; font-weight: 600;
-  letter-spacing: .13em; text-transform: uppercase; color: var(--ink3);
-  border-top: 3px solid transparent; margin-top: -1px;
+  flex: 1; max-width: 136px; min-width: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px; padding: 5px;
+  min-height: 53px; border-radius: 10px; color: #4f5c50; font-weight: 650; font-size: 11px;
 }
-#nav button .ni { display: none; }
-#nav button.on { color: var(--ink); border-top-color: var(--cerven); }
+#nav button .ni { width: 20px; height: 20px; display: block; }
+#nav button .ni .ik { width: 100%; height: 100%; }
+#nav button.on { background: var(--sage); color: var(--green-dark); font-weight: 750; }
 
-/* ---------- typografické stavební kameny ---------- */
-.sec { margin-top: 34px; }
-.sec:first-child { margin-top: 26px; }
-.sec-h {
-  display: flex; align-items: baseline; gap: 12px;
-  padding-bottom: 7px; margin-bottom: 0; border-bottom: 1px solid var(--ink);
+/* ---------- karty ---------- */
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 17px;
+  box-shadow: var(--shadow); min-width: 0; display: block; width: 100%;
 }
-.sec-h h2, .dlg .sec-h h2 {
-  font-family: var(--sans); font-size: 11.5px; font-weight: 700;
-  letter-spacing: .15em; text-transform: uppercase; color: var(--ink); line-height: 1.4;
-}
-.sec-h .n {
-  margin-left: auto; font-size: 11.5px; font-weight: 600; letter-spacing: .08em;
-  color: var(--ink3); text-transform: uppercase;
-}
-.popis { font-size: 14.5px; color: var(--ink2); line-height: 1.55; margin: 12px 0 0; }
-.note { font-size: 13.5px; color: var(--ink3); line-height: 1.5; margin: 12px 0 0; }
-.note b, .popis b { font-weight: 600; color: var(--ink2); }
+.stack { display: grid; gap: 15px; margin-top: 15px; }
+.page-head { padding: 4px 0 18px; }
+.page-head h1 { font-size: 39px; }
+.page-head p { color: var(--muted); margin-top: 9px; font-size: 15px; }
+.section-head { display: flex; justify-content: space-between; align-items: center; gap: 11px; margin-bottom: 15px; }
+.section-head > :first-child { min-width: 0; }
 
-/* řádky oddělené vlasovou linkou */
-.list { display: block; }
-.card { display: block; border-bottom: 1px solid var(--linka); background: none; }
-.card:last-child { border-bottom: 0; }
-.row { display: flex; align-items: center; gap: 14px; padding: 16px 0; }
-.row .mid { display: block; flex: 1; min-width: 0; }
-.row .mid b {
-  display: block; font-family: var(--serif); font-size: 21px; font-weight: 600;
-  letter-spacing: -.015em; line-height: 1.2;
+/* ---------- hlavička Dnes ---------- */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: 23px 17px; border-radius: 17px; background: #254536; color: #f8f6e8;
+  min-height: 170px; display: grid; align-content: center; box-shadow: 0 10px 20px #2545361c;
+  margin-top: 4px;
 }
-.row .mid span { display: block; font-size: 13.5px; color: var(--ink2); margin-top: 3px; }
-.row .go { width: 18px; height: 18px; color: var(--ink3); flex: none; }
+.hero h1 { position: relative; z-index: 2; font-size: 39px; color: #f8f6e8; }
+.hero p { position: relative; z-index: 2; color: #e5ebd9; margin-top: 8px; font-size: 13px; }
+.hero-art { position: absolute; inset: 0; left: 19%; width: 81%; height: 100%; z-index: 0; pointer-events: none; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, #254536 18%, #254536e0 55%, #2545362e 100%);
+}
 
-/* malý čtvercový znak místo obrázku: iniciála plodiny nebo linková ikona */
-.thumb {
-  width: 50px; height: 50px; flex: none; display: grid; place-items: center;
-  border: 1px solid var(--linka); background: var(--papir2); overflow: hidden; padding: 0;
+/* ---------- úkoly ---------- */
+.tasks { padding: 20px 17px; }
+.progress {
+  font-size: 12px; font-weight: 750; white-space: nowrap;
+  background: var(--sage); color: var(--green-dark); padding: 5px 9px; border-radius: 8px;
 }
-.thumb img { width: 100%; height: 100%; object-fit: cover; }
-.thumb .ik { width: 22px; height: 22px; color: var(--ink2); }
-.ini {
-  font-family: var(--serif); font-size: 23px; font-weight: 600; color: var(--zelen);
-  line-height: 1; letter-spacing: -.02em;
+.progress-line { height: 4px; background: var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+.progress-line span { display: block; height: 100%; background: #608054; border-radius: 8px; transition: width .2s; }
+.task {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 11px;
+  min-height: 72px; border-bottom: 1px solid var(--line); padding: 0;
 }
-.row .act {
-  width: 46px; height: 46px; flex: none; display: grid; place-items: center;
-  border: 1px solid var(--linka); color: var(--ink2); padding: 12px; background: var(--papir);
+.task:last-child { border-bottom: 0; }
+.task-name { background: none; border: 0; text-align: left; padding: 9px 0; min-height: 44px; }
+.task-name strong, .task-name small { display: block; }
+.task-name strong { font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; }
+.task-name small { margin-top: 2px; color: var(--muted); font-size: 13.5px; }
+.task.done .task-name strong { color: var(--muted); text-decoration: line-through; }
+.check { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; padding: 0; margin-left: -7px; }
+.check::before {
+  content: ""; grid-area: 1/1; width: 22px; height: 22px; border-radius: 7px;
+  border: 1.5px solid #a1af9b; background: var(--panel);
 }
-.row .act:active { background: var(--papir2); }
-.row .act.done { color: var(--zelen); border-color: var(--zelen); }
-
-/* ---------- tlačítka: hranatá, verzálková ---------- */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-  height: 52px; padding: 0 22px; border-radius: 2px;
-  background: var(--zelen); color: var(--papir);
-  font-family: var(--sans); font-size: 12.5px; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .btn:not(.sec):not(.nic) { color: #11140d; }
-}
-:root[data-theme="dark"] .btn:not(.sec):not(.nic) { color: #11140d; }
-.btn:active { background: var(--zelen2); }
-.btn.sec { background: none; color: var(--ink); border: 1px solid var(--ink); }
-.btn.sec:active { background: var(--papir2); }
-.btn.nic { background: none; color: var(--ink2); border: 0; padding: 0; height: 40px; }
-.btn.sm { height: 44px; padding: 0 16px; font-size: 11.5px; }
-.btn.wide { width: 100%; }
-.btn[disabled] { opacity: .4; pointer-events: none; }
-.btn .ik { width: 18px; height: 18px; flex: none; }
-
+.check .ik { grid-area: 1/1; width: 15px; height: 15px; z-index: 1; color: #fff; opacity: 0; }
+.check.on::before { background: #447053; border-color: #447053; }
+.check.on .ik { opacity: 1; }
 .tag {
-  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
-  border: 1px solid var(--linka); background: none; color: var(--ink2);
-  font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  display: inline-flex; align-items: center; border-radius: 7px; padding: 4px 6px;
+  white-space: nowrap; font-size: 10px; line-height: 1.35; font-weight: 750;
+  color: var(--sage-ink); background: var(--sage);
 }
-.tag:active { background: var(--papir2); }
-.tag.warn { border-color: var(--cerven); color: var(--cerven); }
-.tag.silny { border-color: var(--zelen); color: var(--zelen); }
-.tags { display: flex; gap: 7px; flex-wrap: wrap; padding: 0 0 16px; }
+.tag.priority { background: var(--clay-bg); color: var(--clay-ink); }
+.task-empty { color: var(--muted); padding: 6px 0 2px; font-size: 14.5px; }
+.task-footer { margin-top: 12px; }
+.text-button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  color: var(--green-dark); font-weight: 700; font-size: 14.5px;
+}
+.text-button .ik { width: 18px; height: 18px; flex: none; }
+
+/* ---------- upozornění počasí ---------- */
+.weather { display: flex; gap: 13px; align-items: flex-start; padding: 17px; background: var(--clay-bg); border-color: #e8d2c0; }
+.weather-mark {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 12px; background: #eddbc9; color: var(--clay); padding: 10px;
+}
+.weather h3 { color: var(--clay-ink); }
+.weather p { color: #7a5a48; margin-top: 3px; font-size: 14px; }
+.weather .text-button { color: var(--clay); }
+
+/* ---------- schéma zahrady ---------- */
+.garden-card { padding: 20px 17px; }
+.map {
+  display: grid; grid-template-columns: 1fr .83fr; grid-auto-rows: 1fr; gap: 11px;
+  min-height: 166px; background: #ebe9dc; padding: 11px; border: 1px solid #e8e4d7; border-radius: 12px;
+}
+.plot {
+  display: flex; position: relative; overflow: hidden; flex-direction: column;
+  justify-content: center; align-items: flex-start; text-align: left;
+  border: 1px solid var(--sage-line); border-radius: 8px; padding: 9px 10px;
+  background: #dce7d4; color: #254430; min-height: 70px;
+}
+.plot strong { font-size: 15px; font-weight: 700; position: relative; z-index: 1; }
+.plot small { font-size: 13px; margin-top: 2px; position: relative; z-index: 1; opacity: .85; }
+.plot .hrabe { position: absolute; inset: 0; z-index: 0; opacity: .5; }
+.plot.sirsi { background: #d3e2d3; }
+.plot.clay { background: #ebd8c6; border-color: #d5b9a2; color: #684935; }
+.plot.vysoky { grid-row: span 2; }
+.map-footer { margin-top: 9px; font-size: 13px; }
+
+/* ---------- řádky seznamu ---------- */
+.row {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center;
+  gap: 13px; padding: 15px 16px; width: 100%; text-align: left;
+}
+.row-mark {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 11px; background: var(--sage); color: var(--green); padding: 9px; overflow: hidden;
+}
+.row-mark img { width: 100%; height: 100%; object-fit: cover; }
+.row .mid { display: block; min-width: 0; }
+.row .mid strong, .row .mid b { display: block; font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; }
+.row .mid small, .row .mid span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.row .go, .row > .ik { width: 20px; height: 20px; color: var(--muted); flex: none; }
+.row > time { justify-self: end; }
+.row time { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.list { display: grid; gap: 11px; }
+
+/* ---------- filtry ---------- */
+.filters { display: flex; gap: 7px; flex-wrap: wrap; margin: 0 0 16px; }
+.filters button, .chip {
+  min-height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--panel); font-weight: 650; font-size: 14.5px; display: inline-flex; align-items: center;
+}
+.filters button.on, .chip.on { background: var(--sage); color: var(--green-dark); border-color: var(--sage-line); }
+.chips { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; white-space: nowrap; }
+.seg { display: flex; gap: 7px; margin-bottom: 16px; }
+.seg button {
+  flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--panel); font-weight: 650; font-size: 14.5px; display: grid; place-items: center;
+}
+.seg button.on { background: var(--sage); color: var(--green-dark); border-color: var(--sage-line); }
+
+/* ---------- tlačítka ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 18px; border-radius: 11px;
+  background: var(--green); color: #fff; font-weight: 700; font-size: 15px;
+}
+.btn:active { background: var(--green-dark); }
+.btn.sec { background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
+.btn.sec:active { background: var(--sage); }
+.btn.nic { background: none; color: var(--green-dark); min-height: 44px; padding: 0; }
+.btn.sm { min-height: 44px; font-size: 14px; padding: 0 14px; }
+.btn.wide { width: 100%; }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.btn .ik { width: 19px; height: 19px; flex: none; }
 
 /* ---------- pole ---------- */
-.field { margin-bottom: 18px; }
-.field label {
-  display: block; font-size: 11px; font-weight: 700; letter-spacing: .13em;
-  text-transform: uppercase; color: var(--ink3); margin-bottom: 7px;
-}
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 7px; }
 .field input, .field select, .field textarea {
-  width: 100%; height: 50px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--ink);
-  border-radius: 0; background: none; font-family: var(--serif); font-size: 20px; font-weight: 500;
-  -webkit-appearance: none; appearance: none;
+  width: 100%; min-height: 48px; padding: 0 13px; border: 1px solid var(--line); border-radius: 11px;
+  background: var(--panel); font-size: 16px; -webkit-appearance: none; appearance: none;
 }
-.field select { background: none; padding-right: 20px; }
-.field textarea {
-  height: auto; min-height: 80px; padding: 10px 2px; resize: vertical;
-  font-family: var(--sans); font-size: 16px; font-weight: 400; line-height: 1.5;
-}
+.field textarea { min-height: 88px; padding: 12px 13px; resize: vertical; line-height: 1.5; }
 .field input:focus, .field select:focus, .field textarea:focus {
-  outline: none; border-bottom-width: 2px; border-color: var(--cerven);
+  outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--sage);
 }
-.field input::placeholder, .field textarea::placeholder { color: var(--ink3); }
-.row2 { display: flex; gap: 18px; }
+.row2 { display: flex; gap: 11px; }
 .row2 > * { flex: 1; min-width: 0; }
 
-/* ---------- filtry a přepínače ---------- */
-.chips { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; padding: 0 0 2px; }
-.chips::-webkit-scrollbar { display: none; }
-.chip {
-  flex: none; padding: 9px 0; background: none; border: 0; border-bottom: 2px solid transparent;
-  font-size: 12px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase;
-  color: var(--ink3); white-space: nowrap;
-}
-.chip.on { color: var(--ink); border-bottom-color: var(--cerven); }
-
-.seg { display: flex; gap: 24px; border-bottom: 1px solid var(--ink); }
-.seg button {
-  padding: 11px 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
-  font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--ink3);
-}
-.seg button.on { color: var(--ink); border-bottom-color: var(--cerven); }
-
-/* ---------- hledání ---------- */
-.hled {
-  display: flex; align-items: center; gap: 11px; height: 50px;
-  border-bottom: 1px solid var(--ink);
-}
-.hled .ik { width: 18px; height: 18px; flex: none; color: var(--ink3); }
-.hled input {
-  flex: 1; min-width: 0; border: 0; background: none; outline: none;
-  font-family: var(--serif); font-size: 20px; font-weight: 500;
-}
-.hled .hx { width: 34px; height: 34px; flex: none; color: var(--ink3); font-size: 22px; line-height: 1; display: grid; place-items: center; }
-.pridej { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--ink); }
-.pridej input {
-  flex: 1; min-width: 0; height: 50px; border: 0; background: none; outline: none;
-  font-family: var(--serif); font-size: 20px; font-weight: 500;
-}
-.pridej-ok { width: 34px; height: 34px; flex: none; display: grid; place-items: center; color: var(--zelen); padding: 5px; }
-.pridej-ok .ik { width: 100%; height: 100%; }
-.zask {
-  width: 24px; height: 24px; flex: none; border: 1px solid var(--ink2); border-radius: 0;
-  display: grid; place-items: center; padding: 2px; color: var(--papir); background: none;
-}
-.zask.on { background: var(--zelen); border-color: var(--zelen); }
-.nkp.hot .mid b { text-decoration: line-through; color: var(--ink3); }
-.nkp .tag { border: 0; font-size: 20px; padding: 0 6px; letter-spacing: 0; }
-
-/* ---------- plodiny: list z katalogu osiva, ne dlaždice s obrázkem ---------- */
-.grid2 { display: block; }
-.tile {
-  display: block; width: 100%; background: none; border: 0;
-  border-bottom: 1px solid var(--linka); padding: 18px 0; text-align: left;
-}
-.tile .top { display: none; }
-.tile .nm { display: block; padding: 0; }
-.tile .nm b {
-  display: block; font-family: var(--serif); font-size: 25px; font-weight: 600;
-  letter-spacing: -.02em; line-height: 1.15;
-}
-.tile .lat { display: block; font-family: var(--serif); font-style: italic; font-size: 14.5px; color: var(--ink3); margin-top: 2px; }
-.tile .meta {
-  display: flex; gap: 10px; margin-top: 9px;
-  font-size: 11px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; color: var(--ink2);
-}
-.tile .meta .moje { color: var(--cerven); }
-.months { display: flex; gap: 3px; margin-top: 12px; }
-.months i { flex: 1; height: 3px; background: var(--linka); }
-.months i.s { background: var(--modra); }
-.months i.p { background: var(--zelen); }
-.months i.h { background: var(--jantar); }
-.mlabel {
-  display: flex; gap: 3px; margin-top: 5px;
-  font-size: 8.5px; font-weight: 600; letter-spacing: .04em; color: var(--ink3); text-transform: uppercase;
-}
-.mlabel i { flex: 1; font-style: normal; text-align: center; }
-.cam { display: none; }
-
-/* ---------- prázdné stavy ---------- */
-.empty { padding: 70px 0; text-align: left; }
-.empty .ei { display: none; }
-.empty h3 { font-size: 30px; letter-spacing: -.025em; margin-bottom: 10px; }
-.empty p { color: var(--ink2); font-size: 16px; margin: 0 0 26px; max-width: 32ch; }
-
-/* ---------- Dnes ---------- */
-.dnes-hlava {
-  display: flex; align-items: flex-end; gap: 16px;
-  padding: 28px 0 20px; border-bottom: 1px solid var(--ink);
-}
-.dh-t { flex: 1; min-width: 0; }
-.dh-t b { display: block; font-family: var(--serif); font-size: 40px; font-weight: 600; letter-spacing: -.035em; line-height: 1; }
-.dh-t span {
-  display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .13em;
-  text-transform: uppercase; color: var(--ink3); margin-top: 9px;
-}
-.dh-w { flex: none; display: flex; align-items: baseline; gap: 8px; background: none; padding: 0; color: var(--ink); }
-.dh-w .wi { display: none; }
-.dh-w .wt b { display: block; font-family: var(--serif); font-size: 32px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
-.dh-w .wt span {
-  display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--ink3); margin-top: 6px;
-  max-width: 13ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-
-.ukol { display: flex; align-items: flex-start; gap: 14px; padding: 17px 0; }
-.ukol .ui { width: 22px; height: 22px; flex: none; margin-top: 3px; color: var(--ink3); background: none; padding: 0; }
-.ukol .ui.zalij { color: var(--modra); }
-.ukol .ui.hnoj  { color: var(--jantar); }
-.ukol .ui.sklid { color: var(--zelen); }
-.ukol .ui.dosad { color: var(--cerven); }
-.ukol .um { display: block; flex: 1; min-width: 0; background: none; border: 0; padding: 0; }
-.ukol .um b { display: block; font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
-.ukol .um span { display: block; font-size: 14px; color: var(--ink2); margin-top: 3px; line-height: 1.45; }
-.ukol .ok {
-  width: 44px; height: 44px; flex: none; display: grid; place-items: center; padding: 11px;
-  border: 1px solid var(--ink); color: var(--ink); background: none;
-}
-.ukol .ok.done { border-color: var(--zelen); color: var(--zelen); }
-
-.watch { display: flex; align-items: flex-start; gap: 14px; padding: 17px 0; }
-.watch .wi { width: 22px; height: 22px; flex: none; margin-top: 3px; color: var(--ink3); }
-.watch.alert .wi { color: var(--cerven); }
-.watch .wb { display: block; flex: 1; min-width: 0; }
-.watch .wb b { display: block; font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -.015em; }
-.watch .wb span { display: block; font-size: 14px; color: var(--ink2); margin-top: 3px; line-height: 1.45; }
-
-.task { display: flex; align-items: flex-start; gap: 14px; padding: 17px 0; }
-.task .ti2 { width: 22px; height: 22px; flex: none; margin-top: 3px; background: none; padding: 0; color: var(--ink3); }
-.task .tm { display: block; flex: 1; min-width: 0; }
-.task .tm b { display: block; font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -.015em; }
-.task .tm span { display: block; font-size: 14px; color: var(--ink2); margin-top: 3px; line-height: 1.45; }
-
-/* ---------- karta záhonu ---------- */
-.krok { display: flex; align-items: flex-start; gap: 13px; padding: 2px 0 16px; }
-.krok .ki { width: 20px; height: 20px; flex: none; margin-top: 3px; color: var(--ink3); }
-.krok.zalij .ki { color: var(--modra); }
-.krok.hnoj .ki  { color: var(--jantar); }
-.krok.sklid .ki { color: var(--zelen); }
-.krok.dosad .ki { color: var(--cerven); }
-.krok .km { display: block; flex: 1; min-width: 0; }
-.krok .km b { display: block; font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-.krok .km span { display: block; font-size: 14.5px; color: var(--ink2); margin-top: 4px; line-height: 1.45; }
-
-.porost, .akce { display: flex; gap: 0; padding: 0 0 16px; border-top: 1px solid var(--linka2); }
-.porost button, .akce button {
-  flex: 1; min-width: 0; height: 58px; border: 0; border-right: 1px solid var(--linka2);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  font-size: 10px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--ink2);
-  background: none;
-}
-.porost button:last-child, .akce button:last-child { border-right: 0; }
-.porost button .ik, .akce button .ik { width: 19px; height: 19px; }
-.porost button:active, .akce button:active { background: var(--papir2); }
-.akce button.done { color: var(--zelen); }
-.porost .pc { gap: 0; }
-.porost .pc b { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1.1; }
-.porost .pc span { font-size: 9.5px; font-weight: 600; letter-spacing: .09em; color: var(--ink3); }
-
-.plodinka { display: block; width: 100%; margin: 0 0 16px; border: 0; border-top: 1px solid var(--linka2); background: none; text-align: left; }
-.plodinka .pf { display: flex; flex-wrap: wrap; padding: 14px 0 4px; gap: 0; }
-.plodinka .pf > span { display: block; flex: 1 1 33%; min-width: 96px; padding: 0 14px 12px 0; font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.25; }
-.plodinka .pf i { display: block; font-family: var(--sans); font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--ink3); margin-bottom: 3px; }
-.plodinka .pp {
-  display: flex; gap: 10px; padding: 12px 0; border-top: 1px solid var(--linka2);
-  font-size: 14px; color: var(--jantar); line-height: 1.5;
-}
-.plodinka .pp .ik { width: 17px; height: 17px; flex: none; margin-top: 2px; }
-.plodinka .pv {
-  display: flex; align-items: center; gap: 8px; padding: 12px 0; border-top: 1px solid var(--linka2);
-  font-size: 11.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--ink);
-}
-.plodinka .pv .go { width: 14px; height: 14px; margin-left: auto; }
-.posledni, .varovani { display: flex; gap: 10px; padding: 0 0 16px; font-size: 14px; color: var(--ink2); line-height: 1.5; }
-.posledni .ik, .varovani .ik { width: 17px; height: 17px; flex: none; margin-top: 2px; color: var(--ink3); }
-.varovani { color: var(--jantar); }
-.varovani .ik { color: var(--jantar); }
-
-/* ---------- fotky ---------- */
-.photo { width: 100%; height: 220px; object-fit: cover; display: block; background: var(--papir2); }
-.photo-strip { display: flex; gap: 2px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-bottom: 16px; }
-.photo-strip::-webkit-scrollbar { display: none; }
-.photo-strip figure { margin: 0; flex: none; width: 86%; scroll-snap-align: start; position: relative; }
-.photo-strip figure:only-child { width: 100%; }
-.photo-strip figcaption {
-  position: absolute; left: 0; bottom: 0; padding: 6px 10px; background: var(--ink); color: var(--papir);
-  font-size: 10px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase;
-}
-.addphoto { display: none; }
-.cfoto { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 0 16px; }
-.cfoto::-webkit-scrollbar { display: none; }
-.cfoto figure { position: relative; flex: none; width: 92px; height: 70px; margin: 0; border: 1px solid var(--linka); overflow: hidden; }
-.cfoto figure.hlavni { border-color: var(--cerven); border-width: 2px; }
-.cfoto figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cfoto figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: var(--cerven); color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-align: center; padding: 3px 0; }
-.cfoto figure > button { position: absolute; left: 3px; bottom: 3px; width: 24px; height: 24px; display: grid; place-items: center; background: var(--papir); color: var(--ink); padding: 5px; }
-.cfoto figure > button.x { left: auto; right: 3px; top: 3px; bottom: auto; font-size: 15px; padding: 0; }
-.art-foto { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-/* ---------- kalendář ---------- */
-.calhead { display: flex; align-items: center; gap: 14px; padding: 22px 0 14px; }
-.calhead .nm { flex: 1; min-width: 0; text-align: center; }
-.calhead .nm b { display: block; font-family: var(--serif); font-size: 28px; font-weight: 600; letter-spacing: -.025em; text-transform: capitalize; }
-.calhead .nm span { display: block; font-size: 11px; font-weight: 600; letter-spacing: .14em; color: var(--ink3); margin-top: 3px; }
-.calhead .ar { width: 40px; height: 40px; flex: none; display: grid; place-items: center; font-size: 20px; color: var(--ink2); border: 1px solid var(--linka); }
-.cal { display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--linka2); }
-.cal .wd {
-  text-align: center; font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--ink3); padding: 8px 0; border-right: 1px solid var(--linka2); border-bottom: 1px solid var(--linka2);
-}
-.cal .cday {
-  aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  font-family: var(--serif); font-size: 17px; font-weight: 500; color: var(--ink); background: none;
-  border-right: 1px solid var(--linka2); border-bottom: 1px solid var(--linka2);
-}
-.cal .cday.out { color: var(--ink3); opacity: .4; }
-.cal .cday.dnes { background: var(--ink); color: var(--papir); font-weight: 600; }
-.cal .cday .dots { display: flex; gap: 2.5px; height: 5px; }
-.cal .cday .dots i { width: 5px; height: 5px; display: block; }
-.cal .cday .dots i.voda { background: var(--modra); }
-.cal .cday .dots i.hnuj { background: var(--jantar); }
-.cal .cday .dots i.vysadba, .cal .cday .dots i.dosadba { background: var(--zelen); }
-.cal .cday .dots i.sklizen { background: var(--jantar); }
-.cal .cday .dots i.uhyn { background: var(--cerven); }
-.cal .cday .dots i.akce { background: var(--ink3); }
-.cal .cday .dots i.ukol { background: var(--ink); }
-.cal .cday.dnes .dots i { background: var(--papir); }
-.callegend {
-  display: flex; gap: 6px 18px; flex-wrap: wrap; margin-top: 16px;
-  font-size: 10.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--ink3);
-}
-.callegend span { display: flex; align-items: center; gap: 6px; }
-.callegend i { width: 6px; height: 6px; display: block; }
-
-/* roční přehled */
-.rok { display: block; }
-.rhead, .rrow { display: grid; grid-template-columns: 104px 1fr; align-items: center; gap: 12px; width: 100%; text-align: left; }
-.rhead { padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
-.rmesice { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
-.rmesice span { font-size: 8.5px; font-weight: 700; letter-spacing: .04em; color: var(--ink3); text-align: center; text-transform: uppercase; }
-.rmesice span.ted { color: var(--cerven); }
-.rrow { padding: 11px 0; border-bottom: 1px solid var(--linka2); background: none; }
-.rrow .rn { display: flex; align-items: center; gap: 9px; min-width: 0; }
-.rrow .rn .ra { display: none; }
-.rrow .rn b { font-family: var(--serif); font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rrow .rn i { display: none; }
-.rpas { position: relative; display: flex; flex-direction: column; gap: 3px; }
-.rmr { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; pointer-events: none; }
-.rmr i { display: block; background: none; border-left: 1px solid var(--linka2); }
-.rmr i.ted { background: var(--papir2); }
-.rl { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; height: 7px; }
-.rl i { display: block; }
-
 /* ---------- dialog ---------- */
-.ov { position: fixed; inset: 0; z-index: 90; background: rgba(12,14,8,.5); display: flex; align-items: flex-end; justify-content: center; }
+.ov { position: fixed; inset: 0; z-index: 90; background: #1c2a1f80; display: flex; align-items: flex-end; justify-content: center; }
 .dlg {
-  width: 100%; max-width: 680px; background: var(--papir); border-top: 2px solid var(--ink);
-  max-height: 92%; display: flex; flex-direction: column;
-  animation: up .24s cubic-bezier(.22,.8,.3,1);
+  width: 100%; max-width: 760px; background: var(--panel); border-radius: 20px 20px 0 0;
+  max-height: 92%; display: flex; flex-direction: column; animation: up .24s cubic-bezier(.22,.8,.3,1);
 }
 @keyframes up { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .dlg { animation: none; } }
 .dlg .dh { flex: none; padding: 10px 0 0; display: grid; place-items: center; }
-.dlg .dh i { width: 34px; height: 3px; background: var(--linka); display: block; }
-.dlg .dc { overflow-y: auto; overscroll-behavior: contain; padding: 18px var(--okraj) max(26px, env(safe-area-inset-bottom,0px)); }
-.dlg h2 { font-size: 30px; letter-spacing: -.03em; margin-bottom: 6px; line-height: 1.08; }
-.dlg .lead { color: var(--ink2); font-size: 15px; margin: 0 0 24px; }
-.dacts { display: flex; align-items: stretch; gap: 12px; margin-top: 26px; }
-.dacts .btn { flex: 1; min-width: 0; height: 54px; }
-
-.pick { display: block; }
-.pick button {
-  display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 0;
-  border: 0; border-bottom: 1px solid var(--linka); background: none; text-align: left;
-}
-.pick button .pe, .pick button .ik { width: 22px; height: 22px; flex: none; color: var(--ink2); font-size: 20px; }
-.pick button .pn2 { display: block; flex: 1; min-width: 0; }
-.pick button .pn2 b { display: block; font-family: var(--serif); font-size: 19px; font-weight: 600; }
-.pick button .pn2 span { display: block; font-size: 13.5px; color: var(--ink2); margin-top: 2px; }
-
-.vplist { max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; }
-.vpr { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 0; border-bottom: 1px solid var(--linka); background: none; }
-.vpr .thumb { width: 36px; height: 36px; }
-.vpr b { flex: 1; min-width: 0; font-family: var(--serif); font-size: 18px; font-weight: 600; }
-.vpr i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--ink3); }
-
-/* ---------- nastavení ---------- */
-.rh { display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 0; background: none; border-bottom: 1px solid var(--linka); }
-.rh:active { background: var(--papir2); }
-.vyp { opacity: .5; }
-.rm { display: block; flex: 1; min-width: 0; }
-.rm b { display: block; font-family: var(--serif); font-size: 19px; font-weight: 600; }
-.rm span { display: block; font-size: 13px; color: var(--ink3); margin-top: 2px; }
-.rh .go { width: 15px; height: 15px; flex: none; color: var(--ink3); }
-.row .mid span.semst { font-size: 13px; }
-.row .mid span.semst.pozor { color: var(--jantar); }
-.row .mid span.semst.stare { color: var(--cerven); }
-.ikony { display: flex; flex-wrap: wrap; gap: 8px; }
-.ikony button { width: 48px; height: 48px; border: 1px solid var(--linka); display: grid; place-items: center; padding: 13px; color: var(--ink2); background: none; }
-.ikony button.on { border-color: var(--cerven); color: var(--ink); }
-.emovolba { display: flex; gap: 10px; margin-bottom: 20px; }
-.emovolba button { flex: 1; height: 72px; border: 1px solid var(--linka); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: none; font-size: 24px; }
-.emovolba button.on { border-color: var(--cerven); }
-.emovolba button i { font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); }
-.emovolba button img { width: 32px; height: 32px; object-fit: cover; }
-.emogrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
-.emogrid button { aspect-ratio: 1; border: 1px solid var(--linka); display: grid; place-items: center; font-size: 22px; background: none; }
-.emogrid button.on { border-color: var(--cerven); }
-.info { padding: 14px 0; border-top: 1px solid var(--linka); border-bottom: 1px solid var(--linka); font-size: 14.5px; color: var(--ink2); line-height: 1.55; }
+.dlg .dh i { width: 34px; height: 4px; border-radius: 3px; background: var(--line); display: block; }
+.dlg .dc { overflow-y: auto; overscroll-behavior: contain; padding: 16px var(--okraj) max(24px, env(safe-area-inset-bottom,0px)); }
+.dlg h2 { font-size: 28px; margin-bottom: 7px; }
+.dlg .lead { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; }
+.dacts { display: flex; align-items: stretch; gap: 11px; margin-top: 20px; }
+.dacts .btn { flex: 1; min-width: 0; min-height: 50px; }
 
 /* ---------- drobnosti ---------- */
 .ik { display: block; width: 100%; height: 100%; }
-.pix { display: block; width: 100%; height: 100%; }
-.emo { display: grid; place-items: center; width: 100%; height: 100%; font-size: 20px; line-height: 1; }
+.note { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 11px 0 0; }
+.popis { font-size: 14.5px; color: var(--muted); line-height: 1.55; margin: 11px 0 0; }
+.info { padding: 14px 16px; border-radius: 12px; background: var(--sage); color: var(--sage-ink); font-size: 14.5px; line-height: 1.5; }
+.empty { padding: 40px 4px; }
+.empty .ei { display: none; }
+.empty h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; letter-spacing: -.04em; margin-bottom: 9px; }
+.empty p { color: var(--muted); font-size: 15px; margin: 0 0 20px; max-width: 34ch; }
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(86px + env(safe-area-inset-bottom,0px));
+  z-index: 95; background: var(--green); color: #fff; padding: 12px 18px; border-radius: 11px;
+  font-size: 14px; font-weight: 700; box-shadow: var(--shadow); transition: opacity .2s; max-width: 86vw; text-align: center;
+}
+.photo { width: 100%; height: 210px; object-fit: cover; display: block; background: var(--sage); border-radius: 12px; }
+.spin { width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--green); animation: sp .8s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+
+/* ---------- tmavý režim: jen tady, ať to nesvítí i ve světlém ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #nav button { color: var(--muted); }
+  :root:not([data-theme="light"]) .weather { border-color: #3d2c24; }
+  :root:not([data-theme="light"]) .weather-mark { background: #3d2c24; }
+  :root:not([data-theme="light"]) .weather p { color: var(--muted); }
+  :root:not([data-theme="light"]) .map { background: #20251d; border-color: #2b332a; }
+  :root:not([data-theme="light"]) .plot { background: #253021; border-color: #3b5540; color: #cfe0cc; }
+  :root:not([data-theme="light"]) .plot.sirsi { background: #22301f; }
+  :root:not([data-theme="light"]) .plot.clay { background: #2e211b; border-color: #4a382e; color: #dcb79e; }
+  :root:not([data-theme="light"]) .btn:not(.sec):not(.nic) { color: #10170f; }
+  :root:not([data-theme="light"]) .toast { color: #10170f; }
+  :root:not([data-theme="light"]) .primary { color: #10170f; }
+}
+:root[data-theme="dark"] #nav button { color: var(--muted); }
+:root[data-theme="dark"] .weather { border-color: #3d2c24; }
+:root[data-theme="dark"] .weather-mark { background: #3d2c24; }
+:root[data-theme="dark"] .weather p { color: var(--muted); }
+:root[data-theme="dark"] .map { background: #20251d; border-color: #2b332a; }
+:root[data-theme="dark"] .plot { background: #253021; border-color: #3b5540; color: #cfe0cc; }
+:root[data-theme="dark"] .plot.sirsi { background: #22301f; }
+:root[data-theme="dark"] .plot.clay { background: #2e211b; border-color: #4a382e; color: #dcb79e; }
+:root[data-theme="dark"] .btn:not(.sec):not(.nic) { color: #10170f; }
+:root[data-theme="dark"] .toast { color: #10170f; }
+:root[data-theme="dark"] .primary { color: #10170f; }
+
+/* ========================================================================
+   Obrazovky, které návrh neřeší — katalog plodin, kalendář, nastavení,
+   detail místa. Stejné karty, stejná zeleň, stejná šalvěj.
+   ===================================================================== */
+
+/* nadpisy sekcí uvnitř obrazovek a dialogů */
+.sec { margin-top: 26px; }
+.sec:first-child { margin-top: 16px; }
+.sec-h { display: flex; align-items: baseline; gap: 11px; margin: 0 0 12px; }
+.sec-h h2, .dlg .sec-h h2 { font-family: var(--sans); font-size: 15px; font-weight: 750; letter-spacing: -.01em; }
+.sec-h .n { margin-left: auto; font-size: 13px; font-weight: 650; color: var(--muted); }
+.tags { display: flex; gap: 7px; flex-wrap: wrap; padding: 0 16px 14px; }
+.tag.warn { background: var(--clay-bg); color: var(--clay-ink); }
+.tag.silny { background: var(--sage); color: var(--sage-ink); }
+
+/* hledání */
+.hled {
+  display: flex; align-items: center; gap: 11px; min-height: 48px; padding: 0 13px;
+  border: 1px solid var(--line); border-radius: 11px; background: var(--panel); margin-bottom: 14px;
+}
+.hled:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px var(--sage); }
+.hled > .ik { width: 19px; height: 19px; flex: none; color: var(--muted); }
+.hled input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: 16px; }
+.hled .hx { width: 32px; height: 32px; flex: none; display: grid; place-items: center; font-size: 20px; color: var(--muted); }
+
+/* přidávací řádek (nákupní seznam) */
+.pridej {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 13px;
+  border: 1px solid var(--line); border-radius: 11px; background: var(--panel);
+}
+.pridej:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px var(--sage); }
+.pridej input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: 16px; }
+.pridej-ok { width: 32px; height: 32px; flex: none; display: grid; place-items: center; color: var(--green); padding: 5px; }
+.pridej-ok .ik { width: 100%; height: 100%; }
+.zask {
+  width: 24px; height: 24px; flex: none; display: grid; place-items: center; padding: 3px;
+  border: 1.5px solid #a1af9b; border-radius: 7px; background: var(--panel); color: #fff;
+}
+.zask.on { background: #447053; border-color: #447053; }
+.zask .ik { width: 100%; height: 100%; }
+.nkp.hot .mid strong, .nkp.hot .mid b { color: var(--muted); text-decoration: line-through; }
+.nkp .tag { background: none; font-size: 19px; padding: 0 6px; color: var(--muted); }
+
+/* katalog plodin */
+.grid2 { display: grid; gap: 11px; }
+.tile {
+  display: block; width: 100%; text-align: left; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); padding: 15px 16px;
+}
+.tile .top, .tile .cam { display: none; }
+.tile .nm { display: block; }
+.tile .nm b { display: block; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.tile .lat { display: block; font-style: italic; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.tile .meta { display: flex; gap: 7px; margin-top: 9px; flex-wrap: wrap; }
+.tile .meta > span {
+  font-size: 10.5px; font-weight: 750; border-radius: 7px; padding: 4px 7px;
+  background: var(--sage); color: var(--sage-ink);
+}
+.tile .meta .moje { background: var(--clay-bg); color: var(--clay-ink); }
+.months { display: flex; gap: 3px; margin-top: 12px; }
+.months i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+.months i.s { background: #7fa6c0; }
+.months i.p { background: #608054; }
+.months i.h { background: #c08a3e; }
+.mlabel { display: flex; gap: 3px; margin-top: 5px; font-size: 9px; font-weight: 700; color: var(--muted); }
+.mlabel i { flex: 1; font-style: normal; text-align: center; }
+
+/* znak plodiny: iniciála, nebo vlastní fotka */
+.thumb {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center; overflow: hidden;
+  border-radius: 12px; background: var(--sage); color: var(--green);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb .ik, .thumb .pix { width: 21px; height: 21px; }
+.ini { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--green); line-height: 1; }
+.art-foto { width: 100%; height: 100%; object-fit: cover; display: block; }
 .msym {
   font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; line-height: 1;
-  display: grid; place-items: center; width: 100%; height: 100%; font-size: 22px;
+  display: grid; place-items: center; width: 100%; height: 100%; font-size: 21px;
   letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr;
-  font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; color: var(--ink2);
+  font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; color: inherit;
 }
-.odznaky { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; z-index: 2; }
-.odznak { width: 30px; height: 30px; display: grid; place-items: center; padding: 7px; color: var(--papir); background: var(--ink); }
+.pix, .ik.art { display: block; width: 100%; height: 100%; }
+
+/* řádky v nastavení */
+.rh { display: flex; align-items: center; gap: 12px; width: 100%; padding: 15px 16px; background: none; }
+.rh:active { background: var(--sage); }
+.vyp { opacity: .5; }
+.rm { display: block; flex: 1; min-width: 0; }
+.rm b { display: block; font-size: 15.5px; font-weight: 700; }
+.rm span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.rh .go { width: 17px; height: 17px; flex: none; color: var(--muted); }
+.semst { font-size: 13.5px; }
+.row .mid span.semst.pozor { color: #8a6418; }
+.row .mid span.semst.stare { color: var(--clay); }
+.ikony { display: flex; flex-wrap: wrap; gap: 8px; }
+.ikony button { width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 12px; display: grid; place-items: center; padding: 13px; color: var(--muted); background: var(--panel); }
+.ikony button.on { border-color: var(--green); background: var(--sage); color: var(--green-dark); }
+.emovolba { display: flex; gap: 10px; margin-bottom: 18px; }
+.emovolba button { flex: 1; height: 74px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 25px; }
+.emovolba button.on { border-color: var(--green); background: var(--sage); }
+.emovolba button i { font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); }
+.emovolba button img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
+.emogrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+.emogrid button { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); display: grid; place-items: center; font-size: 22px; }
+.emogrid button.on { border-color: var(--green); background: var(--sage); }
+
+/* výběr ze seznamu v dialogu */
+.pick { display: grid; gap: 9px; }
+.pick button { display: flex; align-items: center; gap: 13px; width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); text-align: left; }
+.pick button:active, .pick button.on { border-color: var(--green); background: var(--sage); }
+.pick button .pe, .pick button .ik, .pick button .pix { width: 22px; height: 22px; flex: none; font-size: 20px; }
+.pick button .pn2 { display: block; flex: 1; min-width: 0; }
+.pick button .pn2 b { display: block; font-size: 15.5px; font-weight: 700; }
+.pick button .pn2 span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.vplist { max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; }
+.vpr { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 0; border-bottom: 1px solid var(--line); background: none; }
+.vpr:last-child { border-bottom: 0; }
+.vpr .thumb { width: 36px; height: 36px; }
+.vpr b { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 700; }
+.vpr i { font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); }
+
+/* detail pěstebního místa */
 .hlava { position: relative; }
+.odznaky { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; z-index: 2; }
+.odznak { width: 30px; height: 30px; display: grid; place-items: center; padding: 7px; border-radius: 9px; color: #fff; }
+.odznak .ik { width: 100%; height: 100%; }
 .selhlava { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.selhlava b { flex: 1; min-width: 0; font-family: var(--serif); font-size: 21px; font-weight: 600; }
-.count { display: flex; align-items: center; gap: 14px; padding: 0 0 16px; }
-.count button { width: 46px; height: 46px; border: 1px solid var(--linka); font-size: 22px; display: grid; place-items: center; color: var(--ink); background: none; }
-.count .cv { display: block; flex: 1; text-align: center; border: 0; background: none; }
-.count .cv b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 600; }
-.count .cv span { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
-.wnow { border: 1px solid var(--ink); padding: 20px; margin-bottom: 18px; background: none; color: var(--ink); }
-.wnow .t { font-family: var(--serif); font-size: 52px; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
-.wnow .d { font-size: 14px; color: var(--ink2); margin-top: 6px; }
-.wnow .l { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); margin-top: 10px; }
-.wdays { display: flex; gap: 0; margin-top: 20px; border-top: 1px solid var(--linka); }
-.wday { flex: 1; text-align: center; padding: 12px 2px; border-right: 1px solid var(--linka2); background: none; }
-.wday:last-child { border-right: 0; }
-.wday .dd { font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); }
-.wday .ic { width: 22px; height: 22px; margin: 7px auto; color: var(--ink2); }
-.wday .mx { font-family: var(--serif); font-size: 16px; font-weight: 600; }
-.wday .mn { font-size: 11px; color: var(--ink3); }
-.wdays-plain { margin-top: 0; }
-.spin { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--linka); border-top-color: var(--ink); animation: sp .8s linear infinite; }
-@keyframes sp { to { transform: rotate(360deg); } }
-.toast {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(80px + env(safe-area-inset-bottom,0px));
-  z-index: 95; background: var(--ink); color: var(--papir); padding: 13px 20px;
-  font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-  transition: opacity .2s; max-width: 86vw; text-align: center;
+.selhlava b { flex: 1; min-width: 0; font-size: 17px; font-weight: 700; }
+.krok { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: var(--sage); border-radius: 13px; margin: 0 16px 14px; }
+.krok .ki { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--green); }
+.krok.clay, .krok.dosad { background: var(--clay-bg); }
+.krok.dosad .ki { color: var(--clay); }
+.krok .km { display: block; flex: 1; min-width: 0; }
+.krok .km b { display: block; font-size: 15.5px; font-weight: 700; }
+.krok .km span { display: block; font-size: 14px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+.porost, .akce { display: flex; gap: 8px; padding: 0 16px 14px; }
+.porost button, .akce button {
+  flex: 1; min-width: 0; min-height: 56px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--panel); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; font-size: 11px; font-weight: 650; color: var(--muted);
 }
+.porost button .ik, .akce button .ik { width: 19px; height: 19px; }
+.porost button:active, .akce button:active { background: var(--sage); border-color: var(--sage-line); }
+.akce button.done { background: var(--sage); border-color: var(--sage-line); color: var(--green-dark); }
+.porost .pc { border-style: dashed; }
+.porost .pc b { font-size: 19px; font-weight: 750; color: var(--ink); }
+.porost .pc span { font-size: 10px; color: var(--muted); }
+.count { display: flex; align-items: center; gap: 12px; padding: 0 16px 14px; }
+.count button { width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: var(--panel); }
+.count .cv { display: block; flex: 1; text-align: center; border: 0; background: none; }
+.count .cv b { display: block; font-size: 22px; font-weight: 750; }
+.count .cv span { font-size: 11px; color: var(--muted); }
+.plodinka { display: block; width: 100%; text-align: left; margin: 0 16px 14px; width: calc(100% - 32px); border: 1px solid var(--line); border-radius: 13px; background: var(--panel); overflow: hidden; }
+.plodinka .pf { display: flex; flex-wrap: wrap; padding: 12px 14px 2px; }
+.plodinka .pf > span { display: block; flex: 1 1 33%; min-width: 96px; padding: 0 12px 11px 0; font-size: 14.5px; font-weight: 650; }
+.plodinka .pf i { display: block; font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+.plodinka .pp { display: flex; gap: 9px; padding: 12px 14px; background: var(--clay-bg); color: var(--clay-ink); font-size: 13.5px; line-height: 1.45; }
+.plodinka .pp .ik { width: 17px; height: 17px; flex: none; margin-top: 2px; }
+.plodinka .pv { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 700; color: var(--green-dark); }
+.plodinka .pv .go { width: 15px; height: 15px; margin-left: auto; }
+.posledni, .varovani { display: flex; gap: 9px; padding: 0 16px 14px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.posledni .ik, .varovani .ik { width: 17px; height: 17px; flex: none; margin-top: 2px; }
+.varovani { color: #8a6418; }
+.photo-strip { display: flex; gap: 2px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 17px 17px 0 0; overflow-y: hidden; }
+.photo-strip::-webkit-scrollbar { display: none; }
+.photo-strip figure { margin: 0; flex: none; width: 86%; scroll-snap-align: start; position: relative; }
+.photo-strip figure:only-child { width: 100%; }
+.photo-strip figcaption { position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 8px; background: #1c2a1fcc; color: #fff; font-size: 11px; font-weight: 700; }
+.addphoto { display: none; }
+.cfoto { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 0 14px; }
+.cfoto::-webkit-scrollbar { display: none; }
+.cfoto figure { position: relative; flex: none; width: 92px; height: 70px; margin: 0; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
+.cfoto figure.hlavni { border-color: var(--green); border-width: 2px; }
+.cfoto figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cfoto figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: var(--green); color: #fff; font-size: 10px; font-weight: 700; text-align: center; padding: 3px 0; }
+.cfoto figure > button { position: absolute; left: 4px; bottom: 4px; width: 24px; height: 24px; display: grid; place-items: center; background: var(--panel); border-radius: 7px; padding: 5px; }
+.cfoto figure > button.x { left: auto; right: 4px; top: 4px; bottom: auto; font-size: 15px; padding: 0; }
+
+/* kalendář */
+.calhead { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.calhead .nm { flex: 1; min-width: 0; text-align: center; }
+.calhead .nm b { display: block; font-family: var(--serif); font-size: 25px; font-weight: 500; letter-spacing: -.04em; text-transform: capitalize; }
+.calhead .nm span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.calhead .ar { width: 42px; height: 42px; flex: none; border: 1px solid var(--line); border-radius: 11px; display: grid; place-items: center; font-size: 20px; background: var(--panel); color: var(--muted); }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal .wd { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
+.cal .cday {
+  aspect-ratio: 1; border-radius: 11px; background: var(--panel); border: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: 14.5px; font-weight: 650;
+}
+.cal .cday.out { background: none; border-color: transparent; color: var(--muted); opacity: .5; }
+.cal .cday.dnes { background: var(--sage); border-color: var(--sage-line); color: var(--green-dark); font-weight: 750; }
+.cal .cday .dots { display: flex; gap: 2.5px; height: 5px; }
+.cal .cday .dots i { width: 5px; height: 5px; border-radius: 50%; display: block; }
+.cal .cday .dots i.voda { background: #7fa6c0; }
+.cal .cday .dots i.hnuj { background: #c08a3e; }
+.cal .cday .dots i.vysadba, .cal .cday .dots i.dosadba { background: #608054; }
+.cal .cday .dots i.sklizen { background: #c08a3e; }
+.cal .cday .dots i.uhyn { background: var(--clay); }
+.cal .cday .dots i.akce { background: var(--muted); }
+.cal .cday .dots i.ukol { background: var(--green); }
+.callegend { display: flex; gap: 6px 16px; flex-wrap: wrap; margin-top: 14px; font-size: 11.5px; color: var(--muted); }
+.callegend span { display: flex; align-items: center; gap: 6px; }
+.callegend i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+.rok { display: block; }
+.rhead, .rrow { display: grid; grid-template-columns: 100px 1fr; align-items: center; gap: 11px; width: 100%; text-align: left; }
+.rhead { padding-bottom: 6px; }
+.rmesice { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+.rmesice span { font-size: 9px; font-weight: 700; color: var(--muted); text-align: center; }
+.rmesice span.ted { color: var(--green-dark); }
+.rrow { padding: 10px 0; border-top: 1px solid var(--line); background: none; }
+.rrow .rn { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.rrow .rn .ra, .rrow .rn i { display: none; }
+.rrow .rn b { font-size: 14.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rpas { position: relative; display: flex; flex-direction: column; gap: 3px; }
+.rmr { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; pointer-events: none; }
+.rmr i { display: block; background: var(--panel); border-radius: 3px; }
+.rmr i.ted { background: var(--sage); }
+.rl { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; height: 8px; }
+.rl i { display: block; border-radius: 3px; }
+
+/* počasí */
+.wnow { background: var(--green); color: #f6f5ee; border-radius: 17px; padding: 20px; margin-bottom: 15px; }
+.wnow .t { font-family: var(--serif); font-size: 46px; font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+.wnow .d { font-size: 14.5px; opacity: .9; margin-top: 4px; }
+.wnow .l { font-size: 12.5px; opacity: .75; margin-top: 8px; }
+.wdays { display: flex; gap: 6px; margin-top: 16px; }
+.wday { flex: 1; text-align: center; background: #ffffff1f; border-radius: 11px; padding: 9px 3px; }
+.wday .dd { font-size: 11px; font-weight: 650; opacity: .85; }
+.wday .ic { width: 22px; height: 22px; margin: 5px auto; }
+.wday .mx { font-size: 14px; font-weight: 750; }
+.wday .mn { font-size: 11px; opacity: .8; }
+.wdays-plain { margin-top: 0; }
+.wdays-plain .wday { background: var(--panel); border: 1px solid var(--line); color: var(--ink); }
+.wdays-plain .wday .dd, .wdays-plain .wday .mn { color: var(--muted); opacity: 1; }
+.watch { display: flex; align-items: flex-start; gap: 13px; padding: 16px; }
+.watch .wi { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--green); }
+.watch.alert .wi { color: var(--clay); }
+.watch .wb { display: block; flex: 1; min-width: 0; }
+.watch .wb b { display: block; font-size: 15.5px; font-weight: 700; }
+.watch .wb span { display: block; font-size: 14px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+/* vlastní úkoly a drobné řádky, které zbyly z dřívějška */
+.ukol { display: flex; align-items: center; gap: 12px; padding: 15px 16px; }
+.ukol .ui { width: 22px; height: 22px; flex: none; color: var(--muted); }
+.ukol .ui.dosad { color: var(--clay); }
+.ukol .um { display: block; flex: 1; min-width: 0; background: none; border: 0; padding: 0; }
+.ukol .um b { display: block; font-size: 15.5px; font-weight: 700; }
+.ukol .um span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.ukol .ok { width: 42px; height: 42px; flex: none; display: grid; place-items: center; padding: 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); }
+.ukol .ok.done { background: var(--sage); border-color: var(--sage-line); color: var(--green-dark); }
+.task .ti2 { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--muted); background: none; padding: 0; }
+.task .tm { display: block; flex: 1; min-width: 0; }
+.task .tm b { display: block; font-size: 15.5px; font-weight: 700; }
+.task .tm span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+.row .act { width: 44px; height: 44px; flex: none; display: grid; place-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--muted); }
+.empty .ei { display: block; width: 48px; height: 48px; color: var(--sage-line); margin-bottom: 14px; }
 </style>
 
 <div id="app">
   <header id="bar">
-    <div class="bar-mark" id="bar-mark"></div>
-    <div style="flex:1;min-width:0">
-      <h1 id="bar-title">Zahrada</h1>
-      <div class="sub" id="bar-ver"></div>
+    <div class="brand">
+      <span class="brand-mark" id="bar-mark"></span>
+      <h1 id="bar-title">Trpaslík</h1>
+      <span class="sub" id="bar-ver"></span>
     </div>
     <button class="bar-btn" id="bar-nast" aria-label="Nastavení">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14.6a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.56-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1.03z"/></svg>
+      <svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14.6a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.56-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1.03z"/></svg>
     </button>
+    <button class="primary" id="bar-pridat"></button>
   </header>
 
   <div id="view">
     <section class="scr on" id="s-dnes"></section>
     <section class="scr" id="s-beds"></section>
+    <section class="scr" id="s-plan"></section>
+    <section class="scr" id="s-denik"></section>
     <section class="scr" id="s-crops"></section>
     <section class="scr" id="s-cal"></section>
     <section class="scr" id="s-weather"></section>
     <section class="scr" id="s-nast"></section>
-
   </div>
 
   <nav id="nav">
     <button data-tab="dnes" class="on"><span class="ni" data-pix="dnes"></span>Dnes</button>
-    <button data-tab="beds"><span class="ni" data-pix="zahon"></span>Záhonky</button>
-    <button data-tab="crops"><span class="ni" data-pix="listek"></span>Plodiny</button>
-    <button data-tab="cal"><span class="ni" data-pix="kalendar"></span>Kalendář</button>
+    <button data-tab="beds"><span class="ni" data-pix="zahrada"></span>Zahrada</button>
+    <button data-tab="plan"><span class="ni" data-pix="kalendar"></span>Plán</button>
+    <button data-tab="denik"><span class="ni" data-pix="denik"></span>Deník</button>
   </nav>
 </div>
 
@@ -602,15 +646,9 @@ img { max-width: 100%; }
 
 /* Cislo verze je cele cislo: major*10 + minor. Musi souhlasit se
    ZABUDOVANA_VERZE v MainActivity.java a s polem cislo ve verze.json. */
-const CISLO_VERZE = 70;
-const VERZE = 'v7.0 · 8. 12. 2026';
+const CISLO_VERZE = 80;
+const VERZE = 'v8.0 · 9. 12. 2026';
 /* Zahradni trpaslik: cervena capka, bily vous, cervenny nos.
-   Barevny, takze sedi na bile plosce v hlavicce. */
-/* Znacka je capka trpaslika zjednodusena na trojuhelnik. Zadna kresba. */
-const LOGO = `<svg viewBox="0 0 26 30" aria-hidden="true">
-  <path d="M13 1 25 25H1z" fill="currentColor"/>
-  <path d="M1 25h24" stroke="currentColor" stroke-width="2.4"/>
-</svg>`;
 /* ============ STAV ============ */
 let state = {
   outline: [],        // [[x,y], ...] v metrech
@@ -1243,6 +1281,14 @@ const CROPS = [
 
 const KATEGORIE = ['Vše','Plodová','Kořenová','Listová','Cibulová','Luskovina','Ovoce','Bylinka'];
 const MESICE = ['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
+/* Druhy pad: "tyden 11.-17. kvetna" */
+const MESICE_2P = ['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'];
+/* Posun data o dny, vraci ISO. */
+function posunDnu(iso, dnu) {
+  const d = new Date(iso + 'T12:00');
+  d.setDate(d.getDate() + dnu);
+  return d.toISOString().slice(0, 10);
+}
 const MESICE_KR = ['L','Ú','B','D','K','Č','Č','S','Z','Ř','L','P'];
 const TYP_LABEL = { soil:'Příprava půdy', sow:'Výsev', plant:'Výsadba', care:'Péče', harvest:'Sklizeň' };
 
@@ -2237,7 +2283,7 @@ function dialogPorostu(id, typ) {
         </div>
         <p class="note" style="margin-top:0">Za pár sezón uvidíš, co škodí nejvíc.</p>` : ''}
       <div class="dacts"><button class="btn sec" id="u-zrus">Zrušit</button>
-      <button class="btn" id="u-ok" ${uhyn?'style="background:var(--cerven)"':''}>${uhyn ? 'Zapsat úhyn' : 'Zapsat dosadbu'}</button></div>`);
+      <button class="btn" id="u-ok" ${uhyn?'style="background:var(--clay)"':''}>${uhyn ? 'Zapsat úhyn' : 'Zapsat dosadbu'}</button></div>`);
     d.querySelector('#u-min').onclick = () => { if (n > 1) { n--; kresli(); } };
     d.querySelector('#u-plus').onclick = () => { n++; kresli(); };
     d.querySelectorAll('[data-duv]').forEach(b => b.onclick = () => { duvod = b.dataset.duv; kresli(); });
@@ -2610,11 +2656,13 @@ const el = (id) => document.getElementById(id);
 const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const TABY = {
-  dnes:    { nadpis: 'Trpaslík', render: () => kresliDnes() },
-  beds:    { nadpis: 'Záhonky',  render: () => kresliZahonky() },
-  crops:   { nadpis: 'Plodiny',  render: () => kresliPlodiny() },
-  cal:     { nadpis: 'Kalendář', render: () => kresliKalendar() },
-  weather: { nadpis: 'Počasí',   render: () => kresliPocasi() },
+  dnes:    { render: () => kresliDnes() },
+  beds:    { render: () => kresliZahonky() },
+  plan:    { render: () => kresliPlan() },
+  denik:   { render: () => kresliDenik() },
+  crops:   { render: () => kresliPlodiny() },
+  cal:     { render: () => kresliKalendar() },
+  weather: { render: () => kresliPocasi() },
 };
 function prepni(tab) {
   if (!TABY[tab]) tab = 'dnes';
@@ -2622,7 +2670,6 @@ function prepni(tab) {
   document.querySelectorAll('.scr').forEach(s => s.classList.remove('on'));
   el('s-' + tab).classList.add('on');
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  el('bar-title').textContent = TABY[tab].nadpis;
   TABY[tab].render();
 }
 
@@ -2641,7 +2688,6 @@ function toast(zprava) {
 function otevriNastaveni() {
   document.querySelectorAll('.scr').forEach(x => x.classList.remove('on'));
   el('s-nast').classList.add('on');
-  el('bar-title').textContent = 'Nastavení';
   kresliNastaveni();
 }
 /* ============ NASTAVENÍ ============
@@ -2663,8 +2709,8 @@ function kartaAktualizace() {
 
   let stav = '';
   if (a) {
-    const barva = a.faze === 'chyba' ? 'var(--cerven)'
-      : (a.faze === 'nove' || a.faze === 'hotovo') ? 'var(--zelen)' : 'var(--linka2)';
+    const barva = a.faze === 'chyba' ? 'var(--clay)'
+      : (a.faze === 'nove' || a.faze === 'hotovo') ? 'var(--green)' : 'var(--line)';
     stav = `<div class="card" style="padding:12px 14px;margin-top:10px;border-left:3px solid ${barva}">
       <b style="display:block;font-size:15.5px">${esc(a.nadpis)}</b>
       ${a.text ? `<span class="note" style="margin:5px 0 0;display:block">${esc(a.text)}</span>` : ''}
@@ -2682,9 +2728,9 @@ function kartaAktualizace() {
   }
 
   return `<div id="nsek-akt" class="card" style="padding:16px 15px 15px">
-    <div class="row" style="gap:12px;align-items:center">
-      <span class="bar-mark" style="color:var(--cerven)">${LOGO}</span>
-      <span class="mid"><b style="font-size:17px">Trpaslík</b><span>${esc(VERZE)}</span></span>
+    <div class="row" style="padding:0 0 4px">
+      <span class="brand-mark">${LOGO}</span>
+      <span class="mid"><strong style="font-size:17px">Trpaslík</strong><small>${esc(VERZE)}</small></span>
     </div>
     <p class="note" style="margin:11px 0 0">${esc(jakaVerze)}</p>
     ${stav}
@@ -2764,7 +2810,7 @@ function kresliNastaveni() {
               <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
                 style="transform:rotate(${otev?90:0}deg);transition:transform .15s"><path d="M9 6l6 6-6 6"/></svg>
             </button>
-            ${otev ? `<div style="border-top:1px solid var(--linka);padding:4px 0">
+            ${otev ? `<div style="border-top:1px solid var(--line);padding:4px 0">
               ${vg.map(r=>`<button class="rh ${r.zap===false?'vyp':''}" data-radu="${esc(r.id)}" style="width:100%">
                 <span class="rm"><b style="font-weight:600">${esc(r.nadpis)}</b>
                   <span>${r.mesice && r.mesice.length ? r.mesice.map(m=>MESICE_KR2[m-1]).join(', ') : 'celoročně'}${r.vlastni?' · moje':''}${r.zap===false?' · vypnuto':''}</span></span>
@@ -2779,7 +2825,7 @@ function kresliNastaveni() {
       <div class="sec-h" id="nsek-data" style="margin-top:26px"><h2>Data</h2></div>
       <button class="btn sm sec wide" id="n-export" style="margin-bottom:10px">Uložit zálohu zahrady</button>
       <button class="btn sm sec wide" id="n-import" style="margin-bottom:10px">Načíst zálohu</button>
-      <button class="btn sm sec wide" id="n-reset" style="color:var(--cerven)">Smazat všechno a začít znovu</button>
+      <button class="btn sm sec wide" id="n-reset" style="color:var(--clay)">Smazat všechno a začít znovu</button>
       <p class="note">Jeden soubor se vším. Hodí se před výměnou telefonu.</p>
 
       <div class="sec-h" style="margin-top:26px"><h2>Zdroje</h2></div>
@@ -2904,7 +2950,7 @@ function dialogRady(id) {
       </div>
       ${id ? `<button class="btn sm sec wide" id="r-zap" style="margin-bottom:14px">${r.zap===false?'Zapnout radu':'Vypnout radu'}</button>` : ''}
       <div class="dacts">
-        ${id && r.vlastni ? `<button class="btn sec" id="r-del" style="color:var(--cerven)">Smazat</button>` : ''}
+        ${id && r.vlastni ? `<button class="btn sec" id="r-del" style="color:var(--clay)">Smazat</button>` : ''}
         ${id && !r.vlastni ? `<button class="btn sec" id="r-zpet">Výchozí text</button>` : ''}
         <button class="btn" id="r-ok">Uložit</button>
       </div>`);
@@ -3066,138 +3112,315 @@ function ukolyDnes() {
   out.sort((x,y) => (vaha[x.k.akce] ?? 9) - (vaha[y.k.akce] ?? 9));
   return out;
 }
+/* ============ IKONY A ZNAČKA Z NÁVRHU ============ */
+const IK_N = {
+  sprout:'M12 21v-9m0 4c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-3c0-5 3-8 8-8 0 5-3 8-8 8ZM8 21h8',
+  dnes:'M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+  zahrada:'M3 8 12 3l9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5',
+  kalendar:'M7 3v4m10-4v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z',
+  denik:'M6 4h13v16H6a3 3 0 0 1 0-6h13M3 17V7a3 3 0 0 1 3-3m3 4h6',
+  plus:'M12 5v14M5 12h14',
+  sipka:'M4 12h15m-6-6 6 6-6 6',
+  fajfka:'m5 12 4 4L19 6',
+  mraz:'M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3m-6 16 3-3 3 3M5 5l1 4-4 1m20 4-4 1 1 4m0-14-1 4 4 1M2 14l4 1-1 4'
+};
+const ikn = (n) => `<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IK_N[n] || IK_N.sprout}"/></svg>`;
+const LOGO = ikn('sprout');
+
+/* Krajina v hlavičce: kopce, slunce a vrstevnice. */
+function heroArt() {
+  const cary = Array.from({length:8}, (_,i) =>
+    `<path d="M${135+i*31} 213Q${228+i*29} 159 ${510+i*16} ${126+i*10}" fill="none" stroke="${i%2?'#8aa1848c':'#a0ae829f'}" stroke-width=".85"/>`).join('');
+  return `<svg class="hero-art" viewBox="0 0 500 210" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="396" cy="63" r="38" fill="#bba66c"/>
+    <path d="M20 155Q171 25 297 90T507 76V210H0Z" fill="#567456"/>
+    <path d="M19 207Q160 68 264 130T508 119V210Z" fill="#41684d"/>
+    <path d="M0 208Q184 94 310 160T500 125V210H0Z" fill="#315a44"/>
+    ${cary}
+  </svg>`;
+}
+const hrabe = () => `<svg class="hrabe" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+  ${Array.from({length:7},(_,i)=>`<line x1="${56+i*7}" y1="2" x2="${56+i*7}" y2="58" stroke="currentColor" stroke-width=".5" opacity=".45"/>`).join('')}
+</svg>`;
+
+/* ============ ÚKOLY NA JEDNOM MÍSTĚ ============
+   Obrazovky Dnes a Plán pracují se stejnými řádky. Část úkolů appka
+   odvodí ze záhonů, část si zapsal zahradník sám. */
+function ukolRadky(rozsah) {
+  const t = todayISO();
+  const out = [];
+  ukolyDnes().forEach(o => {
+    const udelano = jeHotovo(o.b, o.k.akce);
+    out.push({ id: o.b.id + '|' + o.k.akce, nazev: o.k.t, misto: o.b.nazev,
+      tag: ZNACKY[o.k.akce] || 'Péče', priorita: o.k.akce === 'zalij' || o.k.akce === 'dosad',
+      hotovo: udelano, odlozeno: false, typ: 'odvozeny', b: o.b, akce: o.k.akce, duvod: o.k.s });
+  });
+  const kam = rozsah === 'tyden' ? posunDnu(t, 7) : t;
+  ukoly().forEach(u => {
+    if (u.datum > kam) return;
+    if (u.hotovo && u.datum < posunDnu(t, -14)) return;
+    out.push({ id: 'u:' + u.id, nazev: u.text, misto: (u.bedId && state.items[u.bedId]) ? state.items[u.bedId].nazev : 'Zahrada',
+      tag: u.datum < t ? 'Po termínu' : (u.datum === t ? 'Dnes' : relDays(u.datum)),
+      priorita: !u.hotovo && u.datum < t, hotovo: !!u.hotovo, odlozeno: !!u.odlozeno,
+      typ: 'vlastni', u });
+  });
+  return out;
+}
+const ZNACKY = { zalij:'Zálivka', hnoj:'Hnojení', sklid:'Sklizeň', dosad:'Dosadba' };
+function jeHotovo(b, akce) {
+  const t = todayISO();
+  if (akce === 'zalij') return (b.zalivka || []).includes(t);
+  if (akce === 'hnoj')  return (b.hnojeni || []).some(h => h.datum === t);
+  if (akce === 'sklid') return (b.sklizen || []).some(s => s.datum === t);
+  return false;
+}
+function splnUkol(r, potom) {
+  if (r.typ === 'vlastni') { prepniUkol(r.u.id); potom(); return; }
+  if (r.hotovo) { toast('Zapsané zůstává v deníku'); return; }
+  if (r.akce === 'zalij') { quickWater(r.b.id); potom(); }
+  else if (r.akce === 'hnoj') { quickFert(r.b.id); potom(); }
+  else if (r.akce === 'sklid') dialogSklizne(r.b.id, potom);
+  else if (r.akce === 'dosad') dialogPorostu(r.b.id, 'dosadba');
+  else potom();
+}
+/* Jeden řádek úkolu — stejný na Dnešku i v Plánu. */
+const radekUkolu = (r) => `<div class="task ${r.hotovo ? 'done' : ''}">
+  <button class="check ${r.hotovo ? 'on' : ''}" data-chk="${esc(r.id)}" aria-label="Hotovo">${ikn('fajfka')}</button>
+  <button class="task-name" data-info="${esc(r.id)}">
+    <strong>${esc(r.nazev)}</strong><small>${esc(r.misto)}</small>
+  </button>
+  <span class="tag ${r.priorita && !r.hotovo ? 'priority' : ''}">${esc(r.tag)}</span>
+</div>`;
+
+/* Schéma zahrady: pěstební místa jako obdélníky, barva podle toho,
+   jestli je tam co dělat. Není to mapa na kreslení, jen přehled. */
+function schema(kolik) {
+  const bs = beds().slice().sort((a, b) => itArea(b) - itArea(a)).slice(0, kolik || 4);
+  if (!bs.length) return '';
+  const cekaji = {};
+  ukolRadky('dnes').forEach(r => { if (r.typ === 'odvozeny' && !r.hotovo) cekaji[r.b.id] = true; });
+  return `<div class="map">${bs.map((b, i) => {
+    const c = crop(b.cropId);
+    const velky = bs.length >= 3 && i === 0;
+    return `<button class="plot ${cekaji[b.id] ? 'clay' : (velky ? 'sirsi' : '')} ${velky ? 'vysoky' : ''}"
+      data-upravit="${b.id}" style="${velky ? 'grid-column:2;grid-row:1/span 2' : ''}">
+      ${hrabe()}
+      <strong>${esc(b.nazev)}</strong>
+      <small>${esc(c ? c.nazev : PRVKY[b.typ].nazev)}</small>
+    </button>`;
+  }).join('')}</div>`;
+}
+
+/* ============ OBRAZOVKA: DNES ============ */
 function kresliDnes() {
   const s = el('s-dnes');
-  const w = lok(), dnes = w.dny[0];
-  const rok = new Date().getFullYear();
-  const uk = ukolyDnes();
-  const hlidac = zalivkaStav().filter(x => x.alert);
-  const sklizen = sklizenRoku(rok);
-  const celkem = { kg:0, ks:0 };
-  sklizen.forEach(x => { celkem.kg += x.kg; celkem.ks += x.ks; });
-  const hotovoDnes = beds().filter(b => {
-    const t = todayISO();
-    return (b.zalivka||[]).includes(t) || (b.hnojeni||[]).some(f=>f.datum===t) || (b.sklizen||[]).some(f=>f.datum===t);
-  }).length;
+  const radky = ukolRadky('dnes');
+  const hotovo = radky.filter(r => r.hotovo).length;
+  const zbyva = radky.length - hotovo;
+  const souhrn = !radky.length ? 'Na dnešek nemáš žádné úkoly.'
+    : zbyva === 0 ? 'Dnešní plán máš hotový.'
+    : zbyva === 1 ? 'Dnes zbývá 1 úkol.'
+    : `Dnes zbývají ${zbyva} ${zbyva < 5 ? 'úkoly' : 'úkolů'}.`;
+  const vystraha = zalivkaStav().filter(x => x.alert)[0];
 
   s.innerHTML = `<div class="scroll">
-    <div class="dnes-hlava">
-      <div class="dh-t">
-        <b>${esc(DNY_PLNE[new Date().getDay()])}</b>
-        <span>${esc(formatDate(todayISO()))}</span>
-      </div>
-      <button class="dh-w" id="d-pocasi">
-        <span class="wi">${ikonaDne(dnes)}</span>
-        <span class="wt"><b>${fmtN(w.t)}°</b><span>${esc(w.nazev)}</span></span>
-      </button>
+    <section class="hero">${heroArt()}<h1>Dnes na zahradě</h1><p>${esc(souhrn)}</p></section>
+
+    <div class="stack">
+      <section class="card tasks">
+        <div class="section-head"><h2>Dnešní práce</h2>
+          <span class="progress">${hotovo} / ${radky.length} hotovo</span></div>
+        <div class="progress-line"><span style="width:${radky.length ? hotovo / radky.length * 100 : 100}%"></span></div>
+        ${radky.length ? radky.map(radekUkolu).join('') : '<p class="task-empty">Na dnešek nemáš žádné úkoly.</p>'}
+        <div class="task-footer"><button class="text-button" data-jdi="plan">Celý týden ${ikn('sipka')}</button></div>
+      </section>
+
+      ${vystraha ? `<section class="card weather">
+        <span class="weather-mark">${ikn('mraz')}</span>
+        <div><h3>${esc(vystraha.title)}</h3><p>${esc(vystraha.sub)}</p>
+          <button class="text-button" id="d-proc">Proč na to upozorňujeme ${ikn('sipka')}</button></div>
+      </section>` : ''}
+
+      ${beds().length ? `<section class="card garden-card">
+        <div class="section-head"><h2>Moje zahrada</h2></div>
+        ${schema(3)}
+        <div class="map-footer"><button class="text-button" data-jdi="beds">Otevřít zahradu ${ikn('sipka')}</button></div>
+      </section>` : `<section class="card garden-card">
+        <div class="section-head"><h2>Moje zahrada</h2></div>
+        <p class="task-empty">Zatím nemáš žádné pěstební místo.</p>
+        <div class="map-footer"><button class="text-button" data-jdi="beds">Založit ${ikn('sipka')}</button></div>
+      </section>`}
     </div>
-
-    ${ukolyKDnesku().length ? `<div class="sec">
-      <div class="sec-h"><h2>Moje úkoly</h2><span class="n">${ukolyKDnesku().length}</span></div>
-      <div class="list">
-        ${ukolyKDnesku().map(u=>`<div class="card ukol">
-          <span class="ui ${u.datum < todayISO() ? 'dosad' : ''}">${ik('poznamka')}</span>
-          <span class="um"><b>${esc(u.text)}</b>
-            <span>${u.datum < todayISO() ? 'mělo být ' + esc(relDays(u.datum)) : 'na dnešek'}${u.bedId && state.items[u.bedId] ? ' · ' + esc(state.items[u.bedId].nazev) : ''}</span></span>
-          <button class="ok" data-uhot="${u.id}" aria-label="Hotovo">${ik('hotovo')}</button>
-        </div>`).join('')}
-      </div>
-    </div>` : ''}
-
-    ${nakupSeznam().filter(n=>!n.hotovo).length ? `<div class="sec">
-      <div class="sec-h"><h2>Koupit</h2><span class="n">${nakupSeznam().filter(n=>!n.hotovo).length}</span></div>
-      <button class="card row" id="d-nakup" style="padding:13px;width:100%;text-align:left">
-        <span class="thumb t-sun" style="width:48px;height:48px;padding:11px">${ik('vozik')}</span>
-        <span class="mid"><b>${esc(nakupSeznam().filter(n=>!n.hotovo).slice(0,3).map(n=>n.text).join(', '))}</b>
-          <span>nákupní seznam</span></span>
-        ${ik('vic')}
-      </button>
-    </div>` : ''}
-
-    ${!beds().length ? `<div class="empty" style="padding:30px 10px 10px">
-      <div class="ei">${ik('zahon')}</div>
-      <h3>Začni zahradou</h3>
-      <p>Načti parcelu z katastru, nakresli záhony<br>a přiřaď jim plodiny. Pak se tu objeví úkoly.</p>
-      <button class="btn" id="d-naplan">Otevřít plán zahrady</button>
-    </div>` : `
-
-    <div class="sec">
-      <div class="sec-h"><h2>Dnes</h2><span class="n">${uk.length ? uk.length : ''}</span></div>
-      ${uk.length ? `<div class="list">
-        ${uk.map(o => `<div class="card ukol">
-          <span class="ui ${o.k.akce}">${ik(o.k.ik)}</span>
-          <span class="um"><b>${esc(o.k.t)} — ${esc(o.b.nazev)}</b><span>${esc(o.k.s)}</span></span>
-          <button class="ok" data-hotovo="${o.b.id}|${o.k.akce}" aria-label="Hotovo">${ik('hotovo')}</button>
-        </div>`).join('')}
-      </div>` : `<div class="card task">
-        <span class="ti2">${ik('hotovo')}</span>
-        <span class="tm"><b>Nic na práci</b><span>${hotovoDnes ? hotovoDnes + '× zapsáno' : ''}</span></span>
-      </div>`}
-    </div>
-
-    ${hlidac.length ? `<div class="sec">
-      <div class="sec-h"><h2>Počasí</h2><span class="n">${hlidac.length}</span></div>
-      <div class="list">
-        ${hlidac.map(x=>`<div class="card watch alert"><span class="wi">${x.ic}</span>
-          <span class="wb"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span></span></div>`).join('')}
-      </div>
-    </div>` : ''}
-
-    <div class="sec">
-      <div class="sec-h"><h2>Sklizeň ${rok}</h2>
-        <span class="n">${celkem.kg || celkem.ks ? esc(soucetText(celkem)) : ''}</span></div>
-      ${sklizen.length ? `<div class="list">
-        ${sklizen.slice(0,6).map(x=>`<button class="card row" data-crop="${x.c.id}">
-          <span class="thumb">${cropArt(x.c)}</span>
-          <span class="mid"><b>${esc(x.c.nazev)}</b><span>${esc(soucetText({kg:x.kg, ks:x.ks}))}</span></span>
-          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
-        </button>`).join('')}
-      </div>` : `<p class="note" style="margin-top:0">Zatím nic.</p>`}
-    </div>
-
-    ${radyMesice(new Date().getMonth()+1).length ? `<div class="sec">
-      <div class="sec-h"><h2>${esc(velke(MESICE[new Date().getMonth()]))}</h2>
-        <span class="n">${radyMesice(new Date().getMonth()+1).length}</span></div>
-      <div class="list">
-        ${radyMesice(new Date().getMonth()+1).map(r=>`<button class="card task" data-radu="${esc(r.id)}" style="width:100%;text-align:left">
-          <span class="ti2">${ik('listek')}</span>
-          <span class="tm"><b>${esc(r.nadpis)}</b><span>${esc(r.text)}</span></span>
-        </button>`).join('')}
-      </div>
-    </div>` : ''}
-
-    <div class="sec">
-      <div class="sec-h"><h2>Předpověď</h2><span class="n">${esc(w.nazev)}</span></div>
-      <div class="wdays wdays-plain">
-        ${w.dny.map(d=>`<div class="wday"><div class="dd">${esc(d.d)}</div><div class="ic">${ikonaDne(d)}</div>
-          <div class="mx">${Math.round(d.max)}°</div><div class="mn">${Math.round(d.min)}°</div></div>`).join('')}
-      </div>
-      <button class="btn sm sec wide" id="d-vice" style="margin-top:12px">Počasí a hlídač podrobně</button>
-    </div>
-    `}
   </div>`;
+  napojUkoly(s, kresliDnes);
+  const dp = el('d-proc'); if (dp) dp.onclick = () => otevriPocasi();
+}
 
-  const np = el('d-naplan'); if (np) np.onclick = () => prepni('beds');
-  const dv = el('d-vice'); if (dv) dv.onclick = () => otevriPocasi();
-  el('d-pocasi').onclick = () => otevriPocasi();
-  const dn = el('d-nakup');
-  if (dn) dn.onclick = () => { state.crops_tab = 'seeds'; save(); prepni('crops'); };
-  s.querySelectorAll('[data-crop]').forEach(b => b.onclick = () => dialogPlodiny(b.dataset.crop));
-  s.querySelectorAll('[data-radu]').forEach(b => b.onclick = () => dialogRady(b.dataset.radu));
-  s.querySelectorAll('[data-uhot]').forEach(b => b.onclick = () => { prepniUkol(b.dataset.uhot); kresliDnes(); });
-  s.querySelectorAll('[data-hotovo]').forEach(b => b.onclick = () => {
-    const [id, akce] = b.dataset.hotovo.split('|');
-    if (akce === 'zalij') { quickWater(id); kresliDnes(); }
-    else if (akce === 'hnoj') { quickFert(id); kresliDnes(); }
-    else if (akce === 'sklid') dialogSklizne(id, () => kresliDnes());
-    else if (akce === 'dosad') dialogPorostu(id, 'dosadba');
+/* Kliknutí na odškrtávátko a na název úkolu, společné pro Dnes i Plán. */
+function napojUkoly(s, prekresli) {
+  const najdi = (id) => ukolRadky('tyden').find(x => x.id === id);
+  s.querySelectorAll('[data-jdi]').forEach(b => b.onclick = () => prepni(b.dataset.jdi));
+  s.querySelectorAll('[data-chk]').forEach(b => b.onclick = () => {
+    const r = najdi(b.dataset.chk); if (r) splnUkol(r, prekresli);
+  });
+  s.querySelectorAll('[data-info]').forEach(b => b.onclick = () => {
+    const r = najdi(b.dataset.info); if (!r) return;
+    if (r.typ === 'vlastni') { dialogUkolu(null, r.u.id, prekresli); return; }
+    dialog(`<h2>${esc(r.nazev)}</h2>
+      <span class="tag">${esc(r.misto)}</span>
+      <p class="popis">${esc(r.duvod || '')}</p>
+      <div class="dacts"><button class="btn sec" id="x-zavri">Zavřít</button>
+        <button class="btn" id="x-hotovo">${r.hotovo ? 'Zapsáno' : 'Hotovo'}</button></div>`);
+    el('ov').querySelector('#x-zavri').onclick = zavri;
+    el('ov').querySelector('#x-hotovo').onclick = () => { zavri(); splnUkol(r, prekresli); };
+  });
+  s.querySelectorAll('[data-upravit]').forEach(b => b.onclick = () => dialogPrvku(b.dataset.upravit));
+}
+
+/* ============ OBRAZOVKA: ZAHRADA ============ */
+function kresliZahonky() {
+  const s = el('s-beds');
+  const bs = beds();
+  if (!bs.length) {
+    s.innerHTML = `<div class="scroll">
+      <header class="page-head"><h1>Moje zahrada</h1><p>Zatím tu není žádné pěstební místo.</p></header>
+      <div class="empty">
+        <h3>Začni prvním místem</h3>
+        <p>Záhon, vyvýšený záhon, truhlík nebo květináč. Pak ti appka začne hlásit, co a kdy dělat.</p>
+        <button class="btn" id="z-novy">Přidat místo</button>
+      </div></div>`;
+    el('z-novy').onclick = () => novyZahon();
+    return;
+  }
+  const m = new Date().getMonth() + 1;
+  s.innerHTML = `<div class="scroll">
+    <header class="page-head"><h1>Moje zahrada</h1>
+      <p>${bs.length} ${bs.length === 1 ? 'pěstební místo' : (bs.length < 5 ? 'pěstební místa' : 'pěstebních míst')} · ${fmtA(bs.reduce((a, b) => a + itArea(b), 0))}</p></header>
+    <section class="card garden-card" style="margin-bottom:15px">${schema(4)}</section>
+    <div class="list">
+      ${bs.map(b => {
+        const c = crop(b.cropId);
+        const r = b.rozmer;
+        return `<button class="card row" data-otevri="${b.id}">
+          <span class="row-mark">${c && cropFotky(c.id).length ? `<img src="${cropFotky(c.id)[0]}" alt="">` : ikn('zahrada')}</span>
+          <span class="mid"><strong>${esc(b.nazev)}</strong>
+            <small>${esc(PRVKY[b.typ].nazev)}${r ? ' · ' + Math.round(r.w*100) + ' × ' + Math.round(r.h*100) + ' cm' : ' · ' + fmtA(itArea(b))}${c ? ' · ' + esc(c.nazev) : ''}</small></span>
+          ${ikn('sipka')}
+        </button>`;
+      }).join('')}
+    </div>
+    <button class="btn sec wide" id="z-novy" style="margin-top:15px">Přidat místo</button>
+    <button class="btn nic wide" id="z-plodiny" style="margin-top:4px">Katalog plodin ${ikn('sipka')}</button>
+  </div>`;
+  el('z-novy').onclick = () => novyZahon();
+  el('z-plodiny').onclick = () => prepni('crops');
+  s.querySelectorAll('[data-otevri]').forEach(b => b.onclick = () => otevriZahon(b.dataset.otevri));
+  s.querySelectorAll('[data-upravit]').forEach(b => b.onclick = () => otevriZahon(b.dataset.upravit));
+}
+
+/* ============ OBRAZOVKA: PLÁN ============ */
+function kresliPlan() {
+  const s = el('s-plan');
+  const f = state.planFiltr || 'vse';
+  const vse = ukolRadky('tyden');
+  const radky = vse.filter(r => f === 'vse' ? !r.odlozeno
+    : f === 'ceka' ? (!r.hotovo && !r.odlozeno)
+    : f === 'hotovo' ? r.hotovo : r.odlozeno);
+  const t = new Date();
+  const konec = new Date(t.getTime() + 6 * 864e5);
+  const obdobi = `Týden ${t.getDate()}.–${konec.getDate()}. ${MESICE_2P[konec.getMonth()]}`;
+
+  s.innerHTML = `<div class="scroll">
+    <header class="page-head"><h1>Plán péče</h1><p>${esc(obdobi)}</p></header>
+    <div class="filters">
+      ${[['vse','Vše'],['ceka','Čeká'],['hotovo','Hotovo'],['odlozeno','Odloženo']]
+        .map(x => `<button class="${f === x[0] ? 'on' : ''}" data-f="${x[0]}">${x[1]}</button>`).join('')}
+    </div>
+    <section class="card tasks">
+      ${radky.length ? radky.map(radekUkolu).join('') : '<p class="task-empty">Tady nic není.</p>'}
+    </section>
+    <button class="btn sec wide" id="p-novy" style="margin-top:15px">Přidat úkol</button>
+    <button class="btn nic wide" id="p-kal" style="margin-top:4px">Celý kalendář ${ikn('sipka')}</button>
+  </div>`;
+  s.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { state.planFiltr = b.dataset.f; save(); kresliPlan(); });
+  el('p-novy').onclick = () => dialogUkolu(todayISO(), null, kresliPlan);
+  el('p-kal').onclick = () => prepni('cal');
+  napojUkoly(s, kresliPlan);
+}
+
+/* Jedno tlačítko v hlavičce, odkud se dá zapsat cokoli. */
+function dialogZaznamu() {
+  const bs = beds();
+  const volby = [
+    { id:'ukol',  t:'Úkol',       s:'Co chci udělat a kdy' },
+    { id:'pozn',  t:'Poznámka',   s:'Co jsem si všiml' },
+    { id:'sklid', t:'Sklizeň',    s:'Kolik jsem sklidil' },
+    { id:'misto', t:'Pěstební místo', s:'Záhon, truhlík, květináč' }
+  ];
+  const d = dialog(`<h2>Přidat záznam</h2>
+    <p class="lead">Co chceš zapsat?</p>
+    <div class="list">
+      ${volby.map(v => `<button class="card row" data-z="${v.id}">
+        <span class="row-mark">${ikn(v.id === 'misto' ? 'zahrada' : (v.id === 'sklid' ? 'sprout' : 'denik'))}</span>
+        <span class="mid"><strong>${v.t}</strong><small>${v.s}</small></span>
+        ${ikn('sipka')}
+      </button>`).join('')}
+    </div>`);
+  d.querySelectorAll('[data-z]').forEach(b => b.onclick = () => {
+    const co = b.dataset.z;
+    zavri();
+    if (co === 'ukol') dialogUkolu(todayISO(), null, () => prepni(state.tab));
+    else if (co === 'misto') novyZahon();
+    else if (!bs.length) toast('Nejdřív přidej pěstební místo');
+    else if (co === 'sklid') vyberMisto('Z kterého místa?', (id) => dialogSklizne(id, () => prepni(state.tab)));
+    else vyberMisto('Ke kterému místu?', (id) => dialogPoznamky(id, () => prepni(state.tab)));
   });
 }
+function vyberMisto(nadpis, hotovo) {
+  const bs = beds();
+  if (bs.length === 1) { hotovo(bs[0].id); return; }
+  const d = dialog(`<h2>${esc(nadpis)}</h2>
+    <div class="list">${bs.map(b => `<button class="card row" data-m="${b.id}">
+      <span class="row-mark">${ikn('zahrada')}</span>
+      <span class="mid"><strong>${esc(b.nazev)}</strong><small>${esc(PRVKY[b.typ].nazev)}</small></span>
+      ${ikn('sipka')}</button>`).join('')}</div>`);
+  d.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { zavri(); hotovo(b.dataset.m); });
+}
+
+/* ============ OBRAZOVKA: DENÍK ============ */
+function kresliDenik() {
+  const s = el('s-denik');
+  const mapa = zapisyPoDnech();
+  const zaznamy = [];
+  Object.keys(mapa).forEach(iso => mapa[iso].forEach(e => zaznamy.push({ iso, e })));
+  beds().forEach(b => (b.poznamky || []).forEach(p => zaznamy.push({ iso: p.datum, e: { typ:'pozn', b, co: p.text } })));
+  zaznamy.sort((a, b) => a.iso < b.iso ? 1 : -1);
+
+  const NAZVY = { voda:'Zalito', hnuj:'Pohnojeno', vysadba:'Vyseto nebo vysazeno', sklizen:'Sklizeno',
+    uhyn:'Úhyn rostlin', dosadba:'Dosazeno', akce:'Práce', pozn:'Poznámka' };
+  const DRUH = { sklizen:'Sklizeň', uhyn:'Pozorování', pozn:'Poznámka' };
+
+  s.innerHTML = `<div class="scroll">
+    <header class="page-head"><h1>Zahradní deník</h1><p>Práce, sklizeň a pozorování na jednom místě.</p></header>
+    ${zaznamy.length ? `<div class="list">
+      ${zaznamy.slice(0, 120).map(z => `<button class="card row" data-otevri="${z.e.b.id}">
+        <span class="row-mark">${ikn(z.e.typ === 'sklizen' ? 'sprout' : 'denik')}</span>
+        <span class="mid"><strong>${esc(z.e.co && z.e.typ === 'akce' ? z.e.co : (NAZVY[z.e.typ] || 'Zápis'))}${z.e.co && z.e.typ !== 'akce' ? ' · ' + esc(z.e.co) : ''}</strong>
+          <small>${esc(DRUH[z.e.typ] || 'Práce')} · ${esc(z.e.b.nazev)}</small></span>
+        <time>${esc(kratkeDatum(z.iso))}</time>
+      </button>`).join('')}
+    </div>` : '<p class="task-empty">Deník zatím nemá žádné záznamy.</p>'}
+  </div>`;
+  s.querySelectorAll('[data-otevri]').forEach(b => b.onclick = () => otevriZahon(b.dataset.otevri));
+}
+const kratkeDatum = (iso) => { const d = new Date(iso + 'T00:00'); return d.getDate() + '. ' + (d.getMonth() + 1) + '.'; };
+
+/* Detail pěstebního místa otevřeme přes existující dialog prvku. */
+function otevriZahon(id) { dialogPrvku(id); }
 /* Počasí je teď podstránka Dneška, ne samostatná záložka */
 function otevriPocasi() {
   document.querySelectorAll('.scr').forEach(x => x.classList.remove('on'));
   el('s-weather').classList.add('on');
-  el('bar-title').textContent = 'Počasí';
   kresliPocasi();
 }
 
@@ -3252,32 +3475,6 @@ function novyZahon() {
   kresli();
 }
 
-function kresliZahonky() {
-  const bs = beds();
-  const s = el('s-beds');
-  if (!bs.length) {
-    s.innerHTML = `<div class="scroll"><div class="empty">
-      <div class="ei">${ik('zahon')}</div>
-      <h3>Zatím prázdno</h3>
-      <p>Přidej záhon, truhlík nebo květináč.</p>
-      <button class="btn" id="z-novy">Přidat záhon</button>
-    </div></div>`;
-    el('z-novy').onclick = () => novyZahon();
-    return;
-  }
-  const m = new Date().getMonth() + 1;
-  const MNOZNE = { bed:'Záhony', raised:'Vyvýšené záhony', trough:'Truhlíky', pot:'Květináče' };
-  const skupiny = ['bed','raised','trough','pot'].map(t => ({ t, a: bs.filter(b => b.typ === t) })).filter(g => g.a.length);
-  s.innerHTML = `<div class="scroll">
-    ${skupiny.map(g => `<div class="sec">
-      <div class="sec-h"><h2>${esc(MNOZNE[g.t])}</h2><span class="n">${g.a.length} · ${fmtA(g.a.reduce((a,b)=>a+itArea(b),0))}</span></div>
-      <div class="list">${g.a.map(b => kartaZahonu(b, m)).join('')}</div>
-    </div>`).join('')}
-    <button class="btn sec wide" id="z-novy" style="margin-top:18px">+ Přidat záhon</button>
-  </div>`;
-  el('z-novy').onclick = () => novyZahon();
-  napojZahonky(s);
-}
 
 function kartaZahonu(b, m) {
   const c = crop(b.cropId);
@@ -3352,12 +3549,12 @@ function kartaZahonu(b, m) {
    Jedním pohledem na plán i na kartu: co ten záhon zrovna potřebuje.
    Stejná sada ikon a barev na obou místech, ať se to nemusí učit dvakrát. */
 const STAV_BARVY = {
-  zalij:  { bg:'var(--modra)',  ik:'konev',    popis:'Potřebuje zalít' },
-  sklid:  { bg:'var(--zelen)',  ik:'kosik',    popis:'Je čas sklízet' },
-  hnoj:   { bg:'var(--jantar)', ik:'hnojivo',  popis:'Dlouho bez hnojení' },
-  uhyn:   { bg:'var(--cerven)', ik:'uhyn',     popis:'Letos tu uhynuly rostliny' },
-  prace:  { bg:'var(--jantar)', ik:'pece',     popis:'Čeká tu práce z kalendáře' },
-  prazdny:{ bg:'var(--ink3)',   ik:'sazenice', popis:'Bez plodiny' },
+  zalij:  { bg:'#7fa6c0',  ik:'konev',    popis:'Potřebuje zalít' },
+  sklid:  { bg:'var(--green)',  ik:'kosik',    popis:'Je čas sklízet' },
+  hnoj:   { bg:'#c08a3e', ik:'hnojivo',  popis:'Dlouho bez hnojení' },
+  uhyn:   { bg:'var(--clay)', ik:'uhyn',     popis:'Letos tu uhynuly rostliny' },
+  prace:  { bg:'#c08a3e', ik:'pece',     popis:'Čeká tu práce z kalendáře' },
+  prazdny:{ bg:'var(--muted)',   ik:'sazenice', popis:'Bez plodiny' },
 };
 function stavy(b) {
   const out = [];
@@ -3582,7 +3779,7 @@ function dialogSemen(cropId) {
     <div class="field"><label for="sm-p">Poznámka</label>
       <input id="sm-p" value="${esc(s.pozn || '')}" placeholder="odrůda, kolik toho je…"></div>
     <div class="dacts">
-      ${semenoOf(cropId) ? '<button class="btn sec" id="sm-del" style="color:var(--cerven)">Smazat</button>' : '<button class="btn sec" id="sm-zrus">Zrušit</button>'}
+      ${semenoOf(cropId) ? '<button class="btn sec" id="sm-del" style="color:var(--clay)">Smazat</button>' : '<button class="btn sec" id="sm-zrus">Zrušit</button>'}
       <button class="btn" id="sm-ok">Uložit</button></div>`);
   d.querySelector('#sm-ok').onclick = () => {
     const r = parseInt(d.querySelector('#sm-rok').value, 10);
@@ -3690,7 +3887,7 @@ function kresliNakup(s) {
           return `<button class="card row" data-crop="${c.id}">
             <span class="thumb">${cropArt(c)}</span>
             <span class="mid"><b>${esc(c.nazev)}${p.odruda ? ' · ' + esc(p.odruda) : ''}</b>
-              <span style="${ob.length?'':'color:var(--jantar)'}">${ob.length ? esc(ob.map(o=>o.nazev).join(', ')) : 'zdroj osiva nezadaný'}</span></span>
+              <span style="${ob.length?'':'color:#c08a3e'}">${ob.length ? esc(ob.map(o=>o.nazev).join(', ')) : 'zdroj osiva nezadaný'}</span></span>
             <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
           </button>`;
         }).join('') : `<p class="note">Jak budeš osazovat záhonky, plodiny se objeví tady.</p>`}
@@ -3704,7 +3901,7 @@ function kresliNakup(s) {
             <span class="mid"><b>${esc(o.nazev)}</b>
               <span>${esc((o.url||'').replace(/^https?:\/\//,'').slice(0,42))}</span></span>
           </div>
-          ${o.pozn ? `<p style="margin:0;padding:0 13px 10px;font-size:13px;color:var(--ink2);font-weight:600">${esc(o.pozn)}</p>` : ''}
+          ${o.pozn ? `<p style="margin:0;padding:0 13px 10px;font-size:13px;color:var(--muted);font-weight:600">${esc(o.pozn)}</p>` : ''}
           <div class="tags">
             ${o.url ? `<a class="tag" href="${esc(o.url)}" target="_blank" rel="noopener" style="text-decoration:none">Otevřít</a>` : ''}
             <button class="tag" data-sedit="${o.id}">Upravit</button>
@@ -3778,7 +3975,7 @@ function dialogUkolu(iso, id, potom) {
       <select id="u-b"><option value="">— k celé zahradě —</option>
       ${beds().map(b=>`<option value="${b.id}" ${u && u.bedId===b.id?'selected':''}>${esc(b.nazev)}</option>`).join('')}</select></div>` : ''}
     <div class="dacts">
-      ${u ? `<button class="btn sec" id="u-del" style="color:var(--cerven)">Smazat</button>` : ''}
+      ${u ? `<button class="btn sec" id="u-del" style="color:var(--clay)">Smazat</button>` : ''}
       <button class="btn" id="u-ok">${u ? 'Uložit' : 'Přidat'}</button>
     </div>`);
   d.querySelectorAll('[data-navrh]').forEach(b => b.onclick = () => { d.querySelector('#u-t').value = b.dataset.navrh; });
@@ -3865,11 +4062,11 @@ function kresliKalendar() {
         }).join('')}
       </div>
       <div class="callegend">
-        <span><i style="background:var(--modra)"></i>zalito</span>
-        <span><i style="background:var(--jantar)"></i>hnojeno</span>
-        <span><i style="background:var(--zelen)"></i>výsev či výsadba</span>
-        <span><i style="background:var(--jantar)"></i>sklizeň</span>
-        <span><i style="background:var(--cerven)"></i>úhyn</span>
+        <span><i style="background:#7fa6c0"></i>zalito</span>
+        <span><i style="background:#c08a3e"></i>hnojeno</span>
+        <span><i style="background:var(--green)"></i>výsev či výsadba</span>
+        <span><i style="background:#c08a3e"></i>sklizeň</span>
+        <span><i style="background:var(--clay)"></i>úhyn</span>
         <span><i style="background:#7b5cd6"></i>můj úkol</span>
       </div>
       ${mi !== dnes.getMonth() || rok !== dnes.getFullYear()
@@ -4027,7 +4224,7 @@ function kresliPocasi() {
           placeholder="Obec" value="${esc(state.liveDotaz || '')}">
         <button class="btn sm" id="w-nacti" style="flex:0 0 96px">${liveStav.stav==='nacitam'?'…':'Načíst'}</button>
       </div>
-      ${liveStav.stav==='ok' && state.live ? `<p class="note" style="margin-top:0;color:var(--zelen)">● Živá data pro ${esc(state.live.nazev)}, ${esc(state.live.cas)}</p>` : ''}
+      ${liveStav.stav==='ok' && state.live ? `<p class="note" style="margin-top:0;color:var(--green)">● Živá data pro ${esc(state.live.nazev)}, ${esc(state.live.cas)}</p>` : ''}
       ${liveStav.stav==='blokovano' ? `<div class="info">Tahle verze nemá přístup k síti, takže živou předpověď nestáhne. Níž jsou uložená data. V aplikaci to funguje.</div>` : ''}
       ${liveStav.stav==='nenalezeno' ? `<div class="info">${esc(liveStav.chyba)}</div>` : ''}
 
@@ -4089,7 +4286,7 @@ function zavri() { const o = el('ov'); if (o) o.remove(); }
 function potvrd(nadpis, text, ano) {
   const d = dialog(`<h2>${esc(nadpis)}</h2><p class="lead">${esc(text)}</p>
     <div class="dacts"><button class="btn sec" id="c-ne">Zrušit</button>
-    <button class="btn" id="c-ano" style="background:var(--cerven)">Potvrdit</button></div>`);
+    <button class="btn" id="c-ano" style="background:var(--clay)">Potvrdit</button></div>`);
   d.querySelector('#c-ne').onclick = zavri;
   d.querySelector('#c-ano').onclick = () => { zavri(); ano(); };
 }
@@ -4106,7 +4303,7 @@ function dialogPoznamky(id, potom) {
     ${poznamky(it).length ? `<div class="list" style="gap:8px">
       ${poznamky(it).map((z,i)=>`<div class="card" style="padding:12px 13px">
         <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:5px">
-          <b style="font-size:13px;color:var(--ink3);font-weight:700">${esc(formatDate(z.datum))} · ${esc(relDays(z.datum)||'dnes')}</b>
+          <b style="font-size:13px;color:var(--muted);font-weight:700">${esc(formatDate(z.datum))} · ${esc(relDays(z.datum)||'dnes')}</b>
           <button class="tag" data-pzrm="${i}" style="margin-left:auto;height:28px;padding:0 10px">×</button>
         </div>
         <p style="margin:0;font-size:15px;line-height:1.5;white-space:pre-wrap">${esc(z.text)}</p>
@@ -4136,7 +4333,7 @@ function dialogSklizne(id, potom) {
   const letos = sklizenSoucet(it, new Date().getFullYear());
   const d = dialog(`<h2>Kolik jsi sklidil</h2>
     <p class="lead">${esc(it.nazev)}${c ? ' · ' + esc(c.nazev) : ''}</p>
-    ${soucetText(letos) ? `<div class="info" style="margin-bottom:16px;background:var(--papir2);color:var(--zelen)">Letos už máš z tohohle záhonu <b>${esc(soucetText(letos))}</b>.</div>` : ''}
+    ${soucetText(letos) ? `<div class="info" style="margin-bottom:16px;background:var(--sage);color:var(--green)">Letos už máš z tohohle záhonu <b>${esc(soucetText(letos))}</b>.</div>` : ''}
     <div class="row2">
       <div class="field" style="flex:1.4"><label for="s-mn">Množství</label>
         <input type="number" id="s-mn" min="0" step="0.1" inputmode="decimal" placeholder="0"></div>
@@ -4230,7 +4427,7 @@ function dialogPrvku(id) {
         <button class="btn sm sec wide" id="d-foto">Přidat fotku</button>
       </div>` : ''}
     <div class="dacts">
-      <button class="btn sec" id="d-smaz" style="color:var(--cerven)">Smazat</button>
+      <button class="btn sec" id="d-smaz" style="color:var(--clay)">Smazat</button>
       <button class="btn" id="d-ulozit">Uložit</button>
     </div>`);
 
@@ -4351,7 +4548,7 @@ function dialogPlodiny(cropId) {
     <h2>${esc(c.nazev)}</h2>
     <p class="lead" style="font-family:var(--serif);font-style:italic">${esc(c.lat)} · ${esc(c.kat)}</p>
     <button class="btn sm sec wide" id="p-foto" style="margin-bottom:22px">${ik('foto')}${fo.length ? 'Další fotka' : 'Přidat fotku'}</button>
-    ${moje.length ? `<p class="info" style="margin:0 0 20px;color:var(--zelen)">Pěstuješ na: ${moje.map(b=>esc(b.nazev)).join(', ')}</p>` : ''}
+    ${moje.length ? `<p class="info" style="margin:0 0 20px;color:var(--green)">Pěstuješ na: ${moje.map(b=>esc(b.nazev)).join(', ')}</p>` : ''}
     ${c.pozor ? `<div class="sec-h"><h2>Pozor na</h2></div><p style="margin:0 0 16px;font-size:14.5px;line-height:1.55">${esc(c.pozor)}</p>` : ''}
     ${c.rady ? `<div class="sec-h"><h2>Jak na to</h2></div><p style="margin:0 0 16px;font-size:14.5px;line-height:1.55">${esc(c.rady)}</p>` : ''}
     ${c.zaliv ? `<div class="sec-h"><h2>Zálivka</h2></div><p style="margin:0 0 16px;font-size:14.5px;line-height:1.55">${esc(c.zaliv)}</p>` : ''}
@@ -4374,7 +4571,7 @@ function dialogPlodiny(cropId) {
         <div class="list" style="gap:6px;margin-bottom:16px">
           ${k.slice(0,5).map(x=>`<div class="card row" style="padding:10px 12px">
             <span class="mid"><b style="font-size:15px">${esc(x)}</b></span>
-            <span style="font-weight:800;font-size:15px;color:var(--cerven)">−${m2[x]}</span></div>`).join('')}
+            <span style="font-weight:800;font-size:15px;color:var(--clay)">−${m2[x]}</span></div>`).join('')}
         </div>`;
     })()}
     <div class="sec-h"><h2>Kde koupit</h2></div>
@@ -4452,7 +4649,7 @@ function editorPlodiny(id) {
   const novy = !id, vlastni = id ? jeVlastni(id) : true;
   const mes = (k, popis) => `<div class="field"><label>${popis}</label>
     <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px">
-      ${MESICE_KR.map((z,i)=>`<button type="button" class="chip" style="height:36px;padding:0;border-radius:8px;font-size:11px;justify-content:center;display:grid;place-items:center${(c[k]||[]).includes(i+1)?';background:var(--zelen);border-color:var(--zelen);color:var(--papir)':''}" data-mg="${k}" data-mi="${i+1}">${z}</button>`).join('')}
+      ${MESICE_KR.map((z,i)=>`<button type="button" class="chip" style="height:36px;padding:0;border-radius:8px;font-size:11px;justify-content:center;display:grid;place-items:center${(c[k]||[]).includes(i+1)?';background:var(--green);border-color:var(--green);color:var(--panel)':''}" data-mg="${k}" data-mi="${i+1}">${z}</button>`).join('')}
     </div></div>`;
   const d = dialog(`
     <h2>${novy ? 'Nová plodina' : 'Upravit ' + esc(c.nazev)}</h2>
@@ -4483,7 +4680,7 @@ function editorPlodiny(id) {
       <button class="btn sm sec wide" id="e-ukon-add" style="margin-top:8px">Přidat úkon</button>
       ${!(c.ukony||[]).length ? `<p class="note">Bez vlastních úkonů se píše Výsev, Výsadba a Sklizeň.</p>` : ''}</div>
     <div class="dacts"><button class="btn sec" id="e-zrus">Zrušit</button><button class="btn" id="e-ok">Uložit</button></div>
-    ${!novy && vlastni ? `<div class="dacts"><button class="btn sec wide" id="e-smaz" style="color:var(--cerven)">Smazat plodinu</button></div>` : ''}
+    ${!novy && vlastni ? `<div class="dacts"><button class="btn sec wide" id="e-smaz" style="color:var(--clay)">Smazat plodinu</button></div>` : ''}
     ${!novy && !vlastni && jeUpravena(id) ? `<div class="dacts"><button class="btn sec wide" id="e-reset">Vrátit původní</button></div>` : ''}`);
 
   d.querySelectorAll('[data-mg]').forEach(b => b.onclick = () => {
@@ -4492,8 +4689,8 @@ function editorPlodiny(id) {
     const i = c[k].indexOf(m);
     if (i>=0) c[k].splice(i,1); else c[k].push(m);
     const on = c[k].includes(m);
-    b.style.background = on ? 'var(--zelen)' : ''; b.style.borderColor = on ? 'var(--zelen)' : '';
-    b.style.color = on ? 'var(--papir)' : '';
+    b.style.background = on ? 'var(--green)' : ''; b.style.borderColor = on ? 'var(--green)' : '';
+    b.style.color = on ? 'var(--panel)' : '';
   });
   const sez = d.querySelector('#e-ukony');
   const napojUkony = () => sez.querySelectorAll('[data-ur]').forEach(b => b.onclick = () => { b.closest('.ur').remove(); });
@@ -4543,11 +4740,11 @@ function editorPlodiny(id) {
 }
 function radekEditoru(u) {
   return `<div class="ur" style="display:flex;gap:6px;margin-bottom:7px">
-    <select data-um style="flex:0 0 76px;height:42px;border-radius:10px;border:1.5px solid var(--linka);background:var(--papir);padding:0 6px;font-size:13px;font-weight:600">
+    <select data-um style="flex:0 0 76px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);padding:0 6px;font-size:13px;font-weight:600">
       ${MESICE.map((n,i)=>`<option value="${i+1}" ${u.m===i+1?'selected':''}>${n.slice(0,3)}</option>`).join('')}</select>
-    <select data-uk style="flex:0 0 96px;height:42px;border-radius:10px;border:1.5px solid var(--linka);background:var(--papir);padding:0 6px;font-size:13px;font-weight:600">
+    <select data-uk style="flex:0 0 96px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);padding:0 6px;font-size:13px;font-weight:600">
       ${Object.keys(TYP_LABEL).map(k=>`<option value="${k}" ${u.typ===k?'selected':''}>${TYP_LABEL[k]}</option>`).join('')}</select>
-    <input data-ut value="${esc(u.t)}" placeholder="Co udělat" style="flex:1;min-width:0;height:42px;border-radius:10px;border:1.5px solid var(--linka);background:var(--papir);padding:0 10px;font-size:13.5px;font-weight:600">
+    <input data-ut value="${esc(u.t)}" placeholder="Co udělat" style="flex:1;min-width:0;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);padding:0 10px;font-size:13.5px;font-weight:600">
     <button class="tag" data-ur style="flex:0 0 36px;justify-content:center">×</button></div>`;
 }
 
@@ -4580,11 +4777,13 @@ function dialogObchodu(id) {
 /* ============ START ============ */
 load();
 el('bar-mark').innerHTML = LOGO;
-el('bar-mark').style.color = 'var(--cerven)';
-el('bar-ver').textContent = VERZE;
+
 el('bar-nast').onclick = () => otevriNastaveni();
+el('bar-pridat').innerHTML = ikn('plus') + '<span class="dlouhy">Přidat záznam</span>';
+el('bar-pridat').setAttribute('aria-label', 'Přidat záznam');
+el('bar-pridat').onclick = () => dialogZaznamu();
 if (state.theme) document.documentElement.setAttribute('data-theme', state.theme);
-document.querySelectorAll('[data-pix]').forEach(x => { x.innerHTML = ik(x.dataset.pix); });
+document.querySelectorAll('[data-pix]').forEach(x => { x.innerHTML = ikn(x.dataset.pix); });
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => prepni(b.dataset.tab));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') zavri(); });
 prepni(state.tab || 'dnes');
