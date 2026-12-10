@@ -54,7 +54,7 @@ public class MainActivity extends Activity {
             "KozaZahradnik/1.0 (Android; kontakt doplň svůj e-mail)";
 
     /** Verze HTML zabudovaneho v tomhle APK. Musi odpovidat CISLO_VERZE v index.html. */
-    private static final int ZABUDOVANA_VERZE = 80;
+    private static final int ZABUDOVANA_VERZE = 90;
 
     private static final String PREFS = "koza";
     private static final String P_POKUSY = "aktualizace-pokusy";
