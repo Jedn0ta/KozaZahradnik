@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Zahradní sádrový trpaslík: červená čepice, bílý vous, buclatý nos.
+       Jen poprsí — celá postava by se na ikoně ztratila. Sádrová patina,
+       proto tlumené barvy a ne lesklé. -->
+  <path d="M60 10c-9.5 0-19 14-27.5 30.5C28 48.5 24 56.5 21.5 61.5c16 7.5 61 7.5 77 0-2.5-5-6.5-13-11-21C79 24 69.5 10 60 10Z" fill="#bf3b2b"/>
+  <path d="M60 10c-9.5 0-19 14-27.5 30.5-1.2 2.3-2.4 4.6-3.5 6.8 7-3.5 15-13 19.6-23.2C52.5 16 56 11.8 60 10Z" fill="#d75f4e" opacity=".5"/>
+  <path d="M21.5 61.5c16 7.5 61 7.5 77 0l3 7.5c-17 8.2-66 8.2-83 0Z" fill="#9c2c1e"/>
+  <ellipse cx="60" cy="79" rx="21" ry="15" fill="#efd6bb"/>
+  <circle cx="50.5" cy="76" r="2.6" fill="#3f322a"/>
+  <circle cx="69.5" cy="76" r="2.6" fill="#3f322a"/>
+  <path d="M33 80c-2.5 18 3 33 27 33s29.5-15 27-33c-12 7-42 7-54 0Z" fill="#f7f5ee"/>
+  <path d="M41 92c5 3.5 11 5 19 5s14-1.5 19-5c.5 11-7 18-19 18s-19.5-7-19-18Z" fill="#e4dfd2" opacity=".55"/>
+  <path d="M60 85c-5 0-11 2-14 5.5 3.7 1.8 8.6 2.7 14 2.7s10.3-.9 14-2.7C71 87 65 85 60 85Z" fill="#f7f5ee"/>
+  <circle cx="60" cy="85.5" r="8.6" fill="#e7a989"/>
+  <circle cx="57" cy="83" r="2.8" fill="#f3c6ac" opacity=".7"/>
+</svg>
