@@ -308,31 +308,6 @@ img { max-width: 100%; }
    1px linky, poloměr 10, stín jen pod fotkou, barva ze sezóny a ze stavu.
    ===================================================================== */
 
-/* --- karta záhonku --- */
-.hlava { position: relative; }
-.odznaky { position: absolute; left: 9px; top: 9px; display: flex; gap: 5px; z-index: 2; }
-.odznak { width: 26px; height: 26px; display: grid; place-items: center; padding: 6px; border-radius: 7px; color: #fff; }
-.odznak .ik { width: 100%; height: 100%; }
-.photo-strip { display: flex; gap: 1px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.photo-strip::-webkit-scrollbar { display: none; }
-.photo-strip figure { margin: 0; flex: none; width: 84%; scroll-snap-align: start; position: relative; }
-.photo-strip figure:only-child { width: 100%; }
-.photo-strip figcaption { position: absolute; left: 9px; bottom: 9px; padding: 4px 8px; border-radius: 6px; background: #141a14cc; color: #fff; font-size: 11.5px; font-weight: 500; }
-
-/* co teď — pruh s barvou podle úkonu */
-.krok { display: flex; align-items: flex-start; gap: 10px; margin: 0 12px 11px; padding: 10px 11px; border-radius: 8px; background: var(--mez2); }
-.krok .ki { width: 19px; height: 19px; flex: none; margin-top: 1px; color: var(--stin); }
-.krok .km { display: block; flex: 1; min-width: 0; }
-.krok .km b { display: block; font-size: 14.5px; font-weight: 600; }
-.krok .km span { display: block; font-size: 13.5px; color: var(--stin); margin-top: 2px; line-height: 1.4; }
-.krok.zalij { background: color-mix(in srgb, var(--voda) 10%, transparent); }
-.krok.zalij .ki { color: var(--voda); }
-.krok.hnoj { background: color-mix(in srgb, var(--hnuj) 11%, transparent); }
-.krok.hnoj .ki { color: var(--hnuj); }
-.krok.sklid { background: color-mix(in srgb, var(--sklid) 10%, transparent); }
-.krok.sklid .ki { color: var(--sklid); }
-.krok.dosad { background: color-mix(in srgb, var(--zle) 9%, transparent); }
-.krok.dosad .ki { color: var(--zle); }
 
 /* počty rostlin a rychlé akce */
 .porost, .akce { display: flex; gap: 6px; padding: 0 12px 11px; }
@@ -370,27 +345,41 @@ img { max-width: 100%; }
 .posledni, .varovani { display: flex; gap: 8px; padding: 0 12px 11px; font-size: 13px; color: var(--stin); line-height: 1.45; }
 .posledni .ik, .varovani .ik { width: 16px; height: 16px; flex: none; margin-top: 2px; }
 .varovani { color: var(--hnuj); }
-
-/* --- karta záhonku: sbalená na podstatné, rozbalovací na detaily --- */
-.zkarta {
-  position: relative; background: var(--plocha); border: 1px solid var(--mez);
-  border-radius: 10px; overflow: hidden;
+/* souhrn nad seznamem: tři čísla na jednom řádku, ne tři krabice */
+.souhrn { display: flex; align-items: center; gap: 14px; margin-bottom: 11px; font-size: 13.5px; color: var(--stin); }
+.souhrn b { font-size: 17px; font-weight: 600; color: var(--prst); letter-spacing: -.02em; }
+.souhrn .klid { margin-left: auto; font-size: 12.5px; }
+.souhrn .sprace {
+  margin-left: auto; display: flex; align-items: center; gap: 5px; padding: 5px 10px;
+  border: 0; border-radius: 999px; background: var(--sez); color: var(--sez-ink); font-size: 12.5px; font-weight: 600;
 }
-.zkarta.otev { border-color: var(--stin); }
+.souhrn .sprace b { color: var(--sez-ink); font-size: 14px; }
+
+/* --- záhonky: seznam řádků. Sbalený řádek je jedna řádka, ať jich je
+       pět nebo třicet. Rozbalí se jen ten, na který se klepne. --- */
+.zseznam { background: var(--plocha); border: 1px solid var(--mez); border-radius: 10px; overflow: hidden; }
+.zradek { position: relative; border-top: 1px solid var(--mez2); }
+.zseznam > .zradek:first-child { border-top: 0; }
+.zradek.otev { border-top-color: var(--mez); }
+.zradek.otev + .zradek { border-top-color: var(--mez); }
 .zhlava {
   display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center;
-  gap: 11px; width: 100%; padding: 12px 12px 12px 15px; background: none;
+  gap: 10px; width: 100%; padding: 8px 11px 8px 14px; background: none; text-align: left;
 }
 .zhlava:active { background: var(--mez2); }
+.zhlava .thumb { width: 34px; height: 34px; flex: none; padding: 4px; }
 .zhlava .mid { min-width: 0; }
-.zhlava .mid b { display: block; font-size: 15.5px; font-weight: 600; letter-spacing: -.012em; }
-.zhlava .mid span { display: block; font-size: 13px; color: var(--stin); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zhlava .mid b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.012em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zhlava .mid span { display: block; font-size: 12.5px; color: var(--stin); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zco { flex: none; font-size: 12.5px; font-weight: 600; color: var(--sez); white-space: nowrap; }
+.zradek.prace .zco { color: var(--sez); }
 .zstavy { display: flex; gap: 4px; flex: none; }
 .zstavy i { width: 7px; height: 7px; border-radius: 50%; display: block; }
-.zhlava .sip { width: 17px; height: 17px; flex: none; color: var(--stin); transform: rotate(90deg); transition: transform .18s; }
-.zkarta.otev .zhlava .sip { transform: rotate(-90deg); }
+.zhlava .sip { width: 16px; height: 16px; flex: none; color: var(--stin); transform: rotate(90deg); transition: transform .18s; }
+.zradek.otev .zhlava .sip { transform: rotate(-90deg); }
+.ztelo { padding: 0 0 11px; }
 
-.zkrok { display: flex; align-items: flex-start; gap: 10px; margin: 0 12px 11px 15px; padding: 9px 11px; border-radius: 8px; background: var(--mez2); }
+.zkrok { display: flex; align-items: flex-start; gap: 10px; margin: 0 12px 11px 14px; padding: 9px 11px; border-radius: 8px; background: var(--mez2); }
 .zkrok .ki { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--stin); }
 .zkrok .km { display: block; flex: 1; min-width: 0; }
 .zkrok .km b { display: block; font-size: 14px; font-weight: 600; }
@@ -403,21 +392,24 @@ img { max-width: 100%; }
 .zkrok.sklid .ki { color: var(--sklid); }
 .zkrok.dosad { background: color-mix(in srgb, var(--zle) 9%, transparent); }
 .zkrok.dosad .ki { color: var(--zle); }
-.zkrok.klid { background: none; padding: 0 0 10px; align-items: center; }
+.zkrok.klid { background: none; padding: 2px 0 8px; align-items: center; }
 .zkrok .km.jedna { font-size: 13.5px; color: var(--stin); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* úkon, který zrovna čeká, je zvýrazněný — ostatní zůstávají po ruce */
 .akce button.nutne { border-color: var(--sez); color: var(--sez); background: var(--sez-svetl); font-weight: 600; }
-.zkarta .akce { padding: 0 12px 11px 15px; }
+.zradek .akce, .zradek .porost, .zradek .plodinka, .zradek .tags,
+.zradek .photo-strip, .zradek .posledni, .zradek .varovani { margin-left: 14px; margin-right: 12px; }
+.zradek .akce { padding: 0 0 11px; }
+.zradek .photo-strip { margin-bottom: 11px; }
 
-.zvic { border-top: 1px solid var(--mez2); padding-top: 11px; }
-.zvic .photo-strip { margin-bottom: 11px; }
-.ztog {
-  display: flex; align-items: center; gap: 9px; width: 100%; padding: 10px 12px 10px 15px;
-  border-top: 1px solid var(--mez2); background: none; font-size: 13px; font-weight: 600; color: var(--sez);
+/* jedno klepnutí místo pětadvaceti: plodina pro celý vyfiltrovaný výběr */
+.hromadne {
+  display: flex; align-items: center; gap: 9px; width: 100%; margin-bottom: 11px;
+  padding: 10px 12px; border: 1px dashed var(--sez); border-radius: 9px;
+  background: var(--sez-svetl); color: var(--sez); font-size: 13.5px; font-weight: 600; text-align: left;
 }
-.ztog:active { background: var(--mez2); }
-.zpoc { font-size: 12.5px; font-weight: 400; color: var(--stin); }
+.hromadne .ik { width: 18px; height: 18px; flex: none; }
+.hromadne:active { background: color-mix(in srgb, var(--sez) 20%, var(--plocha)); }
 
 /* --- plodiny --- */
 .grid2 { display: grid; gap: 8px; }
@@ -602,8 +594,8 @@ img { max-width: 100%; }
 
 /* Cislo verze je cele cislo: major*10 + minor. Musi souhlasit se
    ZABUDOVANA_VERZE v MainActivity.java a s polem cislo ve verze.json. */
-const CISLO_VERZE = 91;
-const VERZE = 'v9.1 · 14. 12. 2026';
+const CISLO_VERZE = 92;
+const VERZE = 'v9.2 · 14. 12. 2026';
 /* Zahradni trpaslik: cervena capka, bily vous, cervenny nos.
 /* ============ STAV ============ */
 let state = {
@@ -3322,6 +3314,14 @@ function kresliDnes() {
 /* ============ OBRAZOVKA: ZÁHONKY ============
    Celá karta, ne řádek se šipkou: fotka, stav, co teď, počty rostlin,
    rychlé akce a fakta o plodině. Kolík u levého kraje nese barvu stavu. */
+/* Práce, kterou je opravdu potřeba udělat. Prázdný záhon čeká na plodinu,
+   ale to není úkon, co hoří — do počtu se nepočítá. */
+const cekaPrace = (b) => { const k = dalsiKrok(b); return !!k.akce && k.akce !== 'edit'; };
+
+/* ============ OBRAZOVKA: ZÁHONKY ============
+   Seznam, ne stoh karet. Záhonků můžou být tři i třicet, takže sbalený
+   záhon je jedna řádka: barva stavu, co tu roste, rozměr. Klepnutím se
+   rozbalí a teprve pak zabere místo. */
 function kresliZahonky() {
   const s = el('s-beds');
   const bs = beds();
@@ -3336,38 +3336,152 @@ function kresliZahonky() {
   }
   const m = new Date().getMonth() + 1;
   const f = state.bedFiltr || 'vse';
-  const vybrane = bs.filter(b => {
-    if (f === 'vse') return true;
-    if (f === 'prace') return !!dalsiKrok(b).akce;
+  const q = state.bedHledam || '';
+  const sPraci = bs.filter(cekaPrace).length;
+  const bezPlodiny = bs.filter(b => !b.cropId).length;
+
+  let vybrane = bs.filter(b => {
+    if (f === 'prace') return cekaPrace(b);
     if (f === 'prazdne') return !b.cropId;
-    return b.typ === f;
+    if (f !== 'vse') return b.typ === f;
+    return true;
+  });
+  if (q) vybrane = vybrane.filter(b => {
+    const c = crop(b.cropId);
+    return najdi(b.nazev, q) || (c && najdi(c.nazev, q)) || najdi(PRVKY[b.typ].nazev, q);
   });
   const typy = [...new Set(bs.map(b => b.typ))];
-  const sPraci = bs.filter(b => !!dalsiKrok(b).akce).length;
+  const bezPlodinyVeVyberu = vybrane.filter(b => !b.cropId);
 
   s.innerHTML = `<div class="scroll">
     <div class="mod">
-      <div class="dlazdice tri">
-        <div class="dlaz sez"><b>${sPraci}</b><span>čeká práce</span></div>
-        <div class="dlaz"><b>${bs.length}</b><span>míst celkem</span></div>
-        <div class="dlaz"><b>${fmtN(bs.reduce((a, b) => a + itArea(b), 0))}<small> m²</small></b><span>plocha</span></div>
+      <div class="souhrn">
+        <span><b>${bs.length}</b> ${bs.length === 1 ? 'místo' : (bs.length < 5 ? 'místa' : 'míst')}</span>
+        <span><b>${fmtN(bs.reduce((a, b) => a + itArea(b), 0))}</b> m²</span>
+        ${sPraci ? `<button class="sprace" data-bf="prace"><b>${sPraci}</b> čeká práce</button>`
+                 : '<span class="klid">vše obslouženo</span>'}
       </div>
-    </div>
-    <div class="mod">
+      ${bs.length > 7 ? `<div class="hled">
+        ${ikn('lupa')}
+        <input id="z-q" value="${esc(q)}" placeholder="Hledat záhonek" autocomplete="off">
+        ${q ? '<button class="hx" id="z-qx" aria-label="Zrušit hledání">×</button>' : ''}
+      </div>` : ''}
       <div class="filtry" style="margin-bottom:11px">
-        <button class="${f === 'vse' ? 'on' : ''}" data-bf="vse">Vše</button>
-        ${sPraci ? `<button class="${f === 'prace' ? 'on' : ''}" data-bf="prace">Čeká práce</button>` : ''}
-        ${typy.map(t => `<button class="${f === t ? 'on' : ''}" data-bf="${t}">${esc(PRVKY[t].nazev)}</button>`).join('')}
-        ${bs.some(b => !b.cropId) ? `<button class="${f === 'prazdne' ? 'on' : ''}" data-bf="prazdne">Bez plodiny</button>` : ''}
+        <button class="${f === 'vse' ? 'on' : ''}" data-bf="vse">Vše ${bs.length}</button>
+        ${sPraci ? `<button class="${f === 'prace' ? 'on' : ''}" data-bf="prace">Čeká práce ${sPraci}</button>` : ''}
+        ${typy.map(t => `<button class="${f === t ? 'on' : ''}" data-bf="${t}">${esc(PRVKY[t].nazev)} ${bs.filter(x => x.typ === t).length}</button>`).join('')}
+        ${bezPlodiny ? `<button class="${f === 'prazdne' ? 'on' : ''}" data-bf="prazdne">Bez plodiny ${bezPlodiny}</button>` : ''}
       </div>
-      <div class="list">${vybrane.map(b => kartaZahonu(b, m)).join('')}</div>
-      ${vybrane.length ? '' : '<p class="prazdno">Tomuhle filtru nic neodpovídá.</p>'}
+
+      ${bezPlodinyVeVyberu.length > 1 ? `<button class="hromadne" id="z-hromadne">
+        ${ikn('sprout')}<span>Přiřadit plodinu všem ${bezPlodinyVeVyberu.length} najednou</span>
+      </button>` : ''}
+
+      <div class="zseznam">${vybrane.map(b => kartaZahonu(b, m)).join('')}</div>
+      ${vybrane.length ? '' : '<p class="prazdno">Tomuhle nic neodpovídá.</p>'}
       <button class="btn sec wide" id="z-novy" style="margin-top:12px">Přidat záhonek</button>
     </div>
   </div>`;
+
   el('z-novy').onclick = () => novyZahon();
   s.querySelectorAll('[data-bf]').forEach(b => b.onclick = () => { state.bedFiltr = b.dataset.bf; save(); kresliZahonky(); });
+  const qi = el('z-q');
+  if (qi) qi.oninput = () => {
+    const pos = qi.selectionStart;
+    state.bedHledam = qi.value; kresliZahonky();
+    const n = el('z-q'); if (n) { n.focus(); n.setSelectionRange(pos, pos); }
+  };
+  const qx = el('z-qx'); if (qx) qx.onclick = () => { state.bedHledam = ''; kresliZahonky(); };
+  const hr = el('z-hromadne');
+  if (hr) hr.onclick = () => vyberPlodiny('Co zasadíš do všech ' + bezPlodinyVeVyberu.length + '?', (cid) => {
+    bezPlodinyVeVyberu.forEach(b => { b.cropId = cid; zapisHistorii(b, cid); });
+    save(); kresliZahonky(); toast('Přiřazeno ' + bezPlodinyVeVyberu.length + '×');
+  });
   napojZahonky(s);
+}
+
+/* Řádek záhonku. Sbalený zabírá jednu řádku, ať jich je pět nebo třicet.
+   Rozbalený ukáže, co je potřeba udělat, tlačítka na zapsání práce
+   a pod Víc fotky, počty rostlin, list o plodině a poznámky. */
+function kartaZahonu(b, m) {
+  const c = crop(b.cropId);
+  const fs = fotky(b);
+  const pr = pocetRostlin(b);
+  const lw = lastWater(b), lf = lastFert(b);
+  const dnesZalito = lw && dnuOd(lw) === 0;
+  const krok = dalsiKrok(b);
+  const prace = cekaPrace(b);
+  const sez = soucetText(sklizenSoucet(b, new Date().getFullYear()));
+  const varovani = c ? postupVarovani(b, c.id) : null;
+  const uhyn = uhynLetos(b), duv = uhyn ? nejcastejsiDuvod(b) : null;
+  const sv = stavy(b).filter(x => x !== 'zamek');
+  const otev = !!rozbalene[b.id];
+  const pozn = poznamky(b);
+
+  const popis = [c ? c.nazev : PRVKY[b.typ].nazev, fmtA(itArea(b))];
+  if (pr != null && c) popis.push(pr + ' ' + rostlinSlovo(pr));
+
+  return `<div class="zradek ${otev ? 'otev' : ''} ${prace ? 'prace' : ''}">
+    <span class="kolik ${prace ? (krok.akce || '') : ''}"></span>
+    <button class="zhlava" data-tog="${b.id}">
+      <span class="thumb ${c ? katThumb(c.kat) : ''}">${fs.length ? `<img src="${fs[0].data}" alt="">` : (c ? cropArt(c) : prvekPix(b.typ))}</span>
+      <span class="mid"><b>${esc(b.nazev)}</b><span>${esc(popis.join(', '))}</span></span>
+      ${prace ? `<span class="zco">${esc(krok.t)}</span>` : (sv.length ? `<span class="zstavy">${sv.slice(0, 3).map(x =>
+        `<i style="background:${STAV_BARVY[x].bg}" title="${esc(STAV_BARVY[x].popis)}"></i>`).join('')}</span>` : '')}
+      <span class="sip">${ikn('sipka')}</span>
+    </button>
+
+    ${otev ? `<div class="ztelo">
+      ${c ? `<div class="zkrok ${krok.akce || 'klid'}">
+        <span class="ki">${ik(krok.ik)}</span>
+        ${prace ? `<span class="km"><b>${esc(krok.t)}</b><span>${esc(krok.s)}</span></span>`
+                : `<span class="km jedna">${esc(krok.s || krok.t)}</span>`}
+      </div>` : ''}
+
+      ${c ? `<div class="akce">
+        ${akceSeznam().map(a => {
+          const hot = a.id === 'zalij' ? dnesZalito : (b.zaznamy || []).some(z => z.akceId === a.id && z.datum === todayISO());
+          const nutne = !hot && a.id === krok.akce;
+          return `<button data-akce="${b.id}|${a.id}" class="${hot ? 'done' : ''} ${nutne ? 'nutne' : ''}">
+            ${ik(a.ikona)}<span>${esc(hot && a.id === 'zalij' ? 'Zalito' : a.nazev)}</span></button>`;
+        }).join('')}
+      </div>` : `<div class="akce"><button class="nutne" data-plodinu="${b.id}">${ik('sazenice')}<span>Vybrat plodinu</span></button></div>`}
+
+      ${fs.length ? `<div class="photo-strip">
+        ${fs.map((f, i) => `<figure data-foto="${b.id}|${i}"><img class="photo" src="${f.data}" alt="">
+          <figcaption>${esc(relDays(f.datum))}</figcaption></figure>`).join('')}
+      </div>` : ''}
+
+      ${pr != null && c ? `<div class="porost">
+        <button data-uhyn="${b.id}">${ik('uhyn')}<span>Uhynulo</span></button>
+        <button class="pc" data-pocet="${b.id}"><b>${pr}</b><span>${rostlinSlovo(pr)}</span></button>
+        <button data-dosad="${b.id}">${ik('sazenice')}<span>Dosadil</span></button>
+      </div>` : ''}
+
+      ${c ? `<button class="plodinka" data-plodina="${c.id}">
+        <span class="pf">
+          ${c.rozestup ? `<span><i>Rozestup</i>${esc(c.rozestup)}</span>` : ''}
+          ${c.slunce ? `<span><i>Stanoviště</i>${esc(c.slunce)}</span>` : ''}
+          ${c.celed ? `<span><i>Čeleď</i>${esc(c.celed)}</span>` : ''}
+        </span>
+        ${c.pozor ? `<span class="pp">${ik('pozor')}<span>${esc(c.pozor)}</span></span>` : ''}
+        <span class="pv">Celý list o plodině
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </button>` : ''}
+
+      <div class="tags">
+        ${sez ? `<span class="tag silny">${ik('vaha')}letos ${esc(sez)}</span>` : ''}
+        ${lw ? `<span class="tag">${ik('konev')}${esc(relDays(lw))}</span>` : ''}
+        ${lf ? `<span class="tag">${ik('hnojivo')}${esc(relDays(lf.datum))}</span>` : ''}
+        ${uhyn ? `<span class="tag warn">${ik('uhyn')}letos −${uhyn}${duv ? ', ' + esc(duv.toLowerCase()) : ''}</span>` : ''}
+        <button class="tag" data-addfoto="${b.id}">${ik('foto')}Vyfotit</button>
+        <button class="tag" data-pozn="${b.id}">${ik('poznamka')}Poznámky${pozn.length ? ' ' + pozn.length : ''}</button>
+        <button class="tag" data-upravit="${b.id}">Upravit</button>
+      </div>
+      ${pozn.length ? `<p class="posledni">${ik('poznamka')}<span>${esc(pozn[0].text.slice(0, 150))}${pozn[0].text.length > 150 ? '…' : ''}</span></p>` : ''}
+      ${varovani ? `<p class="varovani">${ik('pozor')}<span>${esc(varovani)}</span></p>` : ''}
+    </div>` : ''}
+  </div>`;
 }
 
 /* Kliknutí na odškrtávátko a na název úkolu, společné pro Dnes i Plán. */
@@ -3392,6 +3506,10 @@ function napojUkoly(s, prekresli) {
     el('ov').querySelector('#x-hotovo').onclick = () => { zavri(); splnUkol(r, prekresli); };
   });
   s.querySelectorAll('[data-upravit]').forEach(b => b.onclick = () => dialogPrvku(b.dataset.upravit));
+  s.querySelectorAll('[data-plodinu]').forEach(b => b.onclick = () => {
+    const it = state.items[b.dataset.plodinu]; if (!it) return;
+    vyberPlodiny('Co tu poroste?', (cid) => { it.cropId = cid; zapisHistorii(it, cid); save(); prekresli(); });
+  });
 }
 
 /* ============ OBRAZOVKA: ZAHRADA ============ */
@@ -3554,92 +3672,6 @@ let rozbalene = {};
    co tu roste, co to potřebuje a tlačítka na zapsání práce. Zbytek —
    fotky, počty, list o plodině, poznámky — je pod Víc, aby se na
    obrazovku vešly tři záhonky místo jednoho. */
-function kartaZahonu(b, m) {
-  const c = crop(b.cropId);
-  const fs = fotky(b);
-  const pr = pocetRostlin(b);
-  const lw = lastWater(b), lf = lastFert(b);
-  const dnesZalito = lw && dnuOd(lw) === 0;
-  const krok = dalsiKrok(b);
-  const sez = soucetText(sklizenSoucet(b, new Date().getFullYear()));
-  const varovani = c ? postupVarovani(b, c.id) : null;
-  const uhyn = uhynLetos(b), duv = uhyn ? nejcastejsiDuvod(b) : null;
-  const sv = stavy(b).filter(x => x !== 'zamek');
-  const otev = !!rozbalene[b.id];
-  const pozn = poznamky(b);
-
-  const popis = [c ? c.nazev : PRVKY[b.typ].nazev, fmtA(itArea(b))];
-  if (pr != null) popis.push(pr + ' ' + rostlinSlovo(pr));
-
-  return `<div class="zkarta ${otev ? 'otev' : ''}">
-    <span class="kolik ${krok.akce || ''}"></span>
-
-    <button class="zhlava" data-tog="${b.id}">
-      <span class="thumb ${c ? katThumb(c.kat) : ''}">${fs.length ? `<img src="${fs[0].data}" alt="">` : (c ? cropArt(c) : prvekPix(b.typ))}</span>
-      <span class="mid"><b>${esc(b.nazev)}</b><span>${esc(popis.join(', '))}</span></span>
-      ${sv.length ? `<span class="zstavy">${sv.slice(0, 3).map(x =>
-        `<i style="background:${STAV_BARVY[x].bg}" title="${esc(STAV_BARVY[x].popis)}"></i>`).join('')}</span>` : ''}
-      <span class="sip">${ikn('sipka')}</span>
-    </button>
-
-    <div class="zkrok ${krok.akce || 'klid'}">
-      <span class="ki">${ik(krok.ik)}</span>
-      ${krok.akce
-        ? `<span class="km"><b>${esc(krok.t)}</b><span>${esc(krok.s)}</span></span>`
-        : `<span class="km jedna">${esc(krok.s || krok.t)}</span>`}
-    </div>
-
-    ${c ? `<div class="akce">
-      ${akceSeznam().map(a => {
-        const hot = a.id === 'zalij' ? dnesZalito : (b.zaznamy || []).some(z => z.akceId === a.id && z.datum === todayISO());
-        const nutne = !hot && a.id === krok.akce;
-        return `<button data-akce="${b.id}|${a.id}" class="${hot ? 'done' : ''} ${nutne ? 'nutne' : ''}">
-          ${ik(a.ikona)}<span>${esc(hot && a.id === 'zalij' ? 'Zalito' : a.nazev)}</span></button>`;
-      }).join('')}
-    </div>` : `<div class="akce"><button data-upravit="${b.id}">${ik('sazenice')}<span>Vybrat plodinu</span></button></div>`}
-
-    ${otev ? `<div class="zvic">
-      ${fs.length ? `<div class="photo-strip">
-        ${fs.map((f, i) => `<figure data-foto="${b.id}|${i}"><img class="photo" src="${f.data}" alt="">
-          <figcaption>${esc(relDays(f.datum))}</figcaption></figure>`).join('')}
-      </div>` : ''}
-
-      ${pr != null ? `<div class="porost">
-        <button data-uhyn="${b.id}">${ik('uhyn')}<span>Uhynulo</span></button>
-        <button class="pc" data-pocet="${b.id}"><b>${pr}</b><span>${rostlinSlovo(pr)}</span></button>
-        <button data-dosad="${b.id}">${ik('sazenice')}<span>Dosadil</span></button>
-      </div>` : ''}
-
-      ${c ? `<button class="plodinka" data-plodina="${c.id}">
-        <span class="pf">
-          ${c.rozestup ? `<span><i>Rozestup</i>${esc(c.rozestup)}</span>` : ''}
-          ${c.slunce ? `<span><i>Stanoviště</i>${esc(c.slunce)}</span>` : ''}
-          ${c.celed ? `<span><i>Čeleď</i>${esc(c.celed)}</span>` : ''}
-        </span>
-        ${c.pozor ? `<span class="pp">${ik('pozor')}<span>${esc(c.pozor)}</span></span>` : ''}
-        <span class="pv">Celý list o plodině
-          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
-      </button>` : ''}
-
-      <div class="tags">
-        ${sez ? `<span class="tag silny">${ik('vaha')}letos ${esc(sez)}</span>` : ''}
-        ${lw ? `<span class="tag">${ik('konev')}${esc(relDays(lw))}</span>` : ''}
-        ${lf ? `<span class="tag">${ik('hnojivo')}${esc(relDays(lf.datum))}</span>` : ''}
-        ${uhyn ? `<span class="tag warn">${ik('uhyn')}letos −${uhyn}${duv ? ', ' + esc(duv.toLowerCase()) : ''}</span>` : ''}
-        ${fs.length ? `<button class="tag" data-addfoto="${b.id}">${ik('foto')}Vyfotit</button>` : ''}
-        <button class="tag" data-pozn="${b.id}">${ik('poznamka')}Poznámky${pozn.length ? ' ' + pozn.length : ''}</button>
-        <button class="tag" data-upravit="${b.id}">Upravit</button>
-      </div>
-      ${pozn.length ? `<p class="posledni">${ik('poznamka')}<span>${esc(pozn[0].text.slice(0, 150))}${pozn[0].text.length > 150 ? '…' : ''}</span></p>` : ''}
-      ${varovani ? `<p class="varovani">${ik('pozor')}<span>${esc(varovani)}</span></p>` : ''}
-    </div>` : ''}
-
-    <button class="ztog" data-tog="${b.id}">${otev ? 'Míň' : 'Víc'}
-      ${fs.length && !otev ? `<span class="zpoc">${fs.length} ${fs.length === 1 ? 'fotka' : (fs.length < 5 ? 'fotky' : 'fotek')}</span>` : ''}
-      ${pozn.length && !otev ? `<span class="zpoc">${pozn.length} ${pozn.length === 1 ? 'poznámka' : (pozn.length < 5 ? 'poznámky' : 'poznámek')}</span>` : ''}
-    </button>
-  </div>`;
-}
 /* ============ STAVOVÉ IKONY ============
    Jedním pohledem na plán i na kartu: co ten záhon zrovna potřebuje.
    Stejná sada ikon a barev na obou místech, ať se to nemusí učit dvakrát. */
