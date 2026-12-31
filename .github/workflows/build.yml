@@ -2,7 +2,7 @@ name: APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, trpaslik10 ]
   workflow_dispatch:
 
 permissions:
@@ -50,3 +50,15 @@ jobs:
           gh release create posledni out/koza-zahradnik.apk \
             --title "Koza Zahradník — poslední build" \
             --notes "Sestaveno z $(git rev-parse --short HEAD) dne $(date +%d.%m.%Y\ %H:%M). Debug build, Android vyžádá povolení instalace z neznámého zdroje."
+
+      # Nova verze se instaluje vedle stare, proto ma vlastni release.
+      - name: Vydat Trpaslíka 10
+        if: github.ref == 'refs/heads/trpaslik10'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp out/koza-zahradnik.apk out/trpaslik10.apk
+          gh release delete nova --yes --cleanup-tag 2>/dev/null || true
+          gh release create nova out/trpaslik10.apk --prerelease --target trpaslik10 \
+            --title "Trpaslík 10 na vyzkoušení" \
+            --notes "Instaluje se vedle staré aplikace, nic nepřepíše. Sestaveno z $(git rev-parse --short HEAD)."

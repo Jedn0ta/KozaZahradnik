@@ -16,11 +16,11 @@ android {
     }
 
     defaultConfig {
-        applicationId "cz.kozazahradnik.app"
+        applicationId "cz.kozazahradnik.trpaslik10"
         minSdk 24
         targetSdk 34
-        versionCode 32
-        versionName "9.3"
+        versionCode 101
+        versionName "10.1"
     }
 
     buildTypes {

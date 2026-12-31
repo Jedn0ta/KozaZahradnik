@@ -54,7 +54,7 @@ public class MainActivity extends Activity {
             "KozaZahradnik/1.0 (Android; kontakt doplň svůj e-mail)";
 
     /** Verze HTML zabudovaneho v tomhle APK. Musi odpovidat CISLO_VERZE v index.html. */
-    private static final int ZABUDOVANA_VERZE = 93;
+    private static final int ZABUDOVANA_VERZE = 101;
 
     private static final String PREFS = "koza";
     private static final String P_POKUSY = "aktualizace-pokusy";
@@ -194,8 +194,14 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        if (web == null) { super.onBackPressed(); return; }
+        // Nejdriv se zepta stranky: zavre okno, nebo se vrati na Dnes.
+        web.evaluateJavascript("(window.trpaslikZpet ? trpaslikZpet() : false)", new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String r) {
+                if (!"true".equals(r)) finish();
+            }
+        });
     }
 
     /**
@@ -249,6 +255,53 @@ public class MainActivity extends Activity {
                 return "KOZA_ERR:" + e.getClass().getSimpleName() + " " + e.getMessage();
             } finally {
                 if (c != null) c.disconnect();
+            }
+        }
+
+        /** Zaloha nebo kalendar do Stazenych souboru. */
+        @JavascriptInterface
+        public String ulozSoubor(String jmeno, String typ, String obsah) {
+            String j = String.valueOf(jmeno).replaceAll("[^A-Za-z0-9._-]", "_");
+            byte[] data = String.valueOf(obsah).getBytes(StandardCharsets.UTF_8);
+            try {
+                if (android.os.Build.VERSION.SDK_INT >= 29) {
+                    android.content.ContentValues v = new android.content.ContentValues();
+                    v.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, j);
+                    v.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, typ);
+                    final Uri u = getContentResolver().insert(
+                            android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                    if (u == null) return "KOZA_ERR:nelze zalozit soubor";
+                    java.io.OutputStream o = getContentResolver().openOutputStream(u);
+                    if (o == null) return "KOZA_ERR:nelze zapsat";
+                    o.write(data);
+                    o.close();
+                    if ("text/calendar".equals(typ)) {      // rovnou nabidnout pridani do kalendare
+                        Intent i = new Intent(Intent.ACTION_VIEW).setDataAndType(u, typ)
+                                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        try { startActivity(i); } catch (Exception ignored) { }
+                    }
+                } else {
+                    File d = getExternalFilesDir(android.os.Environment.DIRECTORY_DOWNLOADS);
+                    FileOutputStream o = new FileOutputStream(new File(d, j));
+                    o.write(data);
+                    o.close();
+                }
+                return "OK";
+            } catch (Exception e) {
+                return "KOZA_ERR:" + e.getClass().getSimpleName();
+            }
+        }
+
+        /** Texty rannich pripominek: {"2027-03-10":"Vysit redkvicku", ...} */
+        @JavascriptInterface
+        public void upozorneni(String json) {
+            Pripominka.uloz(MainActivity.this, json);
+        }
+
+        @JavascriptInterface
+        public void povolUpozorneni() {
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1002);
             }
         }
 
